@@ -1,0 +1,40 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: daily
+      # 04:30 UTC: por la mañana en Canarias, después del actualizador de
+      # Node.js (03:00 UTC) para no solapar dos despliegues.
+      time: '04:30'
+      timezone: UTC
+    target-branch: main
+    open-pull-requests-limit: 5
+    labels:
+      - dependencias
+    groups:
+      todas:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: 'chore(deps)'
+
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: daily
+      # Una hora después del PR de npm.
+      time: '05:30'
+      timezone: UTC
+    target-branch: main
+    open-pull-requests-limit: 5
+    labels:
+      - dependencias
+      - github-actions
+    groups:
+      todas:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: 'chore(actions)'

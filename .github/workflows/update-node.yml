@@ -1,0 +1,65 @@
+name: Actualizar Node.js LTS
+
+on:
+  schedule:
+    # 03:00 UTC: madrugada en Canarias. Antes del PR diario de npm (04:30 UTC).
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-node
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    name: Buscar nueva LTS y actualizar main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Actualizar .nvmrc, engines y README
+        run: node scripts/update-node-version.mjs
+
+      - name: Comprobar si hay cambios
+        id: cambios
+        run: |
+          if git diff --quiet; then
+            echo "hay=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configurar Node.js actualizado
+        if: steps.cambios.outputs.hay == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Comprobar el proyecto con la nueva versión
+        if: steps.cambios.outputs.hay == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Crear commit y subir a main
+        if: steps.cambios.outputs.hay == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .nvmrc package.json package-lock.json README.md
+          git commit -m 'chore: actualizar Node.js a la última LTS'
+          git pull --rebase origin main
+          git push origin HEAD:main

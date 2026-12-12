@@ -572,7 +572,7 @@ Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicado
 
 ## Desarrollo local
 
-Astro 7 exige **Node >= 22.23.4**.
+Astro 7 exige **Node >= 24.0.0** (la versión de `.nvmrc`).
 
 ```bash
 npm install
@@ -584,7 +584,14 @@ npm run build
 
 ## Publicación
 
-Al hacer push a `main`, el workflow `.github/workflows/deploy.yml` construye el sitio con Astro 7 (Node 22) y lo publica en GitHub Pages. En el repositorio hay que tener activado Pages con origen **GitHub Actions**. Los archivos de workflow no se pueden editar por la API de GitHub (devuelve 403): hay que hacerlo por la web o el navegador.
+Al hacer push a `main`, el workflow `.github/workflows/deploy.yml` construye el sitio con Astro 7 (la versión de `.nvmrc`) y lo publica en GitHub Pages. En el repositorio hay que tener activado Pages con origen **GitHub Actions**. Los archivos de workflow no se pueden editar por la API de GitHub (devuelve 403): hay que hacerlo por la web o el navegador.
+
+### Dependencias y Node.js
+
+- **Dependabot** (`.github/dependabot.yml`) revisa a diario las dependencias npm (04:30 UTC) y las versiones de las GitHub Actions (05:30 UTC), agrupando todas las actualizaciones en un solo PR con las etiquetas `dependencias` y `github-actions`.
+- **CI** (`.github/workflows/ci.yml`) instala y compila el proyecto con `npm ci` y `npm run build` en cada push y en cada PR a `main`.
+- **Auto-merge** (`.github/workflows/auto-merge.yml`) espera a que pase el check `Build` y fusiona los PR de Dependabot automáticamente, borrando la rama.
+- **Node.js LTS** (`.github/workflows/update-node.yml` + `scripts/update-node-version.mjs`) comprueba a diario la última LTS, actualiza `.nvmrc`, `engines` de `package.json` y del lockfile y la documentación, y solo sube el cambio si `npm ci` y `npm run build` pasan con la nueva versión. Se puede lanzar a mano desde la pestaña Actions.
 
 El repositorio se renombró a `https://github.com/AngelTrujilloMarrero/verbenasyorquestascanariasbailoteo.git` (GitHub avisa al hacer push desde la URL antigua). La web se publica en `https://AngelTrujilloMarrero.github.io/verbenasyorquestascanariasbailoteo/`.
 

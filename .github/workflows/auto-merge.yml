@@ -1,0 +1,55 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+  contents: write
+  checks: read
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Esperar a CI y fusionar los PR de Dependabot
+        run: |
+          # Esperar siempre a CI: sin reglas de protección en main, --auto
+          # fusionaría al instante aunque los checks estén fallando.
+          repo="${{ github.repository }}"
+          sha=$(gh api "repos/$repo/pulls/${{ github.event.pull_request.number }}" --jq '.head.sha')
+          listo=0
+          for _ in $(seq 1 40); do
+            estados=$(gh api "repos/$repo/commits/$sha/check-runs" \
+              --jq '[.check_runs[] | select(.name == "Build") | (.status + ":" + (.conclusion // ""))] | join(",")')
+            echo "Checks de CI: ${estados:-ninguno}"
+            if printf '%s' "$estados" | grep -q 'completed:success'; then
+              listo=1
+              break
+            fi
+            case "$estados" in
+              *completed:failure*|*completed:cancelled*|*completed:timed_out*|*completed:action_required*)
+                echo "CI ha fallado; no se fusiona."
+                exit 1
+                ;;
+            esac
+            sleep 10
+          done
+          if [ "$listo" -ne 1 ]; then
+            echo "CI no ha terminado correctamente; no se fusiona."
+            exit 1
+          fi
+
+          gh pr merge --squash --delete-branch "$PR_URL" || \
+            gh pr merge --auto --squash --delete-branch "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
