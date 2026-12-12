@@ -58,7 +58,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
   description="Estadísticas de las verbenas de Tenerife: las 15 orquestas con más actuaciones, ranking por mes, ranking completo y comparativa interanual, como en la antigua página."
 >
   <div class="wrap anim-fade">
-  <h1 class="titulo-degradado" style="font-size:1.75rem">Estadísticas de Verbenas en Tenerife</h1>
+  <h1 class="titulo-degradado" style="font-size:1.75rem">Estadísticas de Verbenas en Canarias</h1>
   <div class="stats-anio" id="pildoras-anio">
     {ANIOS.map((a) => (
       <button type="button" class="stats-anio-btn" data-anio={a}>{a}</button>
