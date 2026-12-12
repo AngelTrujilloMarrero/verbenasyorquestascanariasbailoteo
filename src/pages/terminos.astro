@@ -1,24 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const secciones = [
-  ['1. Aceptación de los términos', 'Al acceder y utilizar De Belingo Con Ángel (en adelante, "la web"), aceptas estos Términos de Uso. Si no estás de acuerdo, te rogamos que no utilices el servicio.'],
-  ['2. Descripción del servicio', 'De Belingo Con Ángel es una plataforma informativa sin ánimo de lucro que ofrece una agenda actualizada de verbenas, conciertos y eventos de música popular en Tenerife. El contenido es orientativo y puede estar sujeto a cambios por parte de los organizadores de los eventos.'],
-  ['3. Uso permitido', 'El usuario se compromete a utilizar la web de forma lícita y respetuosa. Queda prohibido: usar la web para fines comerciales sin autorización expresa; publicar contenido ofensivo, spam o información falsa en el tablón de mensajes; intentar acceder a partes restringidas del sistema; reproducir, distribuir o modificar el contenido de la web sin permiso.'],
-  ['4. Exactitud de la información', 'Hacemos todo lo posible por mantener la agenda de eventos actualizada, pero no garantizamos la exactitud, completitud o vigencia de la información publicada. Recomendamos verificar los datos directamente con los organizadores de cada evento antes de asistir.'],
-  ['5. Propiedad intelectual', 'El contenido, diseño y código de esta web son propiedad de De Belingo Con Ángel, salvo que se indique lo contrario. Los logos, imágenes de orquestas y artistas pertenecen a sus respectivos propietarios y se utilizan con fines informativos.'],
-  ['6. Limitación de responsabilidad', 'De Belingo Con Ángel no se responsabiliza de los daños directos o indirectos que pudieran derivarse del uso de la web, de la cancelación de eventos publicados o de la información proporcionada por terceros.'],
-  ['7. Modificaciones', 'Nos reservamos el derecho de modificar estos términos en cualquier momento. El uso continuado de la web tras los cambios implica la aceptación de los nuevos términos.'],
+  ['1. Aceptación de los términos', 'Al acceder y utilizar Verbenas y Orquestas Canarias Bailoteo (en adelante, «la web»), aceptas estos Términos de Uso. Si no estás de acuerdo, te rogamos que no utilices el servicio.'],
+  ['2. Descripción del servicio', 'La web es una plataforma informativa sin ánimo de lucro que ofrece una agenda semanal de verbenas y bailes populares de las siete islas Canarias. Tenerife recibe un seguimiento completo; las demás islas se siguen a partir de los programas de sus ayuntamientos, agregadores y formaciones, con un ritmo de revisión más ligero. El contenido es orientativo y puede cambiar por decisión de los organizadores.'],
+  ['3. Uso permitido', 'El usuario se compromete a utilizar la web de forma lícita y respetuosa. Queda prohibido: usar la web con fines comerciales sin autorización expresa; copiar, reproducir, distribuir o modificar el contenido sin permiso; realizar extracciones masivas o automatizadas de los datos; intentar acceder a sistemas, bases de datos o zonas restringidas; y publicar o difundir información falsa sobre los eventos.'],
+  ['4. Exactitud de la información', 'Revisamos las fuentes públicas cada semana y contrastamos la lista antes de publicarla, pero no garantizamos la exactitud, completitud o vigencia de la información. Las verbenas pueden sufrir cancelaciones o cambios de hora y lugar por meteorología u otras causas. Verifica siempre la hora y el lugar en la fuente original o con la organización antes de asistir; en las islas con seguimiento más ligero esta comprobación es especialmente importante. Los datos que no se pueden confirmar se marcan como dudosos.'],
+  ['5. Enlaces y servicios de terceros', 'La web muestra enlaces a fuentes originales, redes sociales, Google Maps y TITSA, y consulta servicios externos para el tiempo y los avisos meteorológicos. Esos sitios y servicios tienen sus propias condiciones y políticas de privacidad, y no están bajo el control de esta web. La aparición de un enlace no implica recomendación ni responsabilidad sobre su contenido.'],
+  ['6. Propiedad intelectual', 'El contenido, el diseño y el código de esta web son propiedad de Verbenas y Orquestas Canarias Bailoteo, salvo que se indique lo contrario. Los nombres, logotipos, carteles e imágenes de orquestas, artistas, ayuntamientos y medios pertenecen a sus respectivos propietarios y se citan con fines informativos, indicando la fuente cuando está disponible. Las imágenes de las siluetas de las islas y el resto de recursos gráficos propios también quedan protegidos.'],
+  ['7. Limitación de responsabilidad', 'Verbenas y Orquestas Canarias Bailoteo no se responsabiliza de los daños directos o indirectos derivados del uso de la web, de la cancelación o modificación de eventos publicados, de la información proporcionada por terceros ni de decisiones tomadas a partir de los datos publicados sin contrastarlos con la fuente original.'],
+  ['8. Modificaciones', 'Nos reservamos el derecho de modificar estos términos en cualquier momento. El uso continuado de la web tras los cambios implica la aceptación de los nuevos términos. La fecha de la última actualización aparece al principio de esta página.'],
 ];
 ---
 <Layout title="Términos de Uso · Verbenas y Orquestas Canarias Bailoteo">
   <div class="wrap" style="max-width:48rem">
     <div style="text-align:center;margin:3rem 0">
       <h1 style="font-size:2.25rem;margin-bottom:.5rem">Términos de Uso</h1>
-      <p class="note">Última actualización: Mayo 2026</p>
+      <p class="note">Última actualización: 12 de diciembre de 2026</p>
     </div>
     {secciones.map(([t, c]) => (
       <section class="panel"><div class="panel-cuerpo"><h2 style="font-size:1.25rem;margin-top:0">{t}</h2><p style="color:#d1d5db">{c}</p></div></section>
     ))}
-    <p style="text-align:center;color:#6b7280;font-size:.875rem">© {new Date().getFullYear()} De Belingo Con Ángel — Tenerife</p>
+    <p style="text-align:center;color:#6b7280;font-size:.875rem">© {new Date().getFullYear()} Verbenas y Orquestas Canarias Bailoteo — Canarias</p>
   </div>
 </Layout>
