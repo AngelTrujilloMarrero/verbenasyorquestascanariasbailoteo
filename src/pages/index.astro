@@ -28,7 +28,6 @@ const ISLAS = [
 const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 // Solo se usa la URL pública de la base de datos. No hay apiKey ni secretos en este sitio.
 const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
-const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean))].sort();
 const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sort().pop() || '';
 ---
 <Layout title="Verbenas y Orquestas Canarias Bailoteo - Agenda de verbenas de Canarias">
@@ -58,26 +57,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     ))}
   </div>
 
-  <div class="filters">
-    <label>
-      Municipio
-      <select id="f-municipio">
-        <option value="">Todos</option>
-        {municipios.map((m) => <option value={m}>{m}</option>)}
-      </select>
-    </label>
-    <label>
-      Fecha
-      <input type="date" id="f-fecha" />
-    </label>
-  </div>
-
-  <p class="note" id="contador" style="text-align:center"></p>
-
-  <p class="note" style="text-align:center;max-width:42rem;margin:0 auto 1rem">
-    🎵 Los nombres destacados son los de la <strong>base de datos del año pasado (2025)</strong>:
-    cada cartel se identifica contra esas estadísticas y se muestra con su nombre canónico y sus verbenas de 2025.
-  </p>
+  <div class="contador" id="contador" aria-live="polite"></div>
 
   <div class="empty" id="vacio">
     <h2>No se encontraron verbenas</h2>
@@ -95,8 +75,6 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
     const contadorEl = document.getElementById('contador');
-    const fMunicipio = document.getElementById('f-municipio');
-    const fFecha = document.getElementById('f-fecha');
     const fTexto = document.getElementById('f-texto');
 
     function normalizar(datos) {
@@ -175,19 +153,8 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     let verbenas = normalizar(local);
     const abierto = new Set();
 
-    // Isla seleccionada ('': todas). Por defecto Tenerife. El desplegable
-    // de municipios solo ofrece los municipios de la isla elegida.
+    // Isla seleccionada ('': todas). Por defecto Tenerife.
     let islaSel = 'Tenerife';
-    function municipiosDe() {
-      const lista = verbenas.filter((v) => !islaSel || (v.isla || 'Tenerife') === islaSel).map((v) => v.municipio).filter(Boolean);
-      return [...new Set(lista)].sort();
-    }
-    function actualizarMunicipios() {
-      const actual = fMunicipio.value;
-      const muns = municipiosDe();
-      fMunicipio.innerHTML = '<option value="">Todos</option>' + muns.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
-      fMunicipio.value = muns.includes(actual) ? actual : '';
-    }
 
     // Tiempo: como en la antigua web, Open-Meteo (sin clave) con enlace a Windy.
     // Coordenadas de los municipios, copiadas del geocoding de DeBelingoConAngel
@@ -254,14 +221,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     }
 
     function render() {
-      actualizarMunicipios();
-      const mun = fMunicipio.value;
-      const fecha = fFecha.value;
       const texto = textoPlano(fTexto.value);
       const filtradas = verbenas
         .filter((v) => !islaSel || (v.isla || 'Tenerife') === islaSel)
-        .filter((v) => !mun || v.municipio === mun)
-        .filter((v) => !fecha || v.fecha === fecha)
         // Se busca por el cartel tal cual y también por el nombre canónico y
         // los alias de la base de 2025 («Tropin» encuentra «Orquesta Tropin»),
         // y por la isla («Lanzarote» encuentra sus verbenas).
@@ -338,7 +300,18 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         vacioEl.innerHTML = '<h2>No se encontraron verbenas</h2><p>Prueba con otro municipio u orquesta.</p>';
       }
       vacioEl.style.display = filtradas.length ? 'none' : '';
-      contadorEl.textContent = filtradas.length ? `${filtradas.length} verbena${filtradas.length === 1 ? '' : 's'}` : '';
+      if (filtradas.length) {
+        const dias = new Set(filtradas.map((v) => v.fecha).filter(Boolean)).size;
+        const municipios = new Set(filtradas.map((v) => v.municipio).filter(Boolean)).size;
+        const islas = new Set(filtradas.map((v) => v.isla || 'Tenerife')).size;
+        contadorEl.innerHTML = `
+          <span class="pildora pildora-principal">🎵 <strong class="contador-num">${filtradas.length}</strong> ${filtradas.length === 1 ? 'verbena' : 'verbenas'}</span>
+          <span class="pildora pildora-azul">📅 ${dias} ${dias === 1 ? 'día' : 'días'}</span>
+          <span class="pildora pildora-verde">📍 ${municipios} ${municipios === 1 ? 'municipio' : 'municipios'}</span>
+          ${!islaSel ? `<span class="pildora pildora-morado">🏝️ ${islas} ${islas === 1 ? 'isla' : 'islas'}</span>` : ''}`;
+      } else {
+        contadorEl.innerHTML = '';
+      }
       cargarTiempo();
     }
 
@@ -434,7 +407,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     });
     btnLimpiar.addEventListener('click', () => { fTexto.value = ''; render(); fTexto.focus(); });
     fTexto.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fTexto.value = ''; render(); } });
-    [fMunicipio, fFecha, fTexto].forEach((el) => el.addEventListener('input', render));
+    fTexto.addEventListener('input', render);
     document.querySelectorAll('#islas .isla-btn').forEach((b) => {
       b.addEventListener('click', () => {
         islaSel = b.dataset.isla || '';
