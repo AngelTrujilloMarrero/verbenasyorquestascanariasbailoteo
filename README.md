@@ -572,7 +572,7 @@ Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicado
 
 ## Desarrollo local
 
-Astro 7 exige **Node >= 24.0.0** (la versión de `.nvmrc`).
+Astro 7 exige **Node >= 26.0.0** (la versión de `.nvmrc`).
 
 ```bash
 npm install
