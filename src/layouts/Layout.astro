@@ -18,6 +18,9 @@ const nav = [
 ];
 const path = Astro.url.pathname;
 const titulo = 'VERBENAS Y ORQUESTAS CANARIAS BAILOTEO';
+// El título se anima letra a letra, pero se agrupa por palabras para que en
+// móvil pueda saltar de línea: los espacios deben ser reales (no &nbsp;).
+const palabras = titulo.split(' ');
 ---
 <!doctype html>
 <html lang="es-ES">
@@ -32,7 +35,13 @@ const titulo = 'VERBENAS Y ORQUESTAS CANARIAS BAILOTEO';
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={base} aria-label="Verbenas y Orquestas Canarias Bailoteo — inicio">{titulo.split('').map((c) => <span class="gradient-text-wave">{c === ' ' ? '\u00A0' : c}</span>)}</a>
+        <a class="brand" href={base} aria-label="Verbenas y Orquestas Canarias Bailoteo — inicio">
+          {palabras.map((palabra, i) => (
+            <>
+              <span class="brand-palabra">{palabra.split('').map((c) => <span class="gradient-text-wave">{c}</span>)}</span>{i < palabras.length - 1 && ' '}
+            </>
+          ))}
+        </a>
         <nav>
           {nav.map((item) => {
             const active = item.match ? item.match(path) : path === item.href || path === item.href.slice(0, -1);
