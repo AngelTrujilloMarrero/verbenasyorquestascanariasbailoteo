@@ -590,7 +590,7 @@ Al hacer push a `main`, el workflow `.github/workflows/deploy.yml` construye el 
 
 - **Dependabot** (`.github/dependabot.yml`) revisa a diario las dependencias npm (04:30 UTC) y las versiones de las GitHub Actions (05:30 UTC), agrupando todas las actualizaciones en un solo PR con las etiquetas `dependencias` y `github-actions`.
 - **CI** (`.github/workflows/ci.yml`) instala y compila el proyecto con `npm ci` y `npm run build` en cada push y en cada PR a `main`.
-- **Auto-merge** (`.github/workflows/auto-merge.yml`) espera a que pase el check `Build` y fusiona los PR de Dependabot automáticamente, borrando la rama.
+- **Auto-merge** (`.github/workflows/auto-merge.yml`) se ejecuta al terminar CI (`workflow_run`, porque GitHub bloquea `pull_request_target` por defecto en repos públicos), comprueba que el check `Build` esté en verde y fusiona los PR de Dependabot borrando la rama. También se puede lanzar a mano desde Actions.
 - **Node.js LTS** (`.github/workflows/update-node.yml` + `scripts/update-node-version.mjs`) comprueba a diario la última LTS, actualiza `.nvmrc`, `engines` de `package.json` y del lockfile y la documentación, y solo sube el cambio si `npm ci` y `npm run build` pasan con la nueva versión. Se puede lanzar a mano desde la pestaña Actions.
 
 El repositorio se renombró a `https://github.com/AngelTrujilloMarrero/verbenasyorquestascanariasbailoteo.git` (GitHub avisa al hacer push desde la URL antigua). La web se publica en `https://AngelTrujilloMarrero.github.io/verbenasyorquestascanariasbailoteo/`.

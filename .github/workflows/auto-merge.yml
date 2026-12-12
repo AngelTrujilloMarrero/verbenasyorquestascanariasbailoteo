@@ -1,55 +1,61 @@
 name: Dependabot auto-merge
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  # Se ejecuta cuando termina CI. GitHub bloquea pull_request_target por
+  # defecto en repos públicos desde el 2 de diciembre de 2026, así que
+  # workflow_run es la vía que conserva el token de escritura.
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+  workflow_dispatch:
 
 permissions:
-  pull-requests: write
   contents: write
+  pull-requests: write
   checks: read
 
-jobs:
-  dependabot:
-    runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
-    steps:
-      - name: Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v3
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
+concurrency:
+  group: dependabot-auto-merge
+  cancel-in-progress: false
 
-      - name: Esperar a CI y fusionar los PR de Dependabot
+jobs:
+  fusionar:
+    name: Fusionar PRs de Dependabot con CI en verde
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fusionar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENTO: ${{ github.event_name }}
+          RAMA: ${{ github.event.workflow_run.head_branch }}
         run: |
-          # Esperar siempre a CI: sin reglas de protección en main, --auto
-          # fusionaría al instante aunque los checks estén fallando.
-          repo="${{ github.repository }}"
-          sha=$(gh api "repos/$repo/pulls/${{ github.event.pull_request.number }}" --jq '.head.sha')
-          listo=0
-          for _ in $(seq 1 40); do
-            estados=$(gh api "repos/$repo/commits/$sha/check-runs" \
-              --jq '[.check_runs[] | select(.name == "Build") | (.status + ":" + (.conclusion // ""))] | join(",")')
-            echo "Checks de CI: ${estados:-ninguno}"
-            if printf '%s' "$estados" | grep -q 'completed:success'; then
-              listo=1
-              break
-            fi
-            case "$estados" in
-              *completed:failure*|*completed:cancelled*|*completed:timed_out*|*completed:action_required*)
-                echo "CI ha fallado; no se fusiona."
-                exit 1
-                ;;
-            esac
-            sleep 10
-          done
-          if [ "$listo" -ne 1 ]; then
-            echo "CI no ha terminado correctamente; no se fusiona."
-            exit 1
+          set -euo pipefail
+
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            prs=$(gh pr list --repo "$REPO" --author app/dependabot --state open \
+              --json number --jq '.[].number')
+          else
+            prs=$(gh pr list --repo "$REPO" --head "$RAMA" --state open \
+              --json number,author --jq '.[] | select(.author.login == "app/dependabot") | .number')
           fi
 
-          gh pr merge --squash --delete-branch "$PR_URL" || \
-            gh pr merge --auto --squash --delete-branch "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if [ -z "$prs" ]; then
+            echo "No hay PRs de Dependabot pendientes."
+            exit 0
+          fi
+
+          for num in $prs; do
+            sha=$(gh api "repos/$REPO/pulls/$num" --jq '.head.sha')
+            estados=$(gh api "repos/$REPO/commits/$sha/check-runs" \
+              --jq '[.check_runs[] | select(.name == "Build") | (.status + ":" + (.conclusion // ""))] | join(",")')
+            echo "PR #$num ($sha): ${estados:-sin checks}"
+
+            if printf '%s' "$estados" | grep -q 'completed:success'; then
+              gh pr merge "$num" --repo "$REPO" --squash --delete-branch
+              echo "Fusionado el PR #$num."
+            else
+              echo "El PR #$num todavía no está en verde; se reintenta en la próxima ejecución."
+            fi
+          done
