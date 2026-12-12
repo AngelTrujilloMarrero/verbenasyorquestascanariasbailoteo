@@ -26,7 +26,12 @@ jobs:
     steps:
       - name: Fusionar
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Los PR que modifican .github/workflows/ necesitan un token con el
+          # permiso 'workflows' (GITHUB_TOKEN no puede tenerlo). Si existe el
+          # secreto AUTO_MERGE_TOKEN se usa también para esos PR; si no, se
+          # dejan abiertos para fusionarlos a mano.
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          TOKEN_EXTRA: ${{ secrets.AUTO_MERGE_TOKEN }}
           REPO: ${{ github.repository }}
           EVENTO: ${{ github.event_name }}
           RAMA: ${{ github.event.workflow_run.head_branch }}
@@ -47,6 +52,13 @@ jobs:
           fi
 
           for num in $prs; do
+            toca_workflows=$(gh api "repos/$REPO/pulls/$num/files" --jq \
+              '[.[].filename | select(startswith(".github/workflows/"))] | length')
+            if [ "$toca_workflows" -gt 0 ] && [ -z "$TOKEN_EXTRA" ]; then
+              echo "El PR #$num modifica workflows; se omite hasta configurar el secreto AUTO_MERGE_TOKEN con permiso 'workflows'."
+              continue
+            fi
+
             sha=$(gh api "repos/$REPO/pulls/$num" --jq '.head.sha')
             estados=$(gh api "repos/$REPO/commits/$sha/check-runs" \
               --jq '[.check_runs[] | select(.name == "Build") | (.status + ":" + (.conclusion // ""))] | join(",")')
