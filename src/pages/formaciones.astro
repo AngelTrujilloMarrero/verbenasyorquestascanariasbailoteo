@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import verbenas from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
+import redes from '../../data/formaciones-redes.json';
 
 // Nombres canónicos como en la base de datos antigua (historicalStats.json
 // del proyecto DeBelingoConAngel, 2024-2025): "Tropin", "Sabrosa", "Calle"...
@@ -12,12 +13,10 @@ import formacionesData from '../../data/formaciones.json';
 // de 2024 y 2025 sacados del histórico.
 const formacionesBase = formacionesData as any[];
 
-// Contactos publicados en el propio repo antiguo (src/data/orchestras.ts).
-const contactos: Record<string, { facebook?: string; instagram?: string; website?: string; email?: string }> = {
-  'Sabrosa': { email: 'sabrosa.canarias@gmail.com', website: 'http://orquestasabrosa.com', facebook: 'https://www.facebook.com/orquestasabrosa', instagram: 'https://www.instagram.com/orquestasabrosatenerife' },
-  'Maquinaria Band': { email: 'johnnymaquinaria@hotmail.com', website: 'http://orquestamaquinariaband.com' },
-  'Acapulco': { website: 'http://canariasmusic.com' },
-};
+// Redes y contactos de las formaciones, por nombre canónico. Se alimentan de
+// las cuentas públicas monitorizadas (data/instagram-cuentas.json) y de los
+// contactos publicados en el repo antiguo (src/data/orchestras.ts).
+const contactos = redes as Record<string, { facebook?: string; instagram?: string; website?: string; email?: string }>;
 
 type Stats = { nombre: string; tipo: string; c2024: number; c2025: number; actual: number; ultima: string; alias: string[] };
 const stats = new Map<string, Stats>();
@@ -79,10 +78,10 @@ function fechaBonita(iso: string) {
   return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 ---
-<Layout title="Formaciones · Verbenas y Orquestas Canarias Bailoteo" description="Orquestas, grupos musicales y bandas de Tenerife con sus actuaciones en la lista de verbenas.">
+<Layout title="Formaciones · Verbenas y Orquestas Canarias Bailoteo" description="Orquestas, grupos musicales y bandas de Canarias con sus actuaciones en la lista de verbenas y sus redes sociales.">
   <div class="wrap anim-fade">
     <h1 class="titulo-degradado">🎵 Formaciones</h1>
-    <p class="subtitulo">Orquestas, grupos y bandas de Tenerife, con sus actuaciones en la lista actual. Toca en una formación para ver sus verbenas.</p>
+    <p class="subtitulo">Orquestas, grupos y bandas de Canarias, con sus actuaciones en la lista actual y sus enlaces a Facebook e Instagram. Toca en una formación para ver sus verbenas.</p>
     <p class="subtitulo" style="font-style:italic;color:#c084fc">Las formaciones son el alma de cada verbena: sin ellas no hay baile.</p>
 
     <div class="buscador">
