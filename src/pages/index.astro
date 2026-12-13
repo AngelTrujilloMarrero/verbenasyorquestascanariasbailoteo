@@ -220,10 +220,25 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       });
     }
 
+    // Fecha de hoy en Canarias, desplazada los días indicados. Se usa para
+    // conservar el día anterior y no mostrar verbenas más antiguas.
+    function fechaEnCanarias(desplazamientoDias = 0) {
+      const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(new Date());
+      const valor = (tipo) => Number(partes.find((p) => p.type === tipo)?.value);
+      const fecha = new Date(Date.UTC(valor('year'), valor('month') - 1, valor('day') + desplazamientoDias));
+      return fecha.toISOString().slice(0, 10);
+    }
+
     function render() {
       const texto = textoPlano(fTexto.value);
+      const desde = fechaEnCanarias(-1);
       const filtradas = verbenas
         .filter((v) => !islaSel || (v.isla || 'Tenerife') === islaSel)
+        // Se mantiene el día anterior (por si se consulta al día siguiente) y
+        // se ocultan los días más antiguos.
+        .filter((v) => !v.fecha || v.fecha >= desde)
         // Se busca por el cartel tal cual y también por el nombre canónico y
         // los alias de la base de 2025 («Tropin» encuentra «Orquesta Tropin»),
         // y por la isla («Lanzarote» encuentra sus verbenas).
