@@ -261,6 +261,19 @@
   },
   {
     "fecha": "2026-12-12",
+    "hora": "19:00",
+    "lugar": "Plaza de la Iglesia, San Andrés",
+    "municipio": "Santa Cruz de Tenerife",
+    "artista": "Clase Aparte, Dorada Band",
+    "fuente": "Comisión Fiestas San Andrés (Instagram)",
+    "fuente_url": "https://www.instagram.com/stories/comisionfiestassanandres/4050064495307193630",
+    "formato": "web",
+    "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-12",
     "hora": "20:00",
     "lugar": "La Romera y Placeres",
     "municipio": "Los Realejos",
@@ -287,14 +300,14 @@
   },
   {
     "fecha": "2026-12-12",
-    "hora": "20:00",
-    "lugar": "Plaza de la Iglesia, San Andrés",
-    "municipio": "Santa Cruz de Tenerife",
-    "artista": "Concejales, Dorada Band",
-    "fuente": "Fiestas de San Andrés y Santa Lucía",
-    "fuente_url": "https://nairatenerife.com/fiestas/santa-cruz-de-tenerife/san-andres-y-santa-lucia-2026/",
-    "formato": "web",
-    "fecha_detectada": "2026-12-08",
+    "hora": "20:00 (probable)",
+    "lugar": "Plaza del Tranvía",
+    "municipio": "La Laguna",
+    "artista": "no indicado (dudoso)",
+    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
+    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -313,19 +326,6 @@
   },
   {
     "fecha": "2026-12-12",
-    "hora": "21:00 (probable)",
-    "lugar": "Plaza del Tranvía",
-    "municipio": "La Laguna",
-    "artista": "no indicado (dudoso)",
-    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
-    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-09",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-12",
     "hora": "21:30",
     "lugar": "Carpa de la Plaza de Montserrat",
     "municipio": "San Andrés y Sauces",
@@ -336,6 +336,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "22:00",
+    "lugar": "San Jerónimo, Taco",
+    "municipio": "Santa Cruz de Tenerife",
+    "artista": "Corinto Band",
+    "fuente": "Sili García — lista fin de semana (11 dic 19:52)",
+    "fuente_url": "https://www.facebook.com/sili.garcia/posts/pfbid0QbCPZQ7BkUF5bhoYPaNpDwB8fMY8w64PWsfPCuywPtUuS4iwYHGoHgCPrfnaNuagl",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-12",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-12",
@@ -482,6 +495,19 @@
   },
   {
     "fecha": "2026-12-13",
+    "hora": "17:00",
+    "lugar": "San Matías, La Laguna",
+    "municipio": "La Laguna",
+    "artista": "Concejales",
+    "fuente": "Sili García — lista fin de semana (11 dic 19:52)",
+    "fuente_url": "https://www.facebook.com/sili.garcia/posts/pfbid0QbCPZQ7BkUF5bhoYPaNpDwB8fMY8w64PWsfPCuywPtUuS4iwYHGoHgCPrfnaNuagl",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-12",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-13",
     "hora": "17:00 (probable)",
     "lugar": "Tazo",
     "municipio": "Vallehermoso",
@@ -544,6 +570,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "20:00",
+    "lugar": "San Isidro",
+    "municipio": "Granadilla de Abona",
+    "artista": "Son Canarias, David Pérez, Vándalos",
+    "fuente": "Comisión de Fiestas San Isidro 2027 (vía Tenerife Suena, Facebook)",
+    "fuente_url": "https://facebook.com/61592700225778/posts/pfbid0wJJcHUSUh4vkpqQG5RQSxGfyv5FRgGsqAxJUBAPs95UnuxSMTMMFazEofs9MMB6Ql/",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-18",
@@ -612,6 +651,19 @@
   },
   {
     "fecha": "2026-12-19",
+    "hora": "10:00",
+    "lugar": "San Antonio",
+    "municipio": "La Orotava",
+    "artista": "Dani García, Tomás Hernández, Juan Malagua, Pati Guzmán, Fabio Hernández, Romen Rodríguez, Dúo Candela, Yaiza Cruz, Pepe Benavente, Cristian, David Pérez, Joel Tena, Aminadad Rodríguez, Morocho, Perlas del Norte",
+    "fuente": "Sili García (cartel Gran Recogida de Juguetes, Comisión de Fiestas San Antonio 2027)",
+    "fuente_url": "https://www.facebook.com/sili.garcia/posts/pfbid0ZrBcF9n8P9DVZnhLk4BvcV2StT7KndowW6wzPmQrcmEaAtMiJsy6VMHZCyiXZQqdl",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-12",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-19",
     "hora": "14:00",
     "lugar": "Plaza de San Carlos",
     "municipio": "Santa Cruz de Tenerife",
@@ -661,6 +713,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "21:00 (probable)",
+    "lugar": "San Isidro",
+    "municipio": "Granadilla de Abona",
+    "artista": "Nuevo Sabor, Nueva Ilusión",
+    "fuente": "Comisión de Fiestas San Isidro 2027 (vía Tenerife Suena, Facebook)",
+    "fuente_url": "https://facebook.com/61592700225778/posts/pfbid0wJJcHUSUh4vkpqQG5RQSxGfyv5FRgGsqAxJUBAPs95UnuxSMTMMFazEofs9MMB6Ql/",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-19",
@@ -1051,6 +1116,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "23:30",
+    "lugar": "Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "Grupo Guaydil",
+    "fuente": "Verbenas Canarias / Grupo Guaydil (cartel Navidad Valle de Guerra; el texto dice «viernes 26», en 2026 el 26 es sábado, día por confirmar)",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid031sFModSs14uJ9mEhpbX89kJfACFxw1rKy1J2fK1r5LkTTcUgTLcakvxRiAP5Q37Fl&id=61571901525201",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-13",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-29",
@@ -1718,6 +1796,19 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:00",
+    "lugar": "Plaza del Cristo",
+    "municipio": "La Laguna",
+    "artista": "Morocho, Pepe Benavente, Virginia Guantanamera, Edwin Rivera",
+    "fuente": "Ayuntamiento de La Laguna (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/Dg0GVs6DeAK/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
     "lugar": "Recinto junto al Ayuntamiento",
     "municipio": "Candelaria",
     "artista": "Columbia, Sabrosa, Wamampy, Tony del Cielo",
@@ -1751,19 +1842,6 @@
     "fuente_url": "https://www.elsauzal.es/actividad/programacion-el-sauzal-en-navidad-2026-2027/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00 (probable)",
-    "lugar": "Plaza del Cristo",
-    "municipio": "La Laguna",
-    "artista": "Morocho, Pepe Benavente, Virginia Guantanamera, Edwin Rivera",
-    "fuente": "Ayuntamiento de La Laguna (Instagram)",
-    "fuente_url": "https://www.instagram.com/p/Dg0GVs6DeAK/",
-    "formato": "Instagram",
-    "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "Tenerife"
   },
