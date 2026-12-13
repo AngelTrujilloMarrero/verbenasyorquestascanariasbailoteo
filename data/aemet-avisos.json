@@ -1,0 +1,83 @@
+{
+  "actualizado": "2026-12-13T18:54:56.798Z",
+  "alerts": [
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Norte de Gran Canaria",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659001VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Cumbres de Gran Canaria",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659003VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Este, sur y oeste de Gran Canaria",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659004VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Lanzarote",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659101VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Fuerteventura",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659201VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Lluvias. Este de La Palma",
+      "description": "Aviso de precipitación acumulada en una hora de nivel amarillo de 10:00 13-12-2026 WET (UTC) a 17:59 14-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261213102558_AFAZ659303PRP11418.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Lluvias. Cumbres de La Palma",
+      "description": "Aviso de precipitación acumulada en una hora de nivel amarillo de 12:00 13-12-2026 WET (UTC) a 23:59 13-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261213005332_AFAZ659302PRP11400.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Lluvias. Oeste de La Palma",
+      "description": "Aviso de precipitación acumulada en una hora de nivel amarillo de 12:00 13-12-2026 WET (UTC) a 23:59 13-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261213005332_AFAZ659304PRP11400.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. La Gomera",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659401VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. El Hierro",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659501VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Norte de Tenerife",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659601VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Área metropolitana de Tenerife",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659602VSVI1300.xml"
+    },
+    {
+      "level": "yellow",
+      "phenomenon": "Aviso. Nivel amarillo. Polvo en suspensión. Este, sur y oeste de Tenerife",
+      "description": "Aviso de visibilidad de nivel amarillo de 10:00 12-12-2026 WET (UTC) a 23:59 12-12-2026 WET (UTC).",
+      "link": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20261211103256_AFAZ659603VSVI1300.xml"
+    }
+  ]
+}

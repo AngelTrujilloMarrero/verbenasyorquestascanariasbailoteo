@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import verbenasLocal from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
+import aemetAvisosData from '../../data/aemet-avisos.json';
 
 // Base de datos del año pasado (estadísticas 2024-2025), la misma que usa
 // Formaciones: nombre canónico, cuentas/alias y recuentos por año. En la
@@ -28,6 +29,10 @@ const ISLAS = [
 const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 // Solo se usa la URL pública de la base de datos. No hay apiKey ni secretos en este sitio.
 const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
+// Avisos AEMET de las siete islas, descargados en el build (scripts/fetch-aemet-avisos.mjs):
+// AEMET no envía cabecera CORS y el navegador no puede leer sus RSS directamente. En la
+// página se mezclan con los de Tenerife en vivo del servicio de Vercel (multibuscador).
+const aemetAvisos = (aemetAvisosData as any)?.alerts || [];
 const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sort().pop() || '';
 ---
 <Layout title="Verbenas y Orquestas Canarias Bailoteo - Agenda de verbenas de Canarias">
@@ -71,7 +76,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     <span><i style="background:#ef4444"></i>FIN DE AÑO</span>
   </div>
 
-  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS }}>
+  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
     const contadorEl = document.getElementById('contador');
@@ -157,8 +162,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     let islaSel = 'Tenerife';
 
     // Tiempo: como en la antigua web, Open-Meteo (sin clave) con enlace a Windy.
-    // Coordenadas de los municipios, copiadas del geocoding de DeBelingoConAngel
-    // (Arico no estaba en esa lista: se añade su centro aproximado).
+    // Coordenadas de las cabeceras de los 88 municipios de las siete islas, del
+    // geocoding de Open-Meteo; las de Tenerife vienen de la antigua web
+    // (Arico, que no estaba en esa lista, se añadió con su centro aproximado).
     const COORDS = {
       'Adeje': [28.1263, -16.7433], 'Arafo': [28.3463, -16.3989], 'Arona': [28.0377, -16.6904],
       'Buenavista del Norte': [28.3424, -16.8722], 'Candelaria': [28.3581, -16.3843],
@@ -173,7 +179,37 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       'Santiago del Teide': [28.2833, -16.8333], 'Tacoronte': [28.4667, -16.4167],
       'Tegueste': [28.5167, -16.3333], 'La Victoria de Acentejo': [28.4328, -16.4674],
       'Vilaflor de Chasna': [28.1, -16.6333], 'Los Silos': [28.3662, -16.8164], 'Arico': [28.1833, -16.4833],
+      // Gran Canaria
+      'Agaete': [28.1002, -15.7], 'Agüimes': [27.9054, -15.4461], 'Artenara': [28.0206, -15.6469],
+      'Arucas': [28.1198, -15.5233], 'Firgas': [28.1071, -15.563], 'Gáldar': [28.147, -15.6502],
+      'Ingenio': [27.9185, -15.4343], 'Las Palmas de Gran Canaria': [28.1018, -15.4157], 'Mogán': [27.8838, -15.7254],
+      'Moya': [28.1111, -15.5829], 'San Bartolomé de Tirajana': [27.9248, -15.5733], 'Santa Brígida': [28.032, -15.5043],
+      'Santa Lucía de Tirajana': [27.9117, -15.5407], 'Santa María de Guía de Gran Canaria': [28.1397, -15.6329], 'Tejeda': [27.9951, -15.6154],
+      'Telde': [27.9924, -15.4192], 'Teror': [28.0606, -15.5491], 'Valleseco': [28.0433, -15.5762],
+      'Valsequillo de Gran Canaria': [27.9856, -15.4972], 'Vega de San Mateo': [28.0089, -15.5333], 'La Aldea de San Nicolás': [27.9891, -15.7813],
+      // Lanzarote
+      'Arrecife': [28.963, -13.5477], 'Haría': [29.1455, -13.4999], 'San Bartolomé': [29.0009, -13.613],
+      'Teguise': [29.0605, -13.564], 'Tías': [28.9611, -13.645], 'Tinajo': [29.0633, -13.6765],
+      'Yaiza': [28.9568, -13.7653],
+      // Fuerteventura
+      'Antigua': [28.4231, -14.0138], 'Betancuria': [28.4263, -14.0755], 'La Oliva': [28.6105, -13.9291],
+      'Pájara': [28.3504, -14.1076], 'Puerto del Rosario': [28.5004, -13.8627], 'Tuineje': [28.3237, -14.0472],
+      // La Palma
+      'Barlovento': [28.8271, -17.8038], 'Breña Alta': [28.65, -17.7833], 'Breña Baja': [28.6301, -17.7895],
+      'Fuencaliente de La Palma': [28.4924, -17.8453], 'Garafía': [28.8167, -17.9333], 'Los Llanos de Aridane': [28.6585, -17.9182],
+      'El Paso': [28.6501, -17.8827], 'Puntagorda': [28.7749, -17.9774], 'Puntallana': [28.7333, -17.7333],
+      'San Andrés y Sauces': [28.8029, -17.7761], 'Santa Cruz de La Palma': [28.6835, -17.7642], 'Tazacorte': [28.6419, -17.9339],
+      'Tijarafe': [28.7, -17.95], 'Villa de Mazo': [28.6091, -17.778],
+      // La Gomera
+      'Agulo': [28.1878, -17.1968], 'Alajeró': [28.062, -17.2407], 'Hermigua': [28.1677, -17.1905],
+      'San Sebastián de La Gomera': [28.0916, -17.1133], 'Valle Gran Rey': [28.085, -17.3339], 'Vallehermoso': [28.1794, -17.2666],
+      // El Hierro
+      'El Pinar de El Hierro': [27.7201, -17.9692], 'Frontera': [27.754, -18.0037], 'Valverde': [27.8063, -17.9158],
+      // Alias cortos frecuentes de los nombres oficiales.
+      'Las Palmas': [28.1018, -15.4157], 'Santa María de Guía': [28.1397, -15.6329], 'La Aldea': [27.9891, -15.7813],
+      'Mazo': [28.6091, -17.778], 'El Pinar': [27.7201, -17.9692], 'San Sebastián': [28.0916, -17.1133],
     };
+    const COORDS_PLANO = Object.fromEntries(Object.entries(COORDS).map(([nombre, coords]) => [textoPlano(nombre), coords]));
     const cacheTiempo = {};
     function iconoTiempo(code, isDay) {
       if (code === 0) return isDay === 0 ? '🌙 Despejado' : '☀️ Despejado';
@@ -190,7 +226,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       document.querySelectorAll('.tiempo').forEach((el) => {
         const fecha = el.dataset.fecha, hora = el.dataset.hora || '', municipio = el.dataset.municipio || '';
-        const coords = COORDS[municipio];
+        const coords = COORDS[municipio] || COORDS_PLANO[textoPlano(municipio)];
         const windy = coords ? `https://www.windy.com/${coords[0]}/${coords[1]}?${coords[0]},${coords[1]},12` : 'https://www.windy.com/28.468/-16.255?28.468,-16.255,12';
         el.innerHTML = `🌤️ <a href="${windy}" target="_blank" rel="noopener" style="color:#9ca3af">Ver en Windy ↗</a>`;
         if (!fecha || !coords) return;
@@ -326,32 +362,55 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     }
 
     // Avisos AEMET sobre el propio evento, como en la antigua web:
-    // useAemetAlerts.getAlertForEvent + WeatherIcon. El municipio se traduce
-    // a zona AEMET (Metropolitana/Norte/Sur/Cumbres) y el aviso solo se
-    // muestra si afecta a esa zona y la verbena cae dentro de su vigencia.
+    // useAemetAlerts.getAlertForEvent + WeatherIcon. Cada municipio pertenece
+    // a una zona de avisos (detalle oficial de AEMET: municipios por zonas) y
+    // el aviso solo se muestra si afecta a esa zona y la verbena cae dentro
+    // de su vigencia. El nombre de la zona es el que trae el fenómeno tras el
+    // último punto («… Lluvias. Oeste de La Palma»), sin el sufijo «- Costa».
     const ZONAS_AEMET = {
-      'Santa Cruz': 'Metropolitana', 'Laguna': 'Metropolitana', 'Rosario': 'Metropolitana', 'Tegueste': 'Metropolitana',
-      'Buenavista': 'Norte', 'Silos': 'Norte', 'Tanque': 'Norte', 'Garachico': 'Norte', 'Icod': 'Norte',
-      'Guancha': 'Norte', 'San Juan': 'Norte', 'Realejos': 'Norte', 'Puerto': 'Norte', 'Orotava': 'Norte',
-      'Santa Úrsula': 'Norte', 'Victoria': 'Norte', 'Matanza': 'Norte', 'Sauzal': 'Norte', 'Tacoronte': 'Norte',
-      'Candelaria': 'Sur', 'Arafo': 'Sur', 'Güímar': 'Sur', 'Fasnia': 'Sur', 'Arona': 'Sur', 'Adeje': 'Sur',
-      'Guía': 'Sur', 'Santiago': 'Sur', 'San Miguel': 'Sur', 'Granadilla': 'Sur', 'Vilaflor': 'Sur', 'Arico': 'Sur',
+      'Tenerife': {
+        'Área metropolitana de Tenerife': ['Santa Cruz de Tenerife', 'La Laguna', 'El Rosario', 'Tegueste', 'Candelaria', 'Tacoronte'],
+        'Norte de Tenerife': ['Buenavista del Norte', 'Garachico', 'La Guancha', 'Icod de los Vinos', 'La Matanza de Acentejo', 'La Orotava', 'Puerto de la Cruz', 'Los Realejos', 'San Juan de la Rambla', 'Santa Úrsula', 'El Sauzal', 'Los Silos', 'El Tanque', 'La Victoria de Acentejo'],
+        'Este, sur y oeste de Tenerife': ['Adeje', 'Arafo', 'Arico', 'Arona', 'Fasnia', 'Granadilla de Abona', 'Guía de Isora', 'Güímar', 'San Miguel de Abona', 'Santiago del Teide', 'Vilaflor de Chasna'],
+      },
+      'Gran Canaria': {
+        'Norte de Gran Canaria': ['Agaete', 'Arucas', 'Firgas', 'Gáldar', 'Moya', 'Las Palmas de Gran Canaria', 'Santa Brígida', 'Santa María de Guía de Gran Canaria', 'Teror', 'Valleseco'],
+        'Cumbres de Gran Canaria': ['Tejeda', 'Vega de San Mateo'],
+        'Este, sur y oeste de Gran Canaria': ['Agüimes', 'Artenara', 'Ingenio', 'Mogán', 'San Bartolomé de Tirajana', 'La Aldea de San Nicolás', 'Santa Lucía de Tirajana', 'Telde', 'Valsequillo de Gran Canaria'],
+      },
+      'La Palma': {
+        'Cumbres de La Palma': ['El Paso'],
+        'Este de La Palma': ['Barlovento', 'Breña Alta', 'Breña Baja', 'Puntallana', 'San Andrés y Sauces', 'Santa Cruz de La Palma', 'Villa de Mazo'],
+        'Oeste de La Palma': ['Fuencaliente de La Palma', 'Garafía', 'Los Llanos de Aridane', 'Puntagorda', 'Tazacorte', 'Tijarafe'],
+      },
+      'Lanzarote': { 'Lanzarote': ['Arrecife', 'Haría', 'San Bartolomé', 'Teguise', 'Tías', 'Tinajo', 'Yaiza'] },
+      'Fuerteventura': { 'Fuerteventura': ['Antigua', 'Betancuria', 'La Oliva', 'Pájara', 'Puerto del Rosario', 'Tuineje'] },
+      'La Gomera': { 'La Gomera': ['Agulo', 'Alajeró', 'Hermigua', 'San Sebastián de La Gomera', 'Valle Gran Rey', 'Vallehermoso'] },
+      'El Hierro': { 'El Hierro': ['Frontera', 'Valverde', 'El Pinar de El Hierro'] },
     };
-    let avisosAemet = [];
-    function zonaDe(municipio) {
-      const m = (municipio || '').toLowerCase();
-      for (const [clave, zona] of Object.entries(ZONAS_AEMET)) {
-        if (m.includes(clave.toLowerCase())) return zona;
+    const ZONA_DE_MUNICIPIO = {};
+    for (const [isla, zonas] of Object.entries(ZONAS_AEMET)) {
+      for (const [zona, municipios] of Object.entries(zonas)) {
+        for (const municipio of municipios) ZONA_DE_MUNICIPIO[`${isla}|${textoPlano(municipio)}`] = zona;
       }
-      return '';
+    }
+    // Alias cortos, como en las coordenadas.
+    ZONA_DE_MUNICIPIO['Gran Canaria|las palmas'] = 'Norte de Gran Canaria';
+    ZONA_DE_MUNICIPIO['Gran Canaria|santa maria de guia'] = 'Norte de Gran Canaria';
+    ZONA_DE_MUNICIPIO['Gran Canaria|la aldea'] = 'Este, sur y oeste de Gran Canaria';
+    ZONA_DE_MUNICIPIO['La Palma|mazo'] = 'Este de La Palma';
+    ZONA_DE_MUNICIPIO['La Gomera|san sebastian'] = 'La Gomera';
+    ZONA_DE_MUNICIPIO['El Hierro|el pinar'] = 'El Hierro';
+    // Los avisos del build (las siete islas) van primero; al llegar los de
+    // Tenerife en vivo del servicio de Vercel sustituyen a los del snapshot.
+    let avisosAemet = Array.isArray(aemetAvisos) ? [...aemetAvisos] : [];
+    function zonaDe(v) {
+      return ZONA_DE_MUNICIPIO[`${v.isla || 'Tenerife'}|${textoPlano(v.municipio)}`] || '';
     }
     function zonaDelAviso(a) {
-      const t = ((a.phenomenon || '') + ' ' + (a.description || '')).toLowerCase();
-      if (t.includes('metropolitana')) return 'Metropolitana';
-      if (t.includes('norte')) return 'Norte';
-      if (t.includes('este, sur y oeste')) return 'Sur';
-      if (t.includes('cumbres')) return 'Cumbres';
-      return '';
+      const f = a.phenomenon || '';
+      const zona = f.includes('. ') ? f.slice(f.lastIndexOf('. ') + 2).trim() : '';
+      return zona.replace(/\s*-\s*Costa$/i, '');
     }
     function vigenciaDe(a) {
       // "de 18:00 09-12-2026 WET (UTC) a 23:59 10-12-2026 WET (UTC)"
@@ -364,13 +423,14 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     }
     function avisosDeEvento(v) {
       if (!v.fecha || !avisosAemet.length) return [];
-      const zona = zonaDe(v.municipio);
+      const zona = zonaDe(v);
       if (!zona) return [];
       const h = (String(v.hora || '').match(/^(\d{1,2})/) || [])[1];
       const evMs = Date.UTC(+v.fecha.slice(0, 4), +v.fecha.slice(5, 7) - 1, +v.fecha.slice(8, 10), h !== undefined ? +h : 12, 0);
       return avisosAemet.filter((a) => {
         const za = zonaDelAviso(a);
-        if (za !== zona && za !== 'Cumbres') return false;
+        // «Cumbres de Tenerife» se mostró siempre en toda la isla (comportamiento de la antigua web).
+        if (za !== zona && !((v.isla || 'Tenerife') === 'Tenerife' && za === 'Cumbres de Tenerife')) return false;
         const [ini, fin] = vigenciaDe(a);
         if (ini === null || fin === null) return true;
         return evMs >= ini && evMs <= fin;
@@ -387,22 +447,35 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       if (p.includes('niebla') || p.includes('niebl')) return 'NI';
       return '⚠️';
     }
+    // Página de avisos de AEMET de la isla del evento (?p=6590…6596).
+    const AEMET_POR_ISLA = { 'Gran Canaria': 6590, 'Lanzarote': 6591, 'Fuerteventura': 6592, 'La Palma': 6593, 'La Gomera': 6594, 'El Hierro': 6595, 'Tenerife': 6596 };
     function alertasHtml(v) {
       const alertas = avisosDeEvento(v);
       if (!alertas.length) return '';
       const nombreNivel = { red: 'rojo', orange: 'naranja', yellow: 'amarillo' };
+      const p = AEMET_POR_ISLA[v.isla || 'Tenerife'] || 6596;
       return alertas.map((a) => {
         const nivel = nombreNivel[a.level] || 'aviso';
         const titulo = `Alerta AEMET ${nivel}: ${a.phenomenon || ''}`;
-        return `<a class="alerta alerta-${esc(a.level || 'yellow')}" href="https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596" target="_blank" rel="noopener" title="${esc(titulo)}" onclick="event.stopPropagation()">⚠️ ${esc(codigoFenomeno(a.phenomenon))}</a>`;
+        return `<a class="alerta alerta-${esc(a.level || 'yellow')}" href="https://www.aemet.es/es/eltiempo/prediccion/avisos?w=hoy&p=${p}" target="_blank" rel="noopener" title="${esc(titulo)}" onclick="event.stopPropagation()">⚠️ ${esc(codigoFenomeno(a.phenomenon))}</a>`;
       }).join('');
     }
+    // Tenerife en vivo desde el servicio de Vercel (multibuscador), cuya
+    // variable apunta al feed de AEMET de Tenerife y así se salta el bloqueo
+    // CORS de AEMET. Si se crean variables equivalentes para las demás islas,
+    // basta añadir sus URLs aquí: mandan sobre el snapshot del build.
+    const AVISOS_EN_VIVO = ['https://multibuscador.vercel.app/api/aemet-avisos'];
     function cargarAvisos() {
-      fetch('https://multibuscador.vercel.app/api/aemet-avisos')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          avisosAemet = (d && d.alerts) || [];
-          if (avisosAemet.length) render();
+      Promise.allSettled(AVISOS_EN_VIVO.map((url) => fetch(url).then((r) => (r.ok ? r.json() : null))))
+        .then((resultados) => {
+          const ok = resultados.some((r) => r.status === 'fulfilled' && r.value);
+          if (!ok) return; // Sin respuesta en vivo: queda el snapshot del build.
+          const enVivo = resultados.flatMap((r) => (r.status === 'fulfilled' && r.value ? (r.value.alerts || []) : []));
+          const deTenerife = (a) => zonaDelAviso(a).endsWith('de Tenerife');
+          const clave = (a) => `${a.phenomenon}|${a.description}|${a.link || ''}`;
+          const clavesVivas = new Set(enVivo.map(clave));
+          avisosAemet = [...enVivo, ...avisosAemet.filter((a) => !deTenerife(a) && !clavesVivas.has(clave(a)))];
+          render();
         })
         .catch(() => {});
     }

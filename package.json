@@ -7,6 +7,7 @@
   "scripts": {
     "build": "astro build",
     "dev": "astro dev",
+    "fetch-aemet": "node scripts/fetch-aemet-avisos.mjs",
     "preview": "astro preview"
   },
   "type": "module",

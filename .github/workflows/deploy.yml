@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Cada 3 horas para refrescar los avisos AEMET del build (data/aemet-avisos.json).
+    - cron: '15 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Fetch AEMET warnings
+        run: node scripts/fetch-aemet-avisos.mjs
       - name: Build with Astro
         run: npm run build
       - name: Setup Pages
