@@ -259,7 +259,6 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
               const open = abierto.has(id);
               const ids = identificarFormaciones(v.artista);
               const nombresBD = ids.map((f) => f.nombre).join(' · ');
-              const ids2025 = ids.filter((f) => f.c2025 > 0);
               // En la vista «Todas las islas» cada tarjeta muestra su isla
               // (icono + nombre); con una isla elegida es redundante.
               const islaInfo = ISLAS.find((x) => x.slug === (v.isla || 'Tenerife')) || ISLAS[0];
@@ -276,17 +275,13 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
               </div>
               <div class="card-sep"><span>Verbenas y Orquestas Canarias Bailoteo</span></div>
               <div class="card-artista">🎵 <span>${esc(nombresBD || v.artista || 'Verbena')}</span></div>
-              ${ids2025.length ? `
-              <div class="card-formaciones-bd">
-                ${ids2025.map((f) => `<span class="pildora pildora-morado">🎵 ${esc(f.nombre)} · 2025: <strong>${f.c2025}</strong></span>`).join('')}
-              </div>` : ''}
               ${ids.length && v.artista && textoPlano(v.artista) !== textoPlano(nombresBD) ? `<div class="card-cartel-original">Cartel: ${esc(v.artista)}</div>` : ''}
               ${open ? `
               <div class="card-detalle">
                 <h4>ℹ️ Información de la verbena</h4>
                 ${ids.length
-                  ? `<p><strong>🎵 Base de datos 2025:</strong> ${ids.map((f) => `${esc(f.nombre)}${f.tipo ? ` (${esc(f.tipo)})` : ''} — ${f.c2025} verbenas en 2025${f.c2024 ? ` · ${f.c2024} en 2024` : ''}`).join(' · ')}</p><p><a href="${base}formaciones/">Ver formaciones →</a></p>`
-                  : `<p>Este cartel no se ha identificado en la base de datos de 2025; se muestra tal cual viene en la fuente.</p>`}
+                  ? `<p><strong>🎵 Formación:</strong> ${ids.map((f) => `${esc(f.nombre)}${f.tipo ? ` (${esc(f.tipo)})` : ''}`).join(' · ')}</p><p><a href="${base}formaciones/">Ver formaciones →</a></p>`
+                  : `<p>Este cartel no se ha identificado en la base de datos de formaciones; se muestra tal cual viene en la fuente.</p>`}
                 ${v.fuente ? `<p>Fuente: ${esc(v.fuente)}${v.formato ? ` (${esc(v.formato)})` : ''}</p>` : ''}
                 <div class="botones">
                   <a class="boton boton-titsa" href="${mapsLink(v)}" target="_blank" rel="noopener">🚌 TITSA</a>
