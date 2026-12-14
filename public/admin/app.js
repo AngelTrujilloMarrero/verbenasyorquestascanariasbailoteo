@@ -1,4 +1,5 @@
-// Panel del admin en la nube: exige Firebase Auth; todas las peticiones llevan ID token.
+// Panel de administración de verbenas: Firebase Auth + RTDB directa (sin backend).
+// Las reglas de la base de datos permiten escribir solo al usuario ADMIN_UID.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
@@ -6,20 +7,15 @@ const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); retu
 let verbenas = [];
 let editandoClave = null;
 let auth = null;
-let getIdToken = null;
+let db = null;
+let ref = null;
+let set = null;
+let remove = null;
+let signOutFn = null;
 
 function mensaje(texto, tipo = '') {
   const m = $('#mensaje'); m.textContent = texto; m.className = tipo;
 }
-async function api(ruta, opciones = {}) {
-  const token = await getIdToken();
-  const r = await fetch(ruta, { ...opciones, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(opciones.headers || {}) } });
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 401) { await auth.signOut(); throw new Error('Sesión caducada: vuelve a entrar.'); }
-  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
-  return j;
-}
-
 function visibles() {
   const q = $('#busca').value.trim().toLowerCase();
   const isla = $('#filtro-isla').value;
@@ -36,7 +32,7 @@ function render() {
     <tr>
       <td>${esc(v.fecha)}${v.hora ? `<br><span class="origen">${esc(v.hora)}</span>` : ''}</td>
       <td>${esc(v.municipio)}<br><span class="origen">${esc(v.isla)}</span></td>
-      <td><strong>${esc(v.artista)}</strong><br><span class="origen">${esc(v.origen || '')}</span></td>
+      <td><strong>${esc(v.artista)}</strong>${v.origen ? `<br><span class="origen">${esc(v.origen)}</span>` : ''}</td>
       <td>${esc(v.lugar)}</td>
       <td>${v.fuente_url ? `<a href="${esc(v.fuente_url)}" target="_blank" rel="noopener">${esc(v.fuente || 'fuente')}</a>` : esc(v.fuente || '')}</td>
       <td class="acciones">
@@ -46,17 +42,43 @@ function render() {
     </tr>`).join('') : '<tr><td colspan="6">Sin resultados con ese filtro.</td></tr>';
 }
 
+// Suscripción en vivo a Firebase RTDB: cualquier cambio externo aparece solo.
 async function cargar() {
-  mensaje('Cargando verbenas…');
   try {
-    const datos = await api('/admin/api/verbenas');
-    verbenas = datos.verbenas || [];
+    const snap = await (await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js')).get(ref(db, 'verbenas'));
+    const datos = snap.val() || {};
+    verbenas = Object.entries(datos).map(([clave, v]) => ({ clave, ...v }));
+    // El dato local sirve para identificar las que están también en el JSON de la web.
+    let locales = [];
+    try { locales = await (await fetch('/data-verbenas.json')).json(); } catch {}
+    const porTupla = new Map(locales.map((v) => [`${v.fecha}|${(v.lugar||'').toLowerCase()}|${(v.artista||'').toLowerCase()}`, true]));
+    verbenas.forEach((v) => {
+      if (porTupla.has(`${v.fecha}|${(v.lugar||'').toLowerCase()}|${(v.artista||'').toLowerCase()}`)) v.origen = 'Firebase + JSON';
+    });
     const islas = [...new Set(verbenas.map((v) => v.isla).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
     const sel = $('#filtro-isla'); const actual = sel.value;
     sel.innerHTML = '<option value="">Todas las islas</option>' + islas.map((i) => `<option>${esc(i)}</option>`).join('');
     sel.value = actual;
     render(); mensaje('');
-  } catch (e) { mensaje(`Error al cargar: ${e.message}`, 'error'); }
+  } catch (e) {
+    mensaje(`Error al cargar: ${e.message}`, 'error');
+  }
+}
+
+const slug = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const claveDe = (v) => [v.fecha, slug(v.lugar), slug(v.artista)].filter(Boolean).join('-');
+function campos() {
+  const hoy = new Date().toISOString().slice(0, 10);
+  const f = $('#form-verbena');
+  const v = {
+    fecha: f.elements.fecha.value.trim(), hora: f.elements.hora.value.trim(),
+    lugar: f.elements.lugar.value.trim(), municipio: f.elements.municipio.value.trim(),
+    artista: f.elements.artista.value.trim(), fuente: f.elements.fuente.value.trim(),
+    fuente_url: f.elements.fuente_url.value.trim(), formato: f.elements.formato.value.trim(),
+    fecha_detectada: hoy, estado: f.elements.estado.value, isla: f.elements.isla.value,
+  };
+  if (!v.fecha || !v.lugar || !v.artista) throw new Error('Faltan fecha, lugar o artista.');
+  return v;
 }
 function rellenar(v) {
   const f = $('#form-verbena');
@@ -74,10 +96,11 @@ function cancelar() {
 
 $('#form-verbena').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const cuerpo = Object.fromEntries(new FormData(e.target).entries());
   try {
-    if (editandoClave) await api(`/admin/api/verbenas/${encodeURIComponent(editandoClave)}`, { method: 'PUT', body: JSON.stringify(cuerpo) });
-    else await api('/admin/api/verbenas', { method: 'POST', body: JSON.stringify(cuerpo) });
+    const v = campos();
+    const destino = claveDe(v);
+    if (editandoClave && editandoClave !== destino) await remove(ref(db, `verbenas/${editandoClave}`));
+    await set(ref(db, `verbenas/${destino}`), v);
     mensaje(editandoClave ? 'Verbena actualizada en Firebase.' : 'Verbena añadida a Firebase.', 'ok');
     cancelar(); await cargar();
   } catch (err) { mensaje(`No se pudo guardar: ${err.message}`, 'error'); }
@@ -101,7 +124,7 @@ document.addEventListener('click', async (e) => {
     const motivo = prompt('Motivo del borrado (cancelada, duplicada, errónea…):', '');
     if (motivo === null) return;
     try {
-      await api(`/admin/api/verbenas/${encodeURIComponent(v.clave)}`, { method: 'DELETE', body: JSON.stringify({ motivo }) });
+      await remove(ref(db, `verbenas/${encodeURIComponent(v.clave)}`));
       mensaje(`Verbena borrada de Firebase${motivo ? ` (motivo: ${motivo})` : ''}.`, 'ok');
       if (editandoClave === v.clave) cancelar(); await cargar();
     } catch (err) { mensaje(`No se pudo borrar: ${err.message}`, 'error'); }
@@ -111,18 +134,18 @@ document.addEventListener('click', async (e) => {
 for (const id of ['#busca', '#filtro-isla', '#solo-proximas']) {
   $(id).addEventListener('input', render); $(id).addEventListener('change', render);
 }
-
 $('#btn-entrar').addEventListener('click', async () => {
-  const email = $('#email').value.trim(); const password = $('#password').value;
+  const { signInWithEmailAndPassword } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
   $('#error-login').textContent = '';
-  try { await auth.signInWithEmailAndPassword(email, password); }
+  try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#password').value); }
   catch (e) { $('#error-login').textContent = e.message; }
 });
-$('#btn-salir').addEventListener('click', async () => { await auth.signOut(); });
+$('#btn-salir').addEventListener('click', async () => { await signOutFn(auth); });
 
-window.addEventListener('firebase-listo', () => {
-  ({ auth, getIdToken } = window.__adminAuth);
-  const { onAuthStateChanged } = window.__adminAuth;
+window.addEventListener('firebase-listo', async () => {
+  const { getDatabase, ref: r, set: s, remove: rm } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js');
+  const { onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+  db = getDatabase(); ref = r; set = s; remove = rm; signOutFn = window.__adminAuth.signOut;
   onAuthStateChanged(auth, (user) => {
     if (user) {
       $('#login').classList.add('oculto'); $('#contenido').classList.remove('oculto');

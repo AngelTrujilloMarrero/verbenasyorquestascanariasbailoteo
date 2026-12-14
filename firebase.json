@@ -6,22 +6,12 @@
   "database": {
     "rules": "database.rules.json"
   },
-  "functions": [
-    {
-      "source": "functions",
-      "codebase": "admin",
-      "runtime": "nodejs22",
-      "ignore": ["node_modules", ".git", "*.local"]
-    }
-  ],
   "hosting": {
     "public": "dist",
     "site": "verbenasdetenerife-b9f68",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
-      { "source": "/admin", "function": { "functionId": "admin", "region": "europe-west1" } },
-      { "source": "/admin/app.js", "function": { "functionId": "admin", "region": "europe-west1" } },
-      { "source": "/admin/api/**", "function": { "functionId": "admin", "region": "europe-west1" } }
+      { "source": "/admin", "destination": "/admin/index.html" }
     ]
   }
 }

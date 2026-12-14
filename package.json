@@ -5,7 +5,7 @@
   "name": "Verbenasdetenerife",
   "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "astro build && node scripts/copy-admin.mjs",
     "dev": "astro dev",
     "fetch-aemet": "node scripts/fetch-aemet-avisos.mjs",
     "preview": "astro preview",

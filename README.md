@@ -596,21 +596,19 @@ npm run admin
 - Cada cambio sigue el orden de sincronización del proyecto: **primero Firebase** (`/verbenas`, clave determinista fecha-lugar-artista), **después** `data/verbenas.json`. La subida a GitHub no es automática: solo al pulsar «Subir a git» (commit + push de `data/verbenas.json` a `main`).
 - Es una herramienta de un solo usuario sin dependencias npm: servidor Node (`admin/server.mjs`) + página estática (`admin/index.html`/`app.js`). No se despliega a la web.
 
-### Admin en la web (`functions/`, Firebase Hosting)
+### Admin en la web (`public/admin/`, Firebase Hosting — sin coste)
 
-El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`** con un **panel de login de Firebase Auth** y una Cloud Function HTTPS europea (`admin`, en `functions/index.js`). GitHub Pages sigue publicando la web como hasta ahora; Firebase Hosting sirve el panel en `/admin` y reenvía `/admin/api/**` a la función (`firebase.json`).
+El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`**. Es una página estática servida por Firebase Hosting (plan gratuito Spark, sin Cloud Functions ni Blaze): hace login con **Firebase Auth** y escribe **directamente en la Realtime Database** con el SDK web, en la misma ruta `/verbenas` que lee la portada. Por eso **cualquier cambio aquí se ve en la web al instante**. GitHub Pages sigue publicando la web como hasta ahora.
 
-- Cada petición al API lleva el **ID token** del usuario (`Authorization: Bearer`); la función lo verifica con `firebase-admin` y solo deja entrar a los emails listados en la variable de entorno `ADMIN_EMAILS` (separados por comas). Sin token o con un usuario no autorizado: 401/403.
-- La función escribe en `/verbenas` con el **service account** de Firebase Functions (ADC), no con credenciales en el repo. Las reglas (`database.rules.json`) dejan la lectura pública —la web la necesita— y prohíben la escritura directa: solo puede escribir el backend.
-- La configuración web de Firebase en `functions/panel/index.html` es pública (apiKey, projectId, appId del proyecto); **no es un secreto**. El usuario se crea en Firebase Authentication (consola > Authentication > Users).
-- No hay botón de «subir a git» en la versión web: la web lee Firebase en tiempo real, y `data/verbenas.json` sigue siendo la copia que se regenera en cada barrido. Para publicar cambios en GitHub, usar el admin local.
+- Seguridad en las reglas (`database.rules.json`, desplegadas): `/verbenas` se puede **leer** sin autenticar (la web lo necesita) y solo se puede **escribir** con el usuario autenticado `atrujimar@gmail.com`. Un anónimo recibe 401 al intentar escribir (comprobado). Para dar acceso a otro email, basta con cambiar esa regla y volver a desplegarla.
+- La configuración web de Firebase en `public/admin/index.html` es pública (apiKey, projectId, appId del proyecto); **no es un secreto**. El usuario se crea en Firebase Console → Authentication → Users (email + contraseña).
+- `npm run build` genera `dist/` (la web) y `scripts/copy-admin.mjs` añade el snapshot `dist/admin/data-verbenas.json` para marcar qué verbenas están también en el JSON local.
+- No hay botón de «subir a git» en la versión web: la web lee Firebase en vivo y `data/verbenas.json` se regenera en cada barrido. Para publicar cambios en GitHub, usar el admin local.
 - Despliegue (CLI de Firebase ya autenticada en la máquina de Ángel):
 
 ```bash
-npm ci                         # dependencias de la web (Astro)
-cd functions && npm install    # firebase-admin y firebase-functions
-cd .. && npm run build         # Astro genera dist/ (lo sirve Firebase Hosting)
-firebase deploy --only functions:admin,hosting --project verbenasdetenerife-b9f68
+npm run build
+firebase deploy --only hosting,database --project verbenasdetenerife-b9f68
 ```
 
 ## Publicación
