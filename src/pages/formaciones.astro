@@ -16,7 +16,7 @@ const formacionesBase = formacionesData as any[];
 // Redes y contactos de las formaciones, por nombre canónico. Se alimentan de
 // las cuentas públicas monitorizadas (data/instagram-cuentas.json) y de los
 // contactos publicados en el repo antiguo (src/data/orchestras.ts).
-const contactos = redes as Record<string, { facebook?: string; instagram?: string; website?: string; email?: string }>;
+const contactos = redes as Record<string, { facebook?: string; instagram?: string; website?: string; youtube?: string; tiktok?: string; email?: string }>;
 
 type Stats = { nombre: string; tipo: string; c2024: number; c2025: number; actual: number; ultima: string; alias: string[] };
 const stats = new Map<string, Stats>();
@@ -110,6 +110,8 @@ function fechaBonita(iso: string) {
                   {c.facebook && <a href={c.facebook} target="_blank" rel="noopener" aria-label={`Facebook de ${f.nombre}`}>📘</a>}
                   {c.instagram && <a href={c.instagram} target="_blank" rel="noopener" aria-label={`Instagram de ${f.nombre}`}>📸</a>}
                   {c.website && <a href={c.website} target="_blank" rel="noopener" aria-label={`Web de ${f.nombre}`}>🌐</a>}
+                  {c.youtube && <a href={c.youtube} target="_blank" rel="noopener" aria-label={`YouTube de ${f.nombre}`}>▶️</a>}
+                  {c.tiktok && <a href={c.tiktok} target="_blank" rel="noopener" aria-label={`TikTok de ${f.nombre}`}>🎵</a>}
                   {c.email && <a href={`mailto:${c.email}`} aria-label={`Email de ${f.nombre}`}>✉️</a>}
                 </div>
               )}

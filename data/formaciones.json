@@ -86,7 +86,9 @@
   {
     "nombre": "Fernandito",
     "tipo": "Cantante",
-    "cuentas": [],
+    "cuentas": [
+      "El Ferna"
+    ],
     "c2024": 4,
     "c2025": 41
   },
@@ -584,7 +586,9 @@
   {
     "nombre": "Seisd6",
     "tipo": "Orquesta",
-    "cuentas": [],
+    "cuentas": [
+      "Seis de Seis"
+    ],
     "c2024": 1,
     "c2025": 8
   },
@@ -675,7 +679,8 @@
     "nombre": "Grupo Bomba",
     "tipo": "Grupo musical",
     "cuentas": [
-      "Grupo Bomba"
+      "Grupo Bomba",
+      "Bomba de Fuerteventura"
     ],
     "c2024": 1,
     "c2025": 5
@@ -766,9 +771,11 @@
   {
     "nombre": "Sergio Tejera (Tributo Frankie Ruíz)",
     "tipo": "Orquesta",
-    "cuentas": [],
+    "cuentas": [
+      "Tributo A Frankie Ruiz"
+    ],
     "c2024": 0,
-    "c2025": 4
+    "c2025": 6
   },
   {
     "nombre": "Armonía Show",
@@ -1076,13 +1083,6 @@
     "c2025": 2
   },
   {
-    "nombre": "Tributo A Frankie Ruiz",
-    "tipo": "Orquesta",
-    "cuentas": [],
-    "c2024": 0,
-    "c2025": 2
-  },
-  {
     "nombre": "Venezuela Sweet",
     "tipo": "Orquesta",
     "cuentas": [],
@@ -1187,13 +1187,6 @@
   },
   {
     "nombre": "Panorama Latino",
-    "tipo": "Orquesta",
-    "cuentas": [],
-    "c2024": 0,
-    "c2025": 0
-  },
-  {
-    "nombre": "Seis de Seis",
     "tipo": "Orquesta",
     "cuentas": [],
     "c2024": 0,
@@ -1925,13 +1918,6 @@
     "c2025": 0
   },
   {
-    "nombre": "Bomba de Fuerteventura",
-    "tipo": "Grupo musical",
-    "cuentas": [],
-    "c2024": 0,
-    "c2025": 0
-  },
-  {
     "nombre": "Cremita de Coco",
     "tipo": "Grupo musical",
     "cuentas": [],
@@ -2577,13 +2563,6 @@
     "c2025": 0
   },
   {
-    "nombre": "El Ferna",
-    "tipo": "Cantante",
-    "cuentas": [],
-    "c2024": 0,
-    "c2025": 0
-  },
-  {
     "nombre": "The Kings",
     "tipo": "Grupo musical",
     "cuentas": [],
@@ -2655,13 +2634,6 @@
   },
   {
     "nombre": "Essential Groove",
-    "tipo": "Grupo musical",
-    "cuentas": [],
-    "c2024": 0,
-    "c2025": 0
-  },
-  {
-    "nombre": "Que Chimba",
     "tipo": "Grupo musical",
     "cuentas": [],
     "c2024": 0,
