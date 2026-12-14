@@ -8,7 +8,8 @@
     "build": "astro build",
     "dev": "astro dev",
     "fetch-aemet": "node scripts/fetch-aemet-avisos.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "admin": "node admin/server.mjs"
   },
   "type": "module",
   "version": "0.1.0",

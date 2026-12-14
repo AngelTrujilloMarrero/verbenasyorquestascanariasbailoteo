@@ -583,6 +583,19 @@ npm run build
 
 `npm run build` debe pasar antes de subir. La lista de la portada se pinta con JavaScript desde `data/verbenas.json` y luego desde Firebase: un rastreador sin JS ve el estado vacío, eso es normal.
 
+### Admin local de verbenas (`admin/`)
+
+Panel local (solo en tu máquina, en `http://127.0.0.1:8787`) para mantener la lista de verbenas sin tocar JSON a mano, adaptado del antiguo Admin de DeBelingo y centrado en **quitar cosas**: borrar una verbena pide motivo, la guarda en una papelera (`admin/papelera.json`, fuera de git) y se puede restaurar desde ahí. También permite añadir y editar verbenas.
+
+```bash
+cp admin/.env.example admin/.env.local   # rellena FIREBASE_API_KEY y el usuario admin (nunca se commitea)
+npm run admin
+```
+
+- Sin `admin/.env.local` el panel funciona en **solo lectura** (Firebase permite leer sin clave; escribir devuelve 401: hace falta un usuario de Firebase Authentication del proyecto). Las credenciales viven solo en ese fichero local, nunca en el repo.
+- Cada cambio sigue el orden de sincronización del proyecto: **primero Firebase** (`/verbenas`, clave determinista fecha-lugar-artista), **después** `data/verbenas.json`. La subida a GitHub no es automática: solo al pulsar «Subir a git» (commit + push de `data/verbenas.json` a `main`).
+- Es una herramienta de un solo usuario sin dependencias npm: servidor Node (`admin/server.mjs`) + página estática (`admin/index.html`/`app.js`). No se despliega a la web.
+
 ## Publicación
 
 Al hacer push a `main`, el workflow `.github/workflows/deploy.yml` construye el sitio con Astro 7 (la versión de `.nvmrc`) y lo publica en GitHub Pages. El mismo workflow se repite cada 3 horas para refrescar los avisos AEMET, y antes de construir descarga los feeds RSS de AEMET de las siete islas con `scripts/fetch-aemet-avisos.mjs`. En el repositorio hay que tener activado Pages con origen **GitHub Actions**. Los archivos de workflow no se pueden editar por la API de GitHub (devuelve 403): hay que hacerlo por la web o el navegador.
