@@ -483,19 +483,6 @@
   {
     "fecha": "2026-12-13",
     "hora": "17:00",
-    "lugar": "Sociedad Balcón Canario, Las Ledas",
-    "municipio": "Breña Baja",
-    "artista": "Grupo Ilusión Gomera",
-    "fuente": "Verbenas de La Palma",
-    "fuente_url": "https://facebook.com/100086402606803/posts/pfbid0pf7uhRrGVVkLEQXUMp9Z296QEjFGH6d53bHgSjFjqyeQDTMGB772S2q3g9UEZHZTl/",
-    "formato": "publicación Facebook",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma"
-  },
-  {
-    "fecha": "2026-12-13",
-    "hora": "17:00",
     "lugar": "San Matías, La Laguna",
     "municipio": "La Laguna",
     "artista": "Concejales",
@@ -505,6 +492,19 @@
     "fecha_detectada": "2026-12-12",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-13",
+    "hora": "17:00",
+    "lugar": "Sociedad Balcón Canario, Las Ledas",
+    "municipio": "Breña Baja",
+    "artista": "Grupo Ilusión Gomera",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://facebook.com/100086402606803/posts/pfbid0pf7uhRrGVVkLEQXUMp9Z296QEjFGH6d53bHgSjFjqyeQDTMGB772S2q3g9UEZHZTl/",
+    "formato": "publicación Facebook",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-13",
@@ -612,6 +612,19 @@
   },
   {
     "fecha": "2026-12-18",
+    "hora": "22:00",
+    "lugar": "Garachico",
+    "municipio": "Garachico",
+    "artista": "Grupo Guaydil, DJ Sape",
+    "fuente": "Tenerife en Activo (programa Navidad Garachico)",
+    "fuente_url": "https://www.facebook.com/tnfactivo/posts/pfbid02QsgsCV6J2FBWMEuELdxEXNkj2j6f6jK9YBSefUsa4RbiakmryxAZwYTAKt3NhsDQl",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-14",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-18",
     "hora": "22:00 (probable)",
     "lugar": "Valle de Guerra",
     "municipio": "La Laguna",
@@ -654,7 +667,7 @@
     "hora": "10:00",
     "lugar": "San Antonio",
     "municipio": "La Orotava",
-    "artista": "Dani García, Tomás Hernández, Juan Malagua, Pati Guzmán, Fabio Hernández, Romen Rodríguez, Dúo Candela, Yaiza Cruz, Pepe Benavente, Cristian, David Pérez, Joel Tena, Aminadad Rodríguez, Morocho, Perlas del Norte",
+    "artista": "Dani García, Tomás Hernández, Juan Malagua, Alex Guzmán, Pati Guzmán, Fabio Hernández, Romen Rodríguez, Dúo Candela, Yaiza Cruz, Pepe Benavente, Cristian, David Pérez, Joel Tena, Aminadad Rodríguez, Morocho, Perlas del Norte",
     "fuente": "Sili García (cartel Gran Recogida de Juguetes, Comisión de Fiestas San Antonio 2027)",
     "fuente_url": "https://www.facebook.com/sili.garcia/posts/pfbid0ZrBcF9n8P9DVZnhLk4BvcV2StT7KndowW6wzPmQrcmEaAtMiJsy6VMHZCyiXZQqdl",
     "formato": "Facebook",
@@ -976,6 +989,19 @@
   },
   {
     "fecha": "2026-12-26",
+    "hora": "15:00",
+    "lugar": "Plaza de Las Palmas",
+    "municipio": "Arrecife",
+    "artista": "Gurfines, DJ Diego Díaz, Saoco, Mambo con Fuego, DJ Ale Ossorio, Dani Valiente, Mambo Latino, DJ Javi Fajardo",
+    "fuente": "Programa de Navidad de Arrecife 2026",
+    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-navidad-de-arrecife-con-conciertos-en-la-recova-y-la-plaza-de-las-palmas",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-14",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-26",
     "hora": "19:00",
     "lugar": "Plaza Roja de El Médano",
     "municipio": "Granadilla de Abona",
@@ -1093,19 +1119,6 @@
   },
   {
     "fecha": "2026-12-26",
-    "hora": "22:00 (probable)",
-    "lugar": "Arrecife",
-    "municipio": "Arrecife",
-    "artista": "Saoco",
-    "fuente": "SAOCO (Facebook)",
-    "fuente_url": "https://www.facebook.com/Saocoorquesta/posts/pfbid0248C2x9MW2gUbCYPhtuVBpiwpavGsYQPDDpDEvWhdpsHzYyihfo921P5jvCM2nJS3l",
-    "formato": "Facebook",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Lanzarote"
-  },
-  {
-    "fecha": "2026-12-26",
     "hora": "23:30",
     "lugar": "Plaza de Santiago",
     "municipio": "Gáldar",
@@ -1220,6 +1233,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza de Porís de Abona",
+    "municipio": "Arico",
+    "artista": "Resistencia Latina, David Pérez",
+    "fuente": "Ayuntamiento de Arico (programa Navidad 2026/2027)",
+    "fuente_url": "https://www.teneriffa-news.com/es/agenda/agenda-tenerife/navidad-arico-2026-2027-mercadillo",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-14",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -1665,14 +1691,27 @@
   },
   {
     "fecha": "2026-12-31",
-    "hora": "22:00 (probable)",
+    "hora": "22:00",
     "lugar": "Plaza de La Candelaria",
     "municipio": "Santa Cruz de Tenerife",
     "artista": "Pepe Benavente, Saoco",
     "fuente": "Ayuntamiento de Santa Cruz de Tenerife",
     "fuente_url": "https://fiestasdesantacruz.com/programa-navidad-y-reyes-2026-2027/",
     "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
+    "fecha_detectada": "2026-12-14",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "22:30",
+    "lugar": "Plaza de la Constitución",
+    "municipio": "San Miguel de Abona",
+    "artista": "Fernando Martín, Pasión Gomera, Nueva Ilusión",
+    "fuente": "Ayuntamiento de San Miguel de Abona",
+    "fuente_url": "https://www.sanmigueldeabona.es/2026/12/14/san-miguel-de-abona-prepara-una-gran-fiesta-de-fin-de-ano-para-dar-la-bienvenida-a-2027/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-14",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -1894,6 +1933,19 @@
     "fuente_url": "http://Lagenda.org/programacion/navidad-en-guia-de-isora-2026-2027-tenerife-diciembre-enero-44957",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:30",
+    "lugar": "Plaza de Santa Úrsula",
+    "municipio": "Santa Úrsula",
+    "artista": "no indicado (dudoso)",
+    "fuente": "Ayuntamiento de Santa Úrsula",
+    "fuente_url": "https://www.santaursula.es/evento/navidad-a-la-luz-de-las-velas-programacion-navidena-santa-ursula-2026-2027/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-14",
     "estado": "activa",
     "isla": "Tenerife"
   },

@@ -86,9 +86,7 @@
   {
     "nombre": "Fernandito",
     "tipo": "Cantante",
-    "cuentas": [
-      "El Ferna"
-    ],
+    "cuentas": [],
     "c2024": 4,
     "c2025": 41
   },
@@ -586,9 +584,7 @@
   {
     "nombre": "Seisd6",
     "tipo": "Orquesta",
-    "cuentas": [
-      "Seis de Seis"
-    ],
+    "cuentas": [],
     "c2024": 1,
     "c2025": 8
   },
@@ -679,8 +675,7 @@
     "nombre": "Grupo Bomba",
     "tipo": "Grupo musical",
     "cuentas": [
-      "Grupo Bomba",
-      "Bomba de Fuerteventura"
+      "Grupo Bomba"
     ],
     "c2024": 1,
     "c2025": 5
@@ -771,11 +766,9 @@
   {
     "nombre": "Sergio Tejera (Tributo Frankie Ruíz)",
     "tipo": "Orquesta",
-    "cuentas": [
-      "Tributo A Frankie Ruiz"
-    ],
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 6
+    "c2025": 4
   },
   {
     "nombre": "Armonía Show",
@@ -1083,6 +1076,13 @@
     "c2025": 2
   },
   {
+    "nombre": "Tributo A Frankie Ruiz",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
     "nombre": "Venezuela Sweet",
     "tipo": "Orquesta",
     "cuentas": [],
@@ -1187,6 +1187,13 @@
   },
   {
     "nombre": "Panorama Latino",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Seis de Seis",
     "tipo": "Orquesta",
     "cuentas": [],
     "c2024": 0,
@@ -1918,6 +1925,13 @@
     "c2025": 0
   },
   {
+    "nombre": "Bomba de Fuerteventura",
+    "tipo": "Grupo musical",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
     "nombre": "Cremita de Coco",
     "tipo": "Grupo musical",
     "cuentas": [],
@@ -2563,6 +2577,13 @@
     "c2025": 0
   },
   {
+    "nombre": "El Ferna",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
     "nombre": "The Kings",
     "tipo": "Grupo musical",
     "cuentas": [],
@@ -2640,6 +2661,13 @@
     "c2025": 0
   },
   {
+    "nombre": "Que Chimba",
+    "tipo": "Grupo musical",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
     "nombre": "Macaco",
     "tipo": "Cantante",
     "cuentas": [],
@@ -2667,6 +2695,90 @@
   {
     "nombre": "José Manuel Jiménez",
     "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Dani García",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Juan Malagua",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Pati Guzmán",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Fabio Hernández",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Romen Rodríguez",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Dúo Candela",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Yaiza Cruz",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Cristian",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Joel Tena",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Perlas del Norte",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Ale Ossorio",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Sape",
+    "tipo": "DJ",
     "cuentas": [],
     "c2024": 0,
     "c2025": 0
