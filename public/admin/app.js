@@ -18,7 +18,8 @@ const db = getDatabase(app);
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+// Hasta el día anterior al actual, en hora de Canarias.
+const ayer = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() - 86400000));
 
 let verbenas = [];
 let editandoClave = null;
@@ -29,9 +30,10 @@ function mensaje(texto, tipo = '') {
 function visibles() {
   const q = $('#busca').value.trim().toLowerCase();
   const isla = $('#filtro-isla').value;
-  const desde = $('#solo-proximas').checked ? hoyMenos1() : '';
+  const limite = $('#hasta-ayer').checked ? ayer() : '';
   return verbenas.filter((v) =>
-    (!desde || String(v.fecha) >= desde) &&
+    // Con texto en el buscador se busca en cualquier fecha; sin texto, solo hasta ayer.
+    (!limite || q || String(v.fecha) <= limite) &&
     (!isla || v.isla === isla) &&
     (!q || `${v.artista} ${v.lugar} ${v.municipio} ${v.isla}`.toLowerCase().includes(q)));
 }
@@ -141,7 +143,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-for (const id of ['#busca', '#filtro-isla', '#solo-proximas']) {
+for (const id of ['#busca', '#filtro-isla', '#hasta-ayer']) {
   $(id).addEventListener('input', render); $(id).addEventListener('change', render);
 }
 $('#btn-entrar').addEventListener('click', async () => {
