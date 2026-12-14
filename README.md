@@ -596,6 +596,23 @@ npm run admin
 - Cada cambio sigue el orden de sincronización del proyecto: **primero Firebase** (`/verbenas`, clave determinista fecha-lugar-artista), **después** `data/verbenas.json`. La subida a GitHub no es automática: solo al pulsar «Subir a git» (commit + push de `data/verbenas.json` a `main`).
 - Es una herramienta de un solo usuario sin dependencias npm: servidor Node (`admin/server.mjs`) + página estática (`admin/index.html`/`app.js`). No se despliega a la web.
 
+### Admin en la web (`functions/`, Firebase Hosting)
+
+El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`** con un **panel de login de Firebase Auth** y una Cloud Function HTTPS europea (`admin`, en `functions/index.js`). GitHub Pages sigue publicando la web como hasta ahora; Firebase Hosting sirve el panel en `/admin` y reenvía `/admin/api/**` a la función (`firebase.json`).
+
+- Cada petición al API lleva el **ID token** del usuario (`Authorization: Bearer`); la función lo verifica con `firebase-admin` y solo deja entrar a los emails listados en la variable de entorno `ADMIN_EMAILS` (separados por comas). Sin token o con un usuario no autorizado: 401/403.
+- La función escribe en `/verbenas` con el **service account** de Firebase Functions (ADC), no con credenciales en el repo. Las reglas (`database.rules.json`) dejan la lectura pública —la web la necesita— y prohíben la escritura directa: solo puede escribir el backend.
+- La configuración web de Firebase en `functions/panel/index.html` es pública (apiKey, projectId, appId del proyecto); **no es un secreto**. El usuario se crea en Firebase Authentication (consola > Authentication > Users).
+- No hay botón de «subir a git» en la versión web: la web lee Firebase en tiempo real, y `data/verbenas.json` sigue siendo la copia que se regenera en cada barrido. Para publicar cambios en GitHub, usar el admin local.
+- Despliegue (CLI de Firebase ya autenticada en la máquina de Ángel):
+
+```bash
+npm ci                         # dependencias de la web (Astro)
+cd functions && npm install    # firebase-admin y firebase-functions
+cd .. && npm run build         # Astro genera dist/ (lo sirve Firebase Hosting)
+firebase deploy --only functions:admin,hosting --project verbenasdetenerife-b9f68
+```
+
 ## Publicación
 
 Al hacer push a `main`, el workflow `.github/workflows/deploy.yml` construye el sitio con Astro 7 (la versión de `.nvmrc`) y lo publica en GitHub Pages. El mismo workflow se repite cada 3 horas para refrescar los avisos AEMET, y antes de construir descarga los feeds RSS de AEMET de las siete islas con `scripts/fetch-aemet-avisos.mjs`. En el repositorio hay que tener activado Pages con origen **GitHub Actions**. Los archivos de workflow no se pueden editar por la API de GitHub (devuelve 403): hay que hacerlo por la web o el navegador.

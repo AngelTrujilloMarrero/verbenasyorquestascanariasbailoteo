@@ -6,3 +6,6 @@ dist/
 !.env.example
 admin/.env.local
 admin/papelera.json
+functions/node_modules/
+functions/package-lock.yaml
+functions/package-lock.json

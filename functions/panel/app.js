@@ -1,0 +1,139 @@
+// Panel del admin en la nube: exige Firebase Auth; todas las peticiones llevan ID token.
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+
+let verbenas = [];
+let editandoClave = null;
+let auth = null;
+let getIdToken = null;
+
+function mensaje(texto, tipo = '') {
+  const m = $('#mensaje'); m.textContent = texto; m.className = tipo;
+}
+async function api(ruta, opciones = {}) {
+  const token = await getIdToken();
+  const r = await fetch(ruta, { ...opciones, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(opciones.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { await auth.signOut(); throw new Error('Sesión caducada: vuelve a entrar.'); }
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+
+function visibles() {
+  const q = $('#busca').value.trim().toLowerCase();
+  const isla = $('#filtro-isla').value;
+  const desde = $('#solo-proximas').checked ? hoyMenos1() : '';
+  return verbenas.filter((v) =>
+    (!desde || String(v.fecha) >= desde) &&
+    (!isla || v.isla === isla) &&
+    (!q || `${v.artista} ${v.lugar} ${v.municipio} ${v.isla}`.toLowerCase().includes(q)));
+}
+function render() {
+  const lista = visibles();
+  $('#resumen').textContent = `${lista.length} verbenas visibles (de ${verbenas.length} en total).`;
+  $('#filas').innerHTML = lista.length ? lista.map((v) => `
+    <tr>
+      <td>${esc(v.fecha)}${v.hora ? `<br><span class="origen">${esc(v.hora)}</span>` : ''}</td>
+      <td>${esc(v.municipio)}<br><span class="origen">${esc(v.isla)}</span></td>
+      <td><strong>${esc(v.artista)}</strong><br><span class="origen">${esc(v.origen || '')}</span></td>
+      <td>${esc(v.lugar)}</td>
+      <td>${v.fuente_url ? `<a href="${esc(v.fuente_url)}" target="_blank" rel="noopener">${esc(v.fuente || 'fuente')}</a>` : esc(v.fuente || '')}</td>
+      <td class="acciones">
+        <button class="secundario" data-editar="${esc(v.clave)}">Editar</button>
+        <button class="peligro" data-borrar="${esc(v.clave)}">Borrar</button>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="6">Sin resultados con ese filtro.</td></tr>';
+}
+
+async function cargar() {
+  mensaje('Cargando verbenas…');
+  try {
+    const datos = await api('/admin/api/verbenas');
+    verbenas = datos.verbenas || [];
+    const islas = [...new Set(verbenas.map((v) => v.isla).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+    const sel = $('#filtro-isla'); const actual = sel.value;
+    sel.innerHTML = '<option value="">Todas las islas</option>' + islas.map((i) => `<option>${esc(i)}</option>`).join('');
+    sel.value = actual;
+    render(); mensaje('');
+  } catch (e) { mensaje(`Error al cargar: ${e.message}`, 'error'); }
+}
+function rellenar(v) {
+  const f = $('#form-verbena');
+  for (const c of ['fecha', 'hora', 'municipio', 'isla', 'lugar', 'artista', 'fuente', 'formato', 'fuente_url', 'estado']) {
+    if (f.elements[c]) f.elements[c].value = v?.[c] || (c === 'estado' ? 'activa' : c === 'isla' ? 'Tenerife' : '');
+  }
+}
+function cancelar() {
+  editandoClave = null;
+  $('#titulo-formulario').textContent = 'Nueva verbena';
+  $('#btn-guardar').textContent = 'Añadir verbena';
+  $('#btn-cancelar-edicion').classList.add('oculto');
+  $('#form-verbena').reset(); rellenar(null);
+}
+
+$('#form-verbena').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const cuerpo = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    if (editandoClave) await api(`/admin/api/verbenas/${encodeURIComponent(editandoClave)}`, { method: 'PUT', body: JSON.stringify(cuerpo) });
+    else await api('/admin/api/verbenas', { method: 'POST', body: JSON.stringify(cuerpo) });
+    mensaje(editandoClave ? 'Verbena actualizada en Firebase.' : 'Verbena añadida a Firebase.', 'ok');
+    cancelar(); await cargar();
+  } catch (err) { mensaje(`No se pudo guardar: ${err.message}`, 'error'); }
+});
+$('#btn-cancelar-edicion').addEventListener('click', cancelar);
+
+document.addEventListener('click', async (e) => {
+  const editar = e.target.closest('[data-editar]');
+  const borrar = e.target.closest('[data-borrar]');
+  if (editar) {
+    const v = verbenas.find((x) => x.clave === editar.dataset.editar); if (!v) return;
+    editandoClave = v.clave; rellenar(v);
+    $('#titulo-formulario').textContent = `Editar: ${v.fecha} · ${v.artista}`;
+    $('#btn-guardar').textContent = 'Guardar cambios';
+    $('#btn-cancelar-edicion').classList.remove('oculto');
+    $('#formulario').scrollIntoView({ behavior: 'smooth' }); return;
+  }
+  if (borrar) {
+    const v = verbenas.find((x) => x.clave === borrar.dataset.borrar); if (!v) return;
+    if (!confirm(`¿Borrar esta verbena de Firebase?\n\n${v.fecha} · ${v.artista}\n${v.lugar} (${v.municipio})`)) return;
+    const motivo = prompt('Motivo del borrado (cancelada, duplicada, errónea…):', '');
+    if (motivo === null) return;
+    try {
+      await api(`/admin/api/verbenas/${encodeURIComponent(v.clave)}`, { method: 'DELETE', body: JSON.stringify({ motivo }) });
+      mensaje(`Verbena borrada de Firebase${motivo ? ` (motivo: ${motivo})` : ''}.`, 'ok');
+      if (editandoClave === v.clave) cancelar(); await cargar();
+    } catch (err) { mensaje(`No se pudo borrar: ${err.message}`, 'error'); }
+  }
+});
+
+for (const id of ['#busca', '#filtro-isla', '#solo-proximas']) {
+  $(id).addEventListener('input', render); $(id).addEventListener('change', render);
+}
+
+$('#btn-entrar').addEventListener('click', async () => {
+  const email = $('#email').value.trim(); const password = $('#password').value;
+  $('#error-login').textContent = '';
+  try { await auth.signInWithEmailAndPassword(email, password); }
+  catch (e) { $('#error-login').textContent = e.message; }
+});
+$('#btn-salir').addEventListener('click', async () => { await auth.signOut(); });
+
+window.addEventListener('firebase-listo', () => {
+  ({ auth, getIdToken } = window.__adminAuth);
+  const { onAuthStateChanged } = window.__adminAuth;
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      $('#login').classList.add('oculto'); $('#contenido').classList.remove('oculto');
+      $('#btn-salir').classList.remove('oculto');
+      $('#estado').textContent = `Sesión: ${user.email}`;
+      cargar();
+    } else {
+      $('#login').classList.remove('oculto'); $('#contenido').classList.add('oculto');
+      $('#btn-salir').classList.add('oculto'); $('#estado').textContent = 'Sin sesión';
+      verbenas = [];
+    }
+  });
+});
+rellenar(null);

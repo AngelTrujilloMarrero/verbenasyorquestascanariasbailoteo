@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Verbenas de Tenerife</title>
+<style>
+  :root { color-scheme: dark; --bg:#12141a; --panel:#1b1f2a; --line:#2c3247; --txt:#e8eaf2; --mut:#9aa3b8; --acc:#7c6cff; --danger:#e5534b; --ok:#3fb68b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--txt); }
+  header { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; padding:1rem 1.25rem; border-bottom:1px solid var(--line); }
+  header h1 { font-size:1.15rem; margin:0; }
+  .estado { font-size:.85rem; color:var(--mut); }
+  main { padding:1rem 1.25rem 3rem; max-width:1200px; margin:0 auto; }
+  .barra { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+  input, select { background:#0d0f14; color:var(--txt); border:1px solid var(--line); border-radius:.5rem; padding:.5rem .6rem; font:inherit; }
+  input[type="search"] { flex:1 1 260px; }
+  button { background:var(--acc); color:#fff; border:0; border-radius:.5rem; padding:.55rem .9rem; font:inherit; cursor:pointer; }
+  button.secundario { background:#262c3f; } button.peligro { background:var(--danger); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:.5rem .45rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; }
+  .acciones { white-space:nowrap; } .acciones button { margin-right:.3rem; padding:.35rem .6rem; font-size:.85rem; }
+  .origen { color:var(--mut); font-size:.78rem; }
+  a { color:#9db4ff; }
+  #formulario { background:var(--panel); border:1px solid var(--line); border-radius:.75rem; padding:1rem; margin-bottom:1.25rem; }
+  #formulario h2 { margin:.2rem 0 .8rem; font-size:1rem; }
+  .campos { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.6rem; }
+  .campos label { display:flex; flex-direction:column; gap:.25rem; font-size:.82rem; color:var(--mut); }
+  .campos .ancha { grid-column: span 2; }
+  .acciones-form { display:flex; gap:.5rem; margin-top:.8rem; }
+  #mensaje { min-height:1.4em; margin:.6rem 0; font-size:.92rem; } #mensaje.error { color:var(--danger); } #mensaje.ok { color:var(--ok); }
+  .oculto { display:none !important; }
+  #login { max-width:380px; margin:10vh auto; background:var(--panel); border:1px solid var(--line); border-radius:1rem; padding:1.5rem; text-align:center; }
+  #login input { width:100%; margin:.5rem 0; }
+  #login button { width:100%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎵 Admin de verbenas</h1>
+  <span class="estado" id="estado">Comprobando sesión…</span>
+  <span style="flex:1"></span>
+  <button id="btn-salir" class="secundario oculto">Salir</button>
+</header>
+
+<section id="login">
+  <h2>Acceso de administrador</h2>
+  <p class="estado">Entra con tu usuario de Firebase para gestionar la lista.</p>
+  <input id="email" type="email" placeholder="tu@email.com" autocomplete="username">
+  <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button id="btn-entrar">Entrar</button>
+  <p id="error-login" class="estado" style="color:var(--danger)"></p>
+</section>
+
+<main id="contenido" class="oculto">
+  <div id="mensaje" role="status"></div>
+  <section id="formulario">
+    <h2 id="titulo-formulario">Nueva verbena</h2>
+    <form id="form-verbena">
+      <div class="campos">
+        <label>Fecha <input type="date" name="fecha" required></label>
+        <label>Hora <input name="hora" placeholder="20:00"></label>
+        <label>Municipio <input name="municipio" placeholder="Candelaria"></label>
+        <label>Isla
+          <select name="isla">
+            <option>Tenerife</option><option>Gran Canaria</option><option>Lanzarote</option>
+            <option>La Palma</option><option>La Gomera</option><option>Fuerteventura</option><option>El Hierro</option>
+          </select>
+        </label>
+        <label class="ancha">Lugar <input name="lugar" required placeholder="Plaza de la Iglesia"></label>
+        <label class="ancha">Artista <input name="artista" required placeholder="Orquesta Tropin"></label>
+        <label>Fuente <input name="fuente" placeholder="Ayuntamiento / Facebook…"></label>
+        <label>Formato <input name="formato" placeholder="programa fiestas"></label>
+        <label class="ancha">Enlace a la fuente <input name="fuente_url" type="url" placeholder="https://…"></label>
+        <label>Estado <select name="estado"><option>activa</option><option>cancelada</option><option>dudosa</option></select></label>
+      </div>
+      <div class="acciones-form">
+        <button type="submit" id="btn-guardar">Añadir verbena</button>
+        <button type="button" id="btn-cancelar-edicion" class="secundario oculto">Cancelar edición</button>
+      </div>
+    </form>
+  </section>
+  <div class="barra">
+    <input type="search" id="busca" placeholder="Buscar por artista, lugar o municipio…">
+    <select id="filtro-isla"><option value="">Todas las islas</option></select>
+    <label style="align-self:center"><input type="checkbox" id="solo-proximas" checked> solo desde hoy −1 día</label>
+  </div>
+  <div id="resumen" class="estado"></div>
+  <table>
+    <thead><tr><th>Fecha</th><th>Municipio</th><th>Artista</th><th>Lugar</th><th>Fuente</th><th></th></tr></thead>
+    <tbody id="filas"><tr><td colspan="6">Cargando…</td></tr></tbody>
+  </table>
+</main>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, getIdToken } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+  // Config pública de Firebase (NO es un secreto; la seguridad está en las reglas y en el token).
+  const firebaseConfig = {
+    apiKey: 'AIzaSyBMufkCcKR8s3ZNg9bmMtwg-GaXsr-NRpg',
+    authDomain: 'verbenasdetenerife-b9f68.firebaseapp.com',
+    databaseURL: 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app',
+    projectId: 'verbenasdetenerife-b9f68',
+    appId: '1:724534975302:web:32e3998d322d3dfa61a347'
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  window.__adminAuth = { auth, signInWithEmailAndPassword, signOut, getIdToken };
+  window.dispatchEvent(new Event('firebase-listo'));
+</script>
+<script src="/admin/app.js"></script>
+</body>
+</html>
