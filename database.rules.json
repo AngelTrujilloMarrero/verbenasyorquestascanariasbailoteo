@@ -2,7 +2,7 @@
   "rules": {
     "verbenas": {
       ".read": true,
-      ".write": "auth != null && auth.token.email === 'atrujimar@gmail.com'"
+      ".write": "auth != null && (auth.token.email === 'atrujimar@gmail.com' || auth.token.email === 'atrujimar@yahoo.com')"
     },
     ".read": false,
     ".write": false
