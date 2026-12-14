@@ -1,17 +1,27 @@
 // Panel de administración de verbenas: Firebase Auth + RTDB directa (sin backend).
-// Las reglas de la base de datos permiten escribir solo al usuario ADMIN_UID.
+// Las reglas de la base de datos permiten escribir solo al usuario admin.
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getDatabase, ref, set, remove, get } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js';
+
+// Config pública de Firebase (NO es un secreto; la seguridad está en las reglas).
+const firebaseConfig = {
+  apiKey: 'AIzaSyBMufkCcKR8s3ZNg9bmMtwg-GaXsr-NRpg',
+  authDomain: 'verbenasdetenerife-b9f68.firebaseapp.com',
+  databaseURL: 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'verbenasdetenerife-b9f68',
+  appId: '1:724534975302:web:32e3998d322d3dfa61a347'
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
 
 let verbenas = [];
 let editandoClave = null;
-let auth = null;
-let db = null;
-let ref = null;
-let set = null;
-let remove = null;
-let signOutFn = null;
 
 function mensaje(texto, tipo = '') {
   const m = $('#mensaje'); m.textContent = texto; m.className = tipo;
@@ -45,7 +55,7 @@ function render() {
 // Suscripción en vivo a Firebase RTDB: cualquier cambio externo aparece solo.
 async function cargar() {
   try {
-    const snap = await (await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js')).get(ref(db, 'verbenas'));
+    const snap = await get(ref(db, 'verbenas'));
     const datos = snap.val() || {};
     verbenas = Object.entries(datos).map(([clave, v]) => ({ clave, ...v }));
     // El dato local sirve para identificar las que están también en el JSON de la web.
@@ -135,28 +145,22 @@ for (const id of ['#busca', '#filtro-isla', '#solo-proximas']) {
   $(id).addEventListener('input', render); $(id).addEventListener('change', render);
 }
 $('#btn-entrar').addEventListener('click', async () => {
-  const { signInWithEmailAndPassword } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
   $('#error-login').textContent = '';
   try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#password').value); }
   catch (e) { $('#error-login').textContent = e.message; }
 });
-$('#btn-salir').addEventListener('click', async () => { await signOutFn(auth); });
+$('#btn-salir').addEventListener('click', async () => { await signOut(auth); });
 
-window.addEventListener('firebase-listo', async () => {
-  const { getDatabase, ref: r, set: s, remove: rm } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js');
-  const { onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
-  db = getDatabase(); ref = r; set = s; remove = rm; signOutFn = window.__adminAuth.signOut;
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      $('#login').classList.add('oculto'); $('#contenido').classList.remove('oculto');
-      $('#btn-salir').classList.remove('oculto');
-      $('#estado').textContent = `Sesión: ${user.email}`;
-      cargar();
-    } else {
-      $('#login').classList.remove('oculto'); $('#contenido').classList.add('oculto');
-      $('#btn-salir').classList.add('oculto'); $('#estado').textContent = 'Sin sesión';
-      verbenas = [];
-    }
-  });
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    $('#login').classList.add('oculto'); $('#contenido').classList.remove('oculto');
+    $('#btn-salir').classList.remove('oculto');
+    $('#estado').textContent = `Sesión: ${user.email}`;
+    cargar();
+  } else {
+    $('#login').classList.remove('oculto'); $('#contenido').classList.add('oculto');
+    $('#btn-salir').classList.add('oculto'); $('#estado').textContent = 'Sin sesión';
+    verbenas = [];
+  }
 });
 rellenar(null);

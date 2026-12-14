@@ -95,22 +95,6 @@
   </table>
 </main>
 
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, getIdToken } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-  // Config pública de Firebase (NO es un secreto; la seguridad está en las reglas y en el token).
-  const firebaseConfig = {
-    apiKey: 'AIzaSyBMufkCcKR8s3ZNg9bmMtwg-GaXsr-NRpg',
-    authDomain: 'verbenasdetenerife-b9f68.firebaseapp.com',
-    databaseURL: 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app',
-    projectId: 'verbenasdetenerife-b9f68',
-    appId: '1:724534975302:web:32e3998d322d3dfa61a347'
-  };
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  window.__adminAuth = { auth, signInWithEmailAndPassword, signOut, getIdToken };
-  window.dispatchEvent(new Event('firebase-listo'));
-</script>
-<script src="/admin/app.js"></script>
+<script type="module" src="/admin/app.js"></script>
 </body>
 </html>
