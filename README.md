@@ -598,7 +598,7 @@ npm run admin
 
 ### Admin en la web (`public/admin/`, Firebase Hosting — sin coste)
 
-El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`**. Es una página estática servida por Firebase Hosting (plan gratuito Spark, sin Cloud Functions ni Blaze): hace login con **Firebase Auth** y escribe **directamente en la Realtime Database** con el SDK web, en la misma ruta `/verbenas` que lee la portada. Por eso **cualquier cambio aquí se ve en la web al instante**. GitHub Pages sigue publicando la web como hasta ahora.
+El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`**. Es una página estática servida por Firebase Hosting (plan gratuito Spark, sin Cloud Functions ni Blaze): hace login con **Firebase Auth** y escribe **directamente en la Realtime Database** con el SDK web, en la misma ruta `/verbenas` que lee la portada. Por eso **cualquier cambio aquí se ve en la web al instante**. GitHub Pages sigue publicando la web como hasta ahora, y Firebase Hosting publica **también la web completa como respaldo** en la raíz del mismo sitio (`https://verbenasdetenerife-b9f68.web.app/`), por si cae GitHub Pages.
 
 - Seguridad en las reglas (`database.rules.json`, desplegadas): `/verbenas` se puede **leer** sin autenticar (la web lo necesita) y solo se puede **escribir** con los usuarios autenticados `atrujimar@gmail.com` o `atrujimar@yahoo.com`. Un anónimo recibe 401 al intentar escribir (comprobado). Para dar acceso a otro email, basta con añadirlo a esa regla y volver a desplegarla (`firebase deploy --only database`).
 - La configuración web de Firebase en `public/admin/index.html` es pública (apiKey, projectId, appId del proyecto); **no es un secreto**. El usuario se crea en Firebase Console → Authentication → Users (email + contraseña).
@@ -607,9 +607,11 @@ El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`*
 - Despliegue (CLI de Firebase ya autenticada en la máquina de Ángel):
 
 ```bash
-npm run build
+npm run build:firebase   # Astro con base '/' en dist-firebase/ + panel en dist-firebase/admin/
 firebase deploy --only hosting,database --project verbenasdetenerife-b9f68
 ```
+
+`build:firebase` usa `FIREBASE_BUILD=1` en `astro.config.mjs` para generar las rutas en la raíz (sin el prefijo `/verbenasyorquestascanariasbailoteo/` de GitHub Pages); conviene refrescar antes los avisos AEMET con `node scripts/fetch-aemet-avisos.mjs`. El workflow de Pages no se ha tocado: `npm run build` sigue generando el sitio de GitHub Pages en `dist/`.
 
 ## Publicación
 

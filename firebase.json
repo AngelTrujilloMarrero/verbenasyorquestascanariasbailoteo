@@ -1,13 +1,9 @@
 {
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
   "database": {
     "rules": "database.rules.json"
   },
   "hosting": {
-    "public": "dist",
+    "public": "dist-firebase",
     "site": "verbenasdetenerife-b9f68",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
