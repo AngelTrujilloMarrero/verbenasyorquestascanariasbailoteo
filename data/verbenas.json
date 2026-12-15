@@ -2055,6 +2055,19 @@
   },
   {
     "fecha": "2027-01-01",
+    "hora": "00:15",
+    "lugar": "Plaza Tran Tran, Gran Tarajal",
+    "municipio": "Tuineje",
+    "artista": "DJ Abián Reyes, Gente Nueva",
+    "fuente": "CanariasFiestas",
+    "fuente_url": "https://www.canariasfiestas.es/2026/12/10/tuineje-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-15",
+    "estado": "activa",
+    "isla": "Fuerteventura"
+  },
+  {
+    "fecha": "2027-01-01",
     "hora": "00:30",
     "lugar": "Plaza de la Paz",
     "municipio": "Puerto del Rosario",

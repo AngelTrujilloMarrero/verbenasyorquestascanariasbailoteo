@@ -2782,5 +2782,21 @@
     "cuentas": [],
     "c2024": 0,
     "c2025": 0
+  },
+  {
+    "nombre": "DJ Abián Reyes",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Gente Nueva",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "gentenueva21"
+    ],
+    "c2024": 0,
+    "c2025": 0
   }
 ]
