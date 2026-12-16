@@ -47,7 +47,6 @@ const nombreTipoIg: Record<string, string> = {
       <tr><td>Viernes</td><td>11:00</td><td>Facebook: los ayuntamientos de Tenerife (24 de 31 municipios); cada uno se lee desde su agenda o sección de fiestas, y Santa Cruz desde su portal fiestasdesantacruz.com</td></tr>
       <tr><td>Viernes</td><td>15:00</td><td>Comprobación de última hora del fin de semana: se confirma con las formaciones, el ayuntamiento y la comisión de fiestas que las verbenas del finde siguen en pie (cancelaciones por meteorología, defunción o cualquier otra causa)</td></tr>
       <tr><td>Viernes</td><td>19:30</td><td>Contraste con la lista de Sili García (publicación y comentarios), con la agenda de La Ruta del Cherne y con la tabla viva de Tenerife Se Vive; lista final unificada</td></tr>
-      <tr><td>Viernes</td><td>20:30</td><td>Foto de la agenda del fin de semana para TikTok (@ngel.trujillo750)</td></tr>
       <tr><td>Sábado</td><td>11:00</td><td>Repaso rápido: solo cambios, cancelaciones y publicaciones tardías</td></tr>
       <tr><td>Sábado</td><td>16:00</td><td>Comprobación de última hora del resto del fin de semana (sábado tarde y domingo), igual que la del viernes a las 15:00</td></tr>
       <tr><td>Sábado</td><td>19:00</td><td>Revisión de Sili García y sus comentarios</td></tr>
@@ -55,7 +54,7 @@ const nombreTipoIg: Record<string, string> = {
   </table>
 
   <h2>Las demás islas</h2>
-  <p>Cada una de las otras seis islas tiene dos barridos por semana, en horas que no coinciden con los de Tenerife. El seguimiento es menos estricto que en Tenerife: no hay contraste con Sili, ni foto de TikTok, ni comprobación de última hora del fin de semana. La caché de 7 días hace que el segundo barrido solo lea lo nuevo desde el primero.</p>
+  <p>Cada una de las otras seis islas tiene dos barridos por semana, en horas que no coinciden con los de Tenerife. El seguimiento es menos estricto que en Tenerife: no hay contraste con Sili ni comprobación de última hora del fin de semana. La caché de 7 días hace que el segundo barrido solo lea lo nuevo desde el primero.</p>
   <table>
     <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
     <tbody>
@@ -103,13 +102,10 @@ const nombreTipoIg: Record<string, string> = {
     <li>Cada publicación revisada se anota durante 7 días: si ya se revisó en los últimos 7 días, se salta.</li>
     <li>Los artistas usan siempre su nombre canónico (por ejemplo «Tropin», no «Orquesta Tropin»).</li>
     <li>Cada verbena lleva su isla; en la web, la isla seleccionada por defecto es Tenerife, y en la vista de «Todas las islas» cada tarjeta muestra su isla.</li>
-    <li>En las demás islas el seguimiento es menos estricto: sin contraste con Sili, sin foto de TikTok y sin comprobación de última hora; se guarda lo que publican los ayuntamientos y las formaciones.</li>
+    <li>En las demás islas el seguimiento es menos estricto: sin contraste con Sili y sin comprobación de última hora; se guarda lo que publican los ayuntamientos y las formaciones.</li>
     <li>Los lunes por la tarde se revisan los «me gusta» de Facebook e Instagram (registros de actividad), por si hay alguna verbena pillada a mano.</li>
     <li>Cada barrido actualiza a la vez la base local, Firebase y el JSON de la web.</li>
   </ul>
-
-  <h2>Agenda de TikTok</h2>
-  <p>Cada viernes a las 20:30, después de cerrar la lista con Sili, se publica en TikTok (@ngel.trujillo750) la foto vertical con las verbenas del fin de semana. Con más de 10 verbenas salen varias fotos en carrusel.</p>
 
   <h1>Fuentes</h1>
   <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook y {(cuentasIg as any[]).length} cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales. Estos recuentos son de Tenerife; las demás islas se siguen desde sus 57 ayuntamientos y sus agregadores, sin una lista fija de cuentas como la de Tenerife.</p>
