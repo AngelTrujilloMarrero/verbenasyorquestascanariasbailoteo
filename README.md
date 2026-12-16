@@ -28,14 +28,14 @@ Las revisiones semanales («intocables») caen entre el miércoles y el viernes 
 | --- | --- | --- |
 | Domingo | 11:00 | Refuerzo: repaso del finde en curso, cambios de última hora |
 | Domingo | 18:00 | Refuerzo: avance de la semana que viene |
-| Lunes | 11:00 | Refuerzo: repaso del fin de semana (Sili, La Ruta, Verbenas Canarias y agregadores) |
+| Lunes | 11:00 | Refuerzo: repaso del fin de semana (Sili, Verbenas Canarias y agregadores) |
 | Lunes | 18:00 | Refuerzo: caza de verbenas dudosas, incluidos los «me gusta» de Facebook e Instagram |
 | Martes | 11:00 | Refuerzo: segunda vuelta a los 31 ayuntamientos (webs y PDFs) |
 | Martes | 18:00 | Refuerzo: sincronización entre base local, Firebase y JSON de la web, y limpieza de cuentas inactivas |
 | Miércoles | 10:00 | Instagram: bandas, artistas, cultura y carnaval (36 cuentas) |
 | Miércoles | 11:00 | Facebook sin clasificar, lote domingo: asociaciones y resto (24 cuentas) |
 | Miércoles | 17:00 | Instagram: comisiones de fiestas (22 cuentas) |
-| Miércoles | 18:00 | Facebook: las 31 comisiones de fiestas, Verbenas Canarias y La Ruta del Cherne; agregadores lagenda.org y CanariasFiestas |
+| Miércoles | 18:00 | Facebook: las 31 comisiones de fiestas y Verbenas Canarias; agregadores lagenda.org y CanariasFiestas |
 | Jueves | 10:00 | Facebook sin clasificar, lote lunes: bandas y artistas (24 cuentas) |
 | Jueves | 11:00 | Facebook sin clasificar, lote martes: productoras, medios y cultura (25 cuentas) |
 | Jueves | 17:00 | Instagram: orquestas y grupos musicales (34 cuentas) |
@@ -43,7 +43,7 @@ Las revisiones semanales («intocables») caen entre el miércoles y el viernes 
 | Viernes | 10:00 | Instagram: ayuntamientos (7 cuentas) |
 | Viernes | 11:00 | Facebook: los ayuntamientos de Tenerife (24 de 31 municipios); cada uno se lee desde su agenda o sección de fiestas, y Santa Cruz desde su portal fiestasdesantacruz.com |
 | Viernes | 15:00 | Comprobación de última hora del fin de semana: se confirma con las formaciones, el ayuntamiento y la comisión de fiestas que las verbenas del finde siguen en pie (cancelaciones por meteorología, defunción o cualquier otra causa) |
-| Viernes | 19:30 | Contraste con la lista de Sili García (publicación y comentarios), con la agenda de La Ruta del Cherne y con la tabla viva de Tenerife Se Vive; lista final unificada |
+| Viernes | 19:30 | Contraste con la lista de Sili García (publicación y comentarios) y con la tabla viva de Tenerife Se Vive; lista final unificada |
 | Sábado | 11:00 | Repaso rápido: solo cambios, cancelaciones y publicaciones tardías |
 | Sábado | 16:00 | Comprobación de última hora del resto del fin de semana (sábado tarde y domingo), igual que la del viernes a las 15:00 |
 | Sábado | 19:00 | Revisión de Sili García y sus comentarios |
@@ -101,7 +101,7 @@ Cada una de las otras seis islas tiene dos barridos por semana, en horas que no 
 
 ### Fuentes
 
-La lista se construye a partir de 225 cuentas seguidas en Facebook y 99 cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales. Estos recuentos son de Tenerife; las demás islas se siguen desde sus 57 ayuntamientos y sus agregadores, sin una lista fija de cuentas como la de Tenerife.
+La lista se construye a partir de 224 cuentas seguidas en Facebook y 99 cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales. Estos recuentos son de Tenerife; las demás islas se siguen desde sus 57 ayuntamientos y sus agregadores, sin una lista fija de cuentas como la de Tenerife.
 
 La fuente principal de cada viernes es Sili García (`sili.garcia`), que publica la lista del fin de semana en modo texto. También se revisan los comentarios de su publicación, por si aparece una verbena nueva o avisan de una cancelación o cambio. El lunes por la tarde se revisan sus «me gusta» de Facebook e Instagram.
 
@@ -114,11 +114,11 @@ La fuente principal de cada viernes es Sili García (`sili.garcia`), que publica
 - **Ayuntamiento:** 25
 - **Grupo musical:** 24
 - **Carnaval:** 4
-- **Fuente principal:** 2
+- **Fuente principal:** 1
 - **Banda:** 1
 - **Cantante:** 1
 
-#### Facebook — cuentas (225)
+#### Facebook — cuentas (224)
 
 | Nombre | Tipo | Municipio |
 | --- | --- | --- |
@@ -346,7 +346,6 @@ La fuente principal de cada viernes es Sili García (`sili.garcia`), que publica
 | Verbenas Canarias | Otro / sin clasificar | — |
 | Virginia Guantanamera | Otro / sin clasificar | — |
 | Volcanes y Ciencia Hoy - Volcanoes and Science Today. | Otro / sin clasificar | — |
-| La Ruta del Cherne | Fuente principal | — |
 
 #### Instagram, por tipo
 
@@ -470,7 +469,6 @@ Además de Facebook e Instagram, la lista se completa con los agregadores públi
 - **lagenda.org** — [lagenda.org/programacion/planfinde](https://lagenda.org/programacion/planfinde): agenda del fin de semana con días, horas y lugares. Se revisa los miércoles.
 - **CanariasFiestas** — [canariasfiestas.es/category/tenerife](https://www.canariasfiestas.es/category/tenerife/): programas completos de fiestas con antelación. Se revisa los miércoles.
 - **Tenerife Se Vive** — [tenerifesevive.wordpress.com/verbenas-tenerife](https://tenerifesevive.wordpress.com/2026/09/08/verbenas-tenerife/): tabla viva de verbenas que cubre barrios sin fuente oficial. Se contrasta los viernes con la lista de Sili García.
-- **La Ruta del Cherne** (Facebook, `@larutadelcherne`): agenda diaria de bailes, una de las fuentes principales del viernes.
 - **Fiestas de Santa Cruz** — [fiestasdesantacruz.com](https://fiestasdesantacruz.com/noticias/): portal propio de fiestas del municipio.
 
 #### Agregadores de las demás islas
@@ -546,7 +544,7 @@ Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicado
 ### Archivos de datos
 
 - `data/verbenas.json`: 152 verbenas actuales de las siete islas (a 12 de diciembre de 2026).
-- `data/cuentas.json`: 225 cuentas de Facebook clasificadas (nombre, tipo, municipio). Es información pública y sirve como contenido inicial y como página de fuentes.
+- `data/cuentas.json`: 224 cuentas de Facebook clasificadas (nombre, tipo, municipio). Es información pública y sirve como contenido inicial y como página de fuentes.
 - `data/instagram-cuentas.json`: 99 cuentas relevantes de Instagram.
 - `data/formaciones.json`: 355 formaciones con sus nombres canónicos, alias y recuentos de actuaciones en 2024 y 2025.
 - `data/formaciones-redes.json`: redes y contactos de 265 formaciones (202 con Facebook, 202 con Instagram, 27 con web propia, 27 con YouTube y 23 con email; en las fichas antiguas algunos enlaces de YouTube quedaron guardados en el campo `website`), por nombre canónico. Se nutre de las cuentas que ya monitorizamos, del archivo histórico `orchestraArchive.json` del proyecto DeBelingo antiguo (319 formaciones) y de búsquedas web de los nombres que no estaban en ninguna base local: la de diciembre de 2026 sobre las 200 formaciones que no tenían ningún enlace encontró perfiles verificados para 109 y detectó 5 duplicados canónicos, que se eliminaron fusionando alias y enlaces únicos en la ficha de la base de 2025 (El Ferna en Fernandito, Seis de Seis en Seisd6, Bomba de Fuerteventura en Grupo Bomba, Que Chimba en Qué Chimba y Tributo A Frankie Ruiz en Sergio Tejera); las 90 restantes no tienen perfil público fiable localizable (aunque actúen en verbenas) y no muestran enlaces. Solo se añaden perfiles verificados, nunca handles construidos por patrón.

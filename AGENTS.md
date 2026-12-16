@@ -19,7 +19,7 @@ Web estática en **Astro 7.4.14** que publica la lista semanal de verbenas de Te
 ## Datos
 
 - `data/verbenas.json`: las verbenas actuales. Cada verbena lleva el campo `isla` (nombre de la isla; todas las actuales son `Tenerife`); las verbenas nuevas de otras islas se guardan con su isla.
-- `data/cuentas.json`: 225 cuentas de Facebook clasificadas.
+- `data/cuentas.json`: 224 cuentas de Facebook clasificadas.
 - `data/formaciones.json`: 185 formaciones con recuentos de actuaciones en 2024 y 2025.
 - `data/historico.json`: 1.307 eventos de 2024-2025, alimenta la página de Estadísticas.
 - `data/instagram-cuentas.json`: 99 cuentas relevantes de Instagram.
