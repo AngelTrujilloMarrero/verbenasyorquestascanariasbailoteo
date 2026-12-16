@@ -198,7 +198,8 @@
     "tipo": "Orquesta",
     "cuentas": [
       "La Orquesta Sonora Olympia",
-      "La Orquesta Sonora Olympia."
+      "La Orquesta Sonora Olympia.",
+      "Sonora Olimpia"
     ],
     "c2024": 3,
     "c2025": 26
@@ -3025,6 +3026,13 @@
   },
   {
     "nombre": "DJ Chipi",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Pacheco",
     "tipo": "DJ",
     "cuentas": [],
     "c2024": 0,

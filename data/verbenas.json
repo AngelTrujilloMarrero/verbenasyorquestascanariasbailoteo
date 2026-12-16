@@ -651,14 +651,14 @@
   },
   {
     "fecha": "2026-12-18",
-    "hora": "22:00 (probable)",
-    "lugar": "Valle de Guerra",
+    "hora": "21:00",
+    "lugar": "Plaza de la Iglesia de Valle de Guerra",
     "municipio": "La Laguna",
-    "artista": "no indicado (dudoso)",
-    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
-    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-09",
+    "artista": "DJ Fran Gil, Laura Mambox",
+    "fuente": "Ruta Salsera Tenerife (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/Dgz2UCIiU9h/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -860,19 +860,6 @@
   {
     "fecha": "2026-12-20",
     "hora": "17:00",
-    "lugar": "Plaza de Teror",
-    "municipio": "Candelaria",
-    "artista": "no indicado (dudoso)",
-    "fuente": "CanariasFiestas",
-    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/candelaria-navidad-2026/",
-    "formato": "Web",
-    "fecha_detectada": "2026-12-09",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-20",
-    "hora": "17:00",
     "lugar": "Plaza de Las Palmas",
     "municipio": "Arrecife",
     "artista": "Son Canarí",
@@ -882,6 +869,19 @@
     "fecha_detectada": "2026-12-15",
     "estado": "activa",
     "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-20",
+    "hora": "17:00",
+    "lugar": "Plaza de Teror",
+    "municipio": "Candelaria",
+    "artista": "no indicado (dudoso)",
+    "fuente": "CanariasFiestas",
+    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/candelaria-navidad-2026/",
+    "formato": "Web",
+    "fecha_detectada": "2026-12-09",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-20",
@@ -1627,6 +1627,19 @@
   {
     "fecha": "2026-12-31",
     "hora": "12:00",
+    "lugar": "Plaza de Las Palmas",
+    "municipio": "Arrecife",
+    "artista": "Parranda Aviento, DJ Lute, Kilombo Improvisado, DJ Ale Ossorio, Mambo con Fuego, DJ Javi Fajardo",
+    "fuente": "Cooltura Lanzarote — Programa Navidad Arrecife 2026",
+    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-navidad-de-arrecife-con-conciertos-en-la-recova-y-la-plaza-de-las-palmas",
+    "formato": "Nochevieja",
+    "fecha_detectada": "2026-12-15",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "12:00",
     "lugar": "Plaza de San Gregorio",
     "municipio": "Telde",
     "artista": "Los 600, Tataband, Los Salvapantallas, Banda de Agaete, DJ Cholo",
@@ -1688,19 +1701,6 @@
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "12:00",
-    "lugar": "Plaza de Las Palmas",
-    "municipio": "Arrecife",
-    "artista": "Parranda Aviento, DJ Lute, Kilombo Improvisado, DJ Ale Ossorio, Mambo con Fuego, DJ Javi Fajardo",
-    "fuente": "Cooltura Lanzarote — Programa Navidad Arrecife 2026",
-    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-navidad-de-arrecife-con-conciertos-en-la-recova-y-la-plaza-de-las-palmas",
-    "formato": "Nochevieja",
-    "fecha_detectada": "2026-12-15",
-    "estado": "activa",
-    "isla": "Lanzarote"
   },
   {
     "fecha": "2026-12-31",
@@ -1948,6 +1948,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza Domingo Cubas, San Matías",
+    "municipio": "La Laguna",
+    "artista": "Calle, David Pérez, Sonora Olympia, DJ Pacheco",
+    "fuente": "Cartel Fin de Año San Matías — Asociación Vecinal La Montaña de San Matías / Ayuntamiento de La Laguna (enviado por Ángel)",
+    "fuente_url": "",
+    "formato": "cartel",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -2290,6 +2303,19 @@
   {
     "fecha": "2027-01-05",
     "hora": "20:00",
+    "lugar": "La Plazuela",
+    "municipio": "Arrecife",
+    "artista": "DJ Maxi Ferrer",
+    "fuente": "Lanzarote3 — Navidad Arrecife 2026-2027",
+    "fuente_url": "https://lanzarote3.com/navidad-arrecife-2026-2027/",
+    "formato": "Reyes",
+    "fecha_detectada": "2026-12-15",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2027-01-05",
+    "hora": "20:00",
     "lugar": "Plaza de Las Palmas",
     "municipio": "Arrecife",
     "artista": "Lanzarote Swing, Malpeis, Rikabanda, Ya que estamos, DJ Javi Fajardo",
@@ -2306,19 +2332,6 @@
     "lugar": "Recova Municipal",
     "municipio": "Arrecife",
     "artista": "DJ Chipi, Banda Nueva, La Resistencia, Tremendo Son",
-    "fuente": "Lanzarote3 — Navidad Arrecife 2026-2027",
-    "fuente_url": "https://lanzarote3.com/navidad-arrecife-2026-2027/",
-    "formato": "Reyes",
-    "fecha_detectada": "2026-12-15",
-    "estado": "activa",
-    "isla": "Lanzarote"
-  },
-  {
-    "fecha": "2027-01-05",
-    "hora": "20:00",
-    "lugar": "La Plazuela",
-    "municipio": "Arrecife",
-    "artista": "DJ Maxi Ferrer",
     "fuente": "Lanzarote3 — Navidad Arrecife 2026-2027",
     "fuente_url": "https://lanzarote3.com/navidad-arrecife-2026-2027/",
     "formato": "Reyes",
