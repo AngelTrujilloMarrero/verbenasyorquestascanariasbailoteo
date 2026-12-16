@@ -2364,5 +2364,44 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "23:00",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "Maquinaria Band, DJ Las Mellizas",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "KDTS, Columbia, Kevin Ramos, Dámaso León, Eny Lacombe",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2027-01-02",
+    "hora": "20:00",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "DJ Renzo El Selector, Tay de León",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
   }
 ]
