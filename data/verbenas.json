@@ -184,6 +184,19 @@
   {
     "fecha": "2026-12-11",
     "hora": "23:00",
+    "lugar": "Castillo del Romeral",
+    "municipio": "San Bartolomé de Tirajana",
+    "artista": "Armonía Show",
+    "fuente": "Instagram @armonia_show_oficial",
+    "fuente_url": "https://www.instagram.com/p/Dgw5qb9DY2l/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-11",
+    "hora": "23:00",
     "lugar": "Plaza junto a la Asociación de Vecinos, Los Tarahales",
     "municipio": "Las Palmas de Gran Canaria",
     "artista": "Arena",
@@ -417,6 +430,19 @@
   },
   {
     "fecha": "2026-12-13",
+    "hora": "12:00",
+    "lugar": "Firgas",
+    "municipio": "Firgas",
+    "artista": "Armonía Show",
+    "fuente": "Instagram @armonia_show_oficial",
+    "fuente_url": "https://www.instagram.com/p/Dgw5qb9DY2l/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-13",
     "hora": "13:00",
     "lugar": "Plaza de Ntra. Sra. de Los Remedios, Yaiza",
     "municipio": "Yaiza",
@@ -574,6 +600,19 @@
   {
     "fecha": "2026-12-18",
     "hora": "15:00",
+    "lugar": "Hornos de Cal, El Charco",
+    "municipio": "Puerto del Rosario",
+    "artista": "STNV, Jony, Gente Nueva",
+    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
+    "fuente_url": "https://www.instagram.com/reel/DhCvY7bstew/",
+    "formato": "Tardeo Lunar / Noches de Luna Llena",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Fuerteventura"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "15:00",
     "lugar": "Plaza de Las Palmas",
     "municipio": "Arrecife",
     "artista": "Ruido Legal, DJ Nandy, Latín Dúo, La Leyenda, Graduado Escolar, Swing del Norte",
@@ -599,19 +638,6 @@
   },
   {
     "fecha": "2026-12-18",
-    "hora": "15:00",
-    "lugar": "Hornos de Cal, El Charco",
-    "municipio": "Puerto del Rosario",
-    "artista": "STNV, Jony, Gente Nueva",
-    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
-    "fuente_url": "https://www.instagram.com/reel/DhCvY7bstew/",
-    "formato": "Tardeo Lunar / Noches de Luna Llena",
-    "fecha_detectada": "2026-12-17",
-    "estado": "activa",
-    "isla": "Fuerteventura"
-  },
-  {
-    "fecha": "2026-12-18",
     "hora": "18:30",
     "lugar": "Asociación Las Camelias, Argual",
     "municipio": "Los Llanos de Aridane",
@@ -622,6 +648,19 @@
     "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "20:00",
+    "lugar": "Hornos de Cal, El Charco",
+    "municipio": "Puerto del Rosario",
+    "artista": "Los Ochenteros, Los Hombres de Marte, Canarias Gospel Choir, DJ Cat",
+    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
+    "fuente_url": "https://www.instagram.com/reel/Dg7mwxdhgCF/",
+    "formato": "Noches de Luna Llena",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Fuerteventura"
   },
   {
     "fecha": "2026-12-18",
@@ -648,19 +687,6 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-18",
-    "hora": "20:00",
-    "lugar": "Hornos de Cal, El Charco",
-    "municipio": "Puerto del Rosario",
-    "artista": "Los Ochenteros, Los Hombres de Marte, Canarias Gospel Choir, DJ Cat",
-    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
-    "fuente_url": "https://www.instagram.com/reel/Dg7mwxdhgCF/",
-    "formato": "Noches de Luna Llena",
-    "fecha_detectada": "2026-12-17",
-    "estado": "activa",
-    "isla": "Fuerteventura"
   },
   {
     "fecha": "2026-12-18",
@@ -873,19 +899,6 @@
   {
     "fecha": "2026-12-19",
     "hora": "22:00",
-    "lugar": "Plaza del Rosario",
-    "municipio": "Agüimes",
-    "artista": "Star Music, Paco Guedes, Línea DJ",
-    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
-    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-19",
-    "hora": "22:00",
     "lugar": "Plaza de la Paz",
     "municipio": "Puerto del Rosario",
     "artista": "Nklave, Armonía Show, Grupo Bomba, Ricardo Araujo",
@@ -895,6 +908,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Fuerteventura"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "22:00",
+    "lugar": "Plaza del Rosario",
+    "municipio": "Agüimes",
+    "artista": "Star Music, Paco Guedes, Línea DJ",
+    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
+    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria"
   },
   {
     "fecha": "2026-12-19",
