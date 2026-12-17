@@ -599,6 +599,19 @@
   },
   {
     "fecha": "2026-12-18",
+    "hora": "18:30",
+    "lugar": "Asociación Las Camelias, Argual",
+    "municipio": "Los Llanos de Aridane",
+    "artista": "Manuel El Palmero",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://www.instagram.com/p/DhB4oQ1o9Ob/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-18",
     "hora": "20:00",
     "lugar": "Plaza de San Miguel",
     "municipio": "Valsequillo de Gran Canaria",
@@ -739,6 +752,32 @@
     "fecha_detectada": "2026-12-15",
     "estado": "activa",
     "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "19:00",
+    "lugar": "Bar Macario, Los Galguitos",
+    "municipio": "San Andrés y Sauces",
+    "artista": "Pedro Rodríguez",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://www.instagram.com/p/Dg8pFt1opQA/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "20:00",
+    "lugar": "Local social de la Asociación de Mayores Faro Norte",
+    "municipio": "Barlovento",
+    "artista": "Karina Bracho, Divinos Marjués",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://www.instagram.com/p/Dg-CHe5IFG1/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-19",
@@ -1028,6 +1067,32 @@
   },
   {
     "fecha": "2026-12-24",
+    "hora": "13:00",
+    "lugar": "Calle Manuel Taño",
+    "municipio": "El Paso",
+    "artista": "Calle 3, DJ T3NAX, DJ Renzo El Selector",
+    "fuente": "Ayuntamiento de El Paso (programa Navidad)",
+    "fuente_url": "https://www.mundolapalma.es/2026/12/el-paso-organiza-amplia-programacion-musical-celebrar-navidad-2026.html",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "13:00",
+    "lugar": "Plaza Simón Guadalupe «La Vica»",
+    "municipio": "Tazacorte",
+    "artista": "Yofri Martín, Nicol El Tana, DJ Pety",
+    "fuente": "Ayuntamiento de Tazacorte",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0XgG7pq6H6Xk4x61tNACHWFea5r4swWtpQw3UZbnspxZNSAHSmYDznqoox7WPLnYpl&id=61550665708432",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-24",
     "hora": "14:00",
     "lugar": "Bar El Chiche, Plaza Argual",
     "municipio": "Los Llanos de Aridane",
@@ -1103,6 +1168,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "23:00",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "Maquinaria Band, DJ Las Mellizas",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-25",
@@ -1194,6 +1272,19 @@
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "20:30",
+    "lugar": "Trasera del Cabildo Insular",
+    "municipio": "Santa Cruz de La Palma",
+    "artista": "LaSeka, Family Soul Band, Chicas del Klan",
+    "fuente": "Ayuntamiento de Santa Cruz de La Palma",
+    "fuente_url": "https://www.instagram.com/p/Dg9-sYwoEdG/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-26",
@@ -1444,6 +1535,32 @@
   },
   {
     "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza de Santa Ana",
+    "municipio": "Las Palmas de Gran Canaria",
+    "artista": "Los Lola",
+    "fuente": "Canarias Vive (Facebook) — Campanadas de Fin de Año Las Palmas de Gran Canaria",
+    "fuente_url": "https://www.facebook.com/canariasvive/posts/pfbid0xJ5bGZp4WkX9PMpNwANkYvUveQxXXgTcuXZBwzqfi3nykMw6yJyiyHRQisU3fzrml",
+    "formato": "Nochevieja",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "KDTS, Columbia, Kevin Ramos, Dámaso León, Eny Lacombe",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
     "hora": "00:10",
     "lugar": "Plaza Dr. Pedro Betancor León",
     "municipio": "Mogán",
@@ -1564,11 +1681,11 @@
     "hora": "03:00",
     "lugar": "Los Cristianos",
     "municipio": "Arona",
-    "artista": "Saoco",
-    "fuente": "SAOCO (Facebook)",
-    "fuente_url": "https://www.facebook.com/Saocoorquesta/posts/pfbid0248C2x9MW2gUbCYPhtuVBpiwpavGsYQPDDpDEvWhdpsHzYyihfo921P5jvCM2nJS3l",
+    "artista": "Saoco, Malibú Band",
+    "fuente": "SAOCO y Malibu band (Facebook)",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02bqwwAAjg4ZW2grrFTQLs9hGLLhCeJqkyhpScmS5qwpMC15sVRehggYbCwk8MLdFzl&id=100057050127038",
     "formato": "Facebook",
-    "fecha_detectada": "2026-12-11",
+    "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -1746,10 +1863,10 @@
     "hora": "14:00",
     "lugar": "Plaza Francisca de Gazmira",
     "municipio": "El Paso",
-    "artista": "Edwin Rivera",
-    "fuente": "Verbenas de La Palma",
-    "fuente_url": "https://www.instagram.com/p/Dga1PiOIPKP/",
-    "formato": "publicación Instagram",
+    "artista": "Edwin Rivera, Grupo Bomba, Kilian Viera, Calle 3, Los Tres de Caña, DJ Grajasound, Elvira, DJ Jarez, DJ X",
+    "fuente": "Ayuntamiento de El Paso (programa Navidad)",
+    "fuente_url": "https://www.mundolapalma.es/2026/12/el-paso-organiza-amplia-programacion-musical-celebrar-navidad-2026.html",
+    "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma"
@@ -1764,6 +1881,19 @@
     "fuente_url": "https://islas24.info/es/agenda/actuacion-del-grupo-siempre-ellas-en-la-plaza-de-la-alameda",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "15:00",
+    "lugar": "Parque de Los Álamos",
+    "municipio": "Breña Alta",
+    "artista": "Bienmesabe",
+    "fuente": "Ayuntamiento de Breña Alta (programa Navidad)",
+    "fuente_url": "https://lapalmaisland.com/fiestas-y-eventos/navidad-2026-en-brena-alta/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "La Palma"
   },
@@ -1935,6 +2065,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Centro Cultural de Los Canarios",
+    "municipio": "Fuencaliente de La Palma",
+    "artista": "Calle 3",
+    "fuente": "Ayuntamiento de Fuencaliente (programa Navidad)",
+    "fuente_url": "https://www.mundolapalma.es/2026/12/fuencaliente-presenta-programa-navidad-2026-2027.html",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-31",
@@ -2288,6 +2431,19 @@
     "isla": "Fuerteventura"
   },
   {
+    "fecha": "2027-01-02",
+    "hora": "20:00",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "DJ Renzo El Selector, Tay de León",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
     "fecha": "2027-01-03",
     "hora": "18:00",
     "lugar": "Plaza de la Constitución",
@@ -2364,44 +2520,5 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "23:00",
-    "lugar": "Plaza de Valle de Guerra",
-    "municipio": "La Laguna",
-    "artista": "Maquinaria Band, DJ Las Mellizas",
-    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
-    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
-    "formato": "cartel Navidad",
-    "fecha_detectada": "2026-12-16",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Plaza de Valle de Guerra",
-    "municipio": "La Laguna",
-    "artista": "KDTS, Columbia, Kevin Ramos, Dámaso León, Eny Lacombe",
-    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
-    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
-    "formato": "cartel Navidad",
-    "fecha_detectada": "2026-12-16",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2027-01-02",
-    "hora": "20:00",
-    "lugar": "Plaza de Valle de Guerra",
-    "municipio": "La Laguna",
-    "artista": "DJ Renzo El Selector, Tay de León",
-    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
-    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
-    "formato": "cartel Navidad",
-    "fecha_detectada": "2026-12-16",
-    "estado": "activa",
-    "isla": "Tenerife"
   }
 ]
