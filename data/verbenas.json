@@ -599,6 +599,19 @@
   },
   {
     "fecha": "2026-12-18",
+    "hora": "15:00",
+    "lugar": "Hornos de Cal, El Charco",
+    "municipio": "Puerto del Rosario",
+    "artista": "STNV, Jony, Gente Nueva",
+    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
+    "fuente_url": "https://www.instagram.com/reel/DhCvY7bstew/",
+    "formato": "Tardeo Lunar / Noches de Luna Llena",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Fuerteventura"
+  },
+  {
+    "fecha": "2026-12-18",
     "hora": "18:30",
     "lugar": "Asociación Las Camelias, Argual",
     "municipio": "Los Llanos de Aridane",
@@ -635,6 +648,19 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "20:00",
+    "lugar": "Hornos de Cal, El Charco",
+    "municipio": "Puerto del Rosario",
+    "artista": "Los Ochenteros, Los Hombres de Marte, Canarias Gospel Choir, DJ Cat",
+    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
+    "fuente_url": "https://www.instagram.com/reel/Dg7mwxdhgCF/",
+    "formato": "Noches de Luna Llena",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Fuerteventura"
   },
   {
     "fecha": "2026-12-18",
@@ -847,19 +873,6 @@
   {
     "fecha": "2026-12-19",
     "hora": "22:00",
-    "lugar": "Plaza de la Paz",
-    "municipio": "Puerto del Rosario",
-    "artista": "Nklave, Armonía Show, Grupo Bomba",
-    "fuente": "CanariasFiestas",
-    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Fuerteventura"
-  },
-  {
-    "fecha": "2026-12-19",
-    "hora": "22:00",
     "lugar": "Plaza del Rosario",
     "municipio": "Agüimes",
     "artista": "Star Music, Paco Guedes, Línea DJ",
@@ -869,6 +882,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "22:00",
+    "lugar": "Plaza de la Paz",
+    "municipio": "Puerto del Rosario",
+    "artista": "Nklave, Armonía Show, Grupo Bomba, Ricardo Araujo",
+    "fuente": "CanariasFiestas",
+    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Fuerteventura"
   },
   {
     "fecha": "2026-12-19",
