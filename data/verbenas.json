@@ -703,6 +703,19 @@
   },
   {
     "fecha": "2026-12-19",
+    "hora": "00:00",
+    "lugar": "Plaza de Santiago",
+    "municipio": "Gáldar",
+    "artista": "Armonía Show",
+    "fuente": "Ayuntamiento de Gáldar — Noche de Navidad 2026 (viernes 18, verbena a medianoche)",
+    "fuente_url": "https://www.galdar.es/galdar-celebra-este-viernes-su-gran-noche-de-navidad/",
+    "formato": "Noche de Navidad",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-19",
     "hora": "10:00",
     "lugar": "San Antonio",
     "municipio": "La Orotava",
@@ -1614,6 +1627,19 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:30",
+    "lugar": "La Karpa, Vecindario",
+    "municipio": "Santa Lucía de Tirajana",
+    "artista": "DJ Fran Grimón, Pronova DJ, DJ Antonio Boada, Acoidán Alemán",
+    "fuente": "Ayuntamiento de Santa Lucía de Tirajana — Fiesta de Fin de Año en La Karpa (nota 10 dic)",
+    "fuente_url": "https://quehacerenlaspalmas.com/fiestas/nochevieja-gran-canaria",
+    "formato": "Fiesta de Fin de Año",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:30",
     "lugar": "Plaza Pérez Galdós",
     "municipio": "Mogán",
     "artista": "La Leyenda, DJ Aroa, DJ Airsho Ortega",
@@ -1712,6 +1738,19 @@
     "fuente_url": "https://localguidegrancanaria.com/fin-de-ano-gran-canaria/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "11:30",
+    "lugar": "Plaza del Socorro",
+    "municipio": "Tejeda",
+    "artista": "Línea DJ, Última Parada, Furia Joven",
+    "fuente": "Ayuntamiento de Tejeda — Fin de Año de día 2026",
+    "fuente_url": "https://www.instagram.com/p/DhBUOwjOvwd/",
+    "formato": "Fin de Año de día",
+    "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "Gran Canaria"
   },
