@@ -532,8 +532,40 @@ Cada verbena en `/verbenas` es un objeto con estos campos:
 - `formato`: texto libre que describe el origen (`texto`, `cartel Facebook`, `publicación Instagram`, `programa Navidad`, `PDF programa Navidad`, etc.).
 - `fecha_detectada`: cuándo se encontró la verbena.
 - `estado`: `activa` o `cancelada`.
+- Campos de actividad (solo en altas nuevas, ediciones y restauraciones): `FechaAgregado` (ISO UTC del alta), `FechaEditado` (ISO UTC de la última edición), `cambios` (lista de campos modificados), `reAgregado` (`true` al republicar desde la papelera) y `motivoEliminacion` (opcional). No se rellenan fechas hacia atrás: los registros antiguos conservan `fecha_detectada` y solo reciben `FechaEditado` cuando se editan de verdad. Si un barrido o una escritura directa no trae `FechaEditado`, la reconciliación se la pone en ese momento sin tocar los registros que no hayan cambiado.
+
+Los borrados se archivan en `/eventDeletions` con la forma `{ eventId, deletedBy, deletedAt, eventData, reason }`. La portada lee también ese nodo (lectura pública; escritura reservada a los administradores en `database.rules.json`) y muestra los borrados durante **40 días**. Al restaurar o volver a publicar una verbena se elimina su copia de `/eventDeletions` y el registro queda marcado con `reAgregado: true`. Si una verbena se vuelve a borrar tras haber tenido un archivo antiguo, se renueva esa misma entrada en lugar de duplicarla.
 
 Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicados y, si un dato no se lee bien, se marca como dudoso en vez de inventarlo.
+
+### Últimos movimientos
+
+La portada muestra en la cabecera la **última actualización** real y, al pie, el bloque **«Últimos movimientos»** con la misma lógica que la antigua web:
+
+- Se muestran 5 movimientos inicialmente, se amplían de 5 en 5 con «Ver más» y se pueden comprimir o cerrar; el máximo es de 50, ordenados del más reciente al más antiguo y con la etiqueta «MÁS RECIENTE» en el primero.
+- Cada movimiento indica si es un alta, una modificación, una re-agregación o un borrado, con el icono y la etiqueta de cambios correspondientes (hora, día, lugar, municipio, artistas añadidos o quitados, fuente, formato, isla, estado…).
+- Los registros históricos que solo tienen `fecha_detectada` se muestran como altas con esa fecha, sin inventar una hora. Además, la portada ignora el patrón antiguo `FechaEditado = fecha_detectada + T00:00:00Z` cuando no hay `FechaAgregado` ni `cambios`, para no marcar como editados los registros históricos si esa migración reaparece.
+- Los borrados muestran el motivo (climatológica, defunción, cancelación, duplicada, errónea u otro) y solo aparecen durante 40 días. Las verbenas en estado `cancelada` también se presentan como borrado en la línea de tiempo.
+
+### Sincronización automática y reconciliación
+
+Los barridos y las escrituras directas de agentes usan la capa común `scripts/lib/verbenas-sync.mjs` (`sincronizar()` y `reconciliar()`), que conserva los metadatos de actividad, registra altas, ediciones y re-agregados, archiva los borrados en `/eventDeletions` y mantiene al día `data/verbenas.json`, `admin/papelera.json` y la instantánea local `admin/estado-sincronizado.json` (ignorada por git). El orden de escritura es siempre **Firebase primero** y después los ficheros locales; la subida a GitHub sigue siendo un paso aparte.
+
+El CLI `scripts/sync-verbenas.mjs` funciona en **simulación (dry-run)** salvo que se indique `--aplicar`:
+
+```bash
+node scripts/sync-verbenas.mjs reconciliar                 # simula la reconciliación
+node scripts/sync-verbenas.mjs reconciliar --aplicar       # aplica cambios directos detectados
+node scripts/sync-verbenas.mjs sincronizar lote.json --modo parcial
+node scripts/sync-verbenas.mjs sincronizar lista.json --modo reemplazo --motivo "No figura en el barrido" --aplicar
+node scripts/sync-verbenas.mjs --help
+```
+
+- La primera reconciliación solo crea `admin/estado-sincronizado.json` sin tocar los registros antiguos. A partir de ahí detecta altas, ediciones y bajas directas en Firebase, incluidas las bajas físicas que no tenían archivo en `/eventDeletions`, y les añade la actividad o el archivo que falte.
+- `--modo parcial` (por defecto) solo procesa las verbenas incluidas en la entrada. `--modo reemplazo` archiva como bajas las que no aparezcan en la entrada, con el motivo indicado en `--motivo`.
+- Para editar fecha, lugar o artista sin confundirlo con una baja seguida de un alta, incluye en la entrada la `clave` anterior de esa verbena.
+- Si el JSON local y Firebase han cambiado de forma distinta, la reconciliación devuelve un conflicto sin escribir; se resuelve con `--resolver firebase` o `--resolver json`.
+- `--actor` personaliza el autor que queda en `eventDeletions`; `--sin-firebase` usa solo el JSON local para pruebas; `--raiz`, `--json`, `--papelera`, `--snapshot` y `--env` permiten trabajar con rutas alternativas. Las credenciales se leen de `admin/.env.local` o de variables de entorno y nunca se guardan en el repositorio; las pruebas usan directorios temporales y Firebase simulado, sin tocar producción.
 
 ### Actualizar las verbenas en Realtime Database
 
@@ -583,7 +615,7 @@ npm run build
 
 ### Admin local de verbenas (`admin/`)
 
-Panel local (solo en tu máquina, en `http://127.0.0.1:8787`) para mantener la lista de verbenas sin tocar JSON a mano, adaptado del antiguo Admin de DeBelingo y centrado en **quitar cosas**: borrar una verbena pide motivo, la guarda en una papelera (`admin/papelera.json`, fuera de git) y se puede restaurar desde ahí. También permite añadir y editar verbenas.
+Panel local (solo en tu máquina, en `http://127.0.0.1:8787`) para mantener la lista de verbenas sin tocar JSON a mano, adaptado del antiguo Admin de DeBelingo. Permite añadir, editar, borrar con motivo, ver la papelera (`admin/papelera.json`, fuera de git), **restaurar pasando por el formulario** para revisar los datos antes de republicar (queda como «Re-agregado») y **eliminar definitivamente** una copia de la papelera. Los borrados se archivan también en `/eventDeletions` con motivo y no se permite duplicar una copia en la papelera. Tras cada cambio actualiza la instantánea `admin/estado-sincronizado.json` para que la reconciliación automática no confunda las escrituras del panel con escrituras directas.
 
 ```bash
 cp admin/.env.example admin/.env.local   # rellena FIREBASE_API_KEY y el usuario admin (nunca se commitea)
@@ -591,16 +623,17 @@ npm run admin
 ```
 
 - Sin `admin/.env.local` el panel funciona en **solo lectura** (Firebase permite leer sin clave; escribir devuelve 401: hace falta un usuario de Firebase Authentication del proyecto). Las credenciales viven solo en ese fichero local, nunca en el repo.
-- Cada cambio sigue el orden de sincronización del proyecto: **primero Firebase** (`/verbenas`, clave determinista fecha-lugar-artista), **después** `data/verbenas.json`. La subida a GitHub no es automática: solo al pulsar «Subir a git» (commit + push de `data/verbenas.json` a `main`).
-- Es una herramienta de un solo usuario sin dependencias npm: servidor Node (`admin/server.mjs`) + página estática (`admin/index.html`/`app.js`). No se despliega a la web.
+- Cada cambio sigue el orden de sincronización del proyecto: **primero Firebase** (`/verbenas` con la clave determinista fecha-lugar-artista y, en borrados, el archivo en `/eventDeletions`), **después** `data/verbenas.json`, `admin/papelera.json` y la instantánea local. Se guardan `FechaAgregado`, `FechaEditado`, `cambios` y `reAgregado`; los registros antiguos no reciben fechas inventadas. La subida a GitHub no es automática: solo al pulsar «Subir a git» (commit + push de `data/verbenas.json` a `main`).
+- Es una herramienta de un solo usuario sin dependencias npm: servidor Node (`admin/server.mjs`) + página estática (`admin/index.html`/`app.js`), que reutiliza `public/admin/activity.js` para generar la actividad. No se despliega a la web.
 
 ### Admin en la web (`public/admin/`, Firebase Hosting — sin coste)
 
 El mismo panel se publica en **`https://verbenasdetenerife-b9f68.web.app/admin`**. Es una página estática servida por Firebase Hosting (plan gratuito Spark, sin Cloud Functions ni Blaze): hace login con **Firebase Auth** y escribe **directamente en la Realtime Database** con el SDK web, en la misma ruta `/verbenas` que lee la portada. Por eso **cualquier cambio aquí se ve en la web al instante**. GitHub Pages sigue publicando la web como hasta ahora, y Firebase Hosting publica **también la web completa como respaldo** en la raíz del mismo sitio (`https://verbenasdetenerife-b9f68.web.app/`), por si cae GitHub Pages.
 
-- Seguridad en las reglas (`database.rules.json`, desplegadas): `/verbenas` se puede **leer** sin autenticar (la web lo necesita) y solo se puede **escribir** con los usuarios autenticados `atrujimar@gmail.com` o `atrujimar@yahoo.com`. Un anónimo recibe 401 al intentar escribir (comprobado). Para dar acceso a otro email, basta con añadirlo a esa regla y volver a desplegarla (`firebase deploy --only database`). `/visitas/total` se puede leer sin autenticar y solo admite crear el valor 1 o incrementar el valor actual en 1; no permite fijar otro número ni borrarlo.
-- La configuración web de Firebase en `public/admin/index.html` es pública (apiKey, projectId, appId del proyecto); **no es un secreto**. El usuario se crea en Firebase Console → Authentication → Users (email + contraseña).
-- `npm run build` genera `dist/` (la web) y `scripts/copy-admin.mjs` añade el snapshot `dist/admin/data-verbenas.json` para marcar qué verbenas están también en el JSON local.
+- El panel web registra la misma actividad que el local: al añadir o editar guarda `FechaAgregado`/`FechaEditado`/`cambios`, al borrar pide motivo y archiva en `/eventDeletions`, y en la papelera permite **restaurar** (carga los datos en el formulario para republicar como «Re-agregado») o **eliminar definitivamente**. También avisa si se intenta crear o borrar una verbena que ya tiene copia en la papelera.
+- Seguridad en las reglas (`database.rules.json`, desplegadas): `/verbenas` y `/eventDeletions` se pueden **leer** sin autenticar (la web los necesita) y solo se pueden **escribir** con los usuarios autenticados `atrujimar@gmail.com` o `atrujimar@yahoo.com`. Un anónimo recibe 401 al intentar escribir (comprobado). Para dar acceso a otro email, basta con añadirlo a esa regla y volver a desplegarla (`firebase deploy --only database`). `/visitas/total` se puede leer sin autenticar y solo admite crear el valor 1 o incrementar el valor actual en 1; no permite fijar otro número ni borrarlo.
+- La configuración web de Firebase en `public/admin/app.js` es pública (apiKey, projectId, appId del proyecto); **no es un secreto**. El usuario se crea en Firebase Console → Authentication → Users (email + contraseña).
+- `npm run build` genera `dist/` (la web) con `dist/admin/` (el panel, `activity.js` y el snapshot `data-verbenas.json` que marca qué verbenas están también en el JSON local); `scripts/copy-admin.mjs` añade ese snapshot al build.
 - No hay botón de «subir a git» en la versión web: la web lee Firebase en vivo y `data/verbenas.json` se regenera en cada barrido. Para publicar cambios en GitHub, usar el admin local.
 - Despliegue (CLI de Firebase ya autenticada en la máquina de Ángel):
 

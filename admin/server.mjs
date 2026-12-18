@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { slug, claveDe, prepararGuardado, limpiarVerbena, yaEstaEnPapelera } from '../public/admin/activity.js';
+import { instantaneaDesdeRemotas } from '../scripts/lib/verbenas-sync.mjs';
 
 const execFileP = promisify(execFile);
 const ADMIN_DIR = dirname(fileURLToPath(import.meta.url));
@@ -35,6 +37,7 @@ const PUERTO = Number(process.env.ADMIN_PORT || 8787);
 const DB_URL = (process.env.FIREBASE_DATABASE_URL || 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/$/, '');
 const RUTA_JSON = process.env.VERBENAS_JSON || join(ROOT, 'data', 'verbenas.json');
 const RUTA_PAPELERA = process.env.ADMIN_PAPELERA || join(ADMIN_DIR, 'papelera.json');
+const RUTA_SNAPSHOT = process.env.ADMIN_SNAPSHOT || join(ADMIN_DIR, 'estado-sincronizado.json');
 const SIN_FIREBASE = process.env.ADMIN_SIN_FIREBASE === '1'; // solo para pruebas locales
 const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || '';
 const FIREBASE_EMAIL = process.env.FIREBASE_AUTH_EMAIL || '';
@@ -42,8 +45,6 @@ const FIREBASE_PASSWORD = process.env.FIREBASE_AUTH_PASSWORD || '';
 const HAY_CREDENCIALES = Boolean(FIREBASE_API_KEY && FIREBASE_EMAIL && FIREBASE_PASSWORD);
 
 // --- Utilidades de verbenas (misma clave determinista que en Firebase) ---
-const slug = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const claveDe = (v) => [v?.fecha, slug(v?.lugar), slug(v?.artista)].filter(Boolean).join('-');
 const mismaVerbena = (a, b) => a && b && a.fecha === b.fecha && slug(a.lugar) === slug(b.lugar) && slug(a.artista) === slug(b.artista);
 
 async function leerJson(ruta, defecto) {
@@ -84,26 +85,33 @@ async function tokenFirebase() {
   }
   return sesion.idToken;
 }
-async function firebaseLeerTodas() {
+async function firebaseLeer(ruta, conAuth = false) {
   if (SIN_FIREBASE) return {};
-  const r = await fetch(`${DB_URL}/verbenas.json`);
-  if (!r.ok) throw new Error(`Firebase devolvió ${r.status} al leer /verbenas`);
+  const token = conAuth ? await tokenFirebase() : '';
+  const r = await fetch(`${DB_URL}/${ruta}.json${token ? `?auth=${token}` : ''}`);
+  if (!r.ok) throw new Error(`Firebase devolvió ${r.status} al leer /${ruta}`);
   return (await r.json()) || {};
 }
-async function firebaseEscribir(clave, valor) {
-  if (SIN_FIREBASE) return;
+async function firebasePeticion(ruta, metodo, valor) {
+  if (SIN_FIREBASE) return null;
   const token = await tokenFirebase();
-  const r = await fetch(`${DB_URL}/verbenas/${encodeURIComponent(clave)}.json?auth=${token}`, {
-    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(valor),
+  const r = await fetch(`${DB_URL}/${ruta}.json?auth=${token}`, {
+    method: metodo,
+    headers: valor === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: valor === undefined ? undefined : JSON.stringify(valor),
   });
-  if (!r.ok) throw new Error(`Firebase rechazó la escritura (${r.status})`);
+  if (!r.ok) throw new Error(`Firebase rechazó ${metodo} en /${ruta} (${r.status})`);
+  return r.status === 204 ? null : r.json();
 }
-async function firebaseBorrar(clave) {
-  if (SIN_FIREBASE) return;
-  const token = await tokenFirebase();
-  const r = await fetch(`${DB_URL}/verbenas/${encodeURIComponent(clave)}.json?auth=${token}`, { method: 'DELETE' });
-  if (!r.ok) throw new Error(`Firebase rechazó el borrado (${r.status})`);
+async function firebasePush(ruta, valor) {
+  if (SIN_FIREBASE) return `local-${Date.now()}`;
+  const r = await firebasePeticion(ruta, 'POST', valor);
+  return r?.name;
 }
+const firebaseLeerTodas = () => firebaseLeer('verbenas');
+const firebaseEscribir = (clave, valor) => firebasePeticion(`verbenas/${encodeURIComponent(clave)}`, 'PUT', valor);
+const firebaseBorrar = (clave) => firebasePeticion(`verbenas/${encodeURIComponent(clave)}`, 'DELETE');
+const firebaseBorrarRuta = (ruta) => firebasePeticion(ruta, 'DELETE');
 
 // --- Lista combinada (Firebase manda; la copia local rellena lo que falte) ---
 async function listaCombinada() {
@@ -134,8 +142,29 @@ async function quitarLocalDe(objetivo) {
 }
 async function anadirPapelera(entrada) {
   const papelera = await leerJson(RUTA_PAPELERA, []);
-  papelera.unshift(entrada);
+  const duplicada = papelera.some((p) =>
+    (entrada.eventId && p.eventId === entrada.eventId)
+    || (p.clave === entrada.clave && p.borradaEn === entrada.borradaEn));
+  if (!duplicada) papelera.unshift(entrada);
   await guardarJson(RUTA_PAPELERA, papelera);
+}
+
+// La instantánea es la referencia que usa la reconciliación automática. Si el
+// admin local la actualiza tras cada cambio, esos cambios no se confunden con
+// escrituras directas de un agente.
+async function actualizarSnapshot(now = new Date().toISOString()) {
+  try {
+    let remotas;
+    if (SIN_FIREBASE) {
+      const locales = await leerJson(RUTA_JSON, []);
+      remotas = Object.fromEntries(locales.map((v) => [claveDe(v), v]));
+    } else {
+      remotas = await firebaseLeerTodas();
+    }
+    await guardarJson(RUTA_SNAPSHOT, instantaneaDesdeRemotas(remotas, now));
+  } catch (error) {
+    console.warn(`No se pudo actualizar la instantánea local: ${error.message || error}`);
+  }
 }
 
 function camposLimpios(body) {
@@ -176,6 +205,10 @@ const servidor = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
       return res.end(await readFile(join(ADMIN_DIR, 'app.js'), 'utf8'));
     }
+    if (req.method === 'GET' && url.pathname === '/activity.js') {
+      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+      return res.end(await readFile(join(ROOT, 'public', 'admin', 'activity.js'), 'utf8'));
+    }
 
     if (url.pathname === '/api/verbenas' && req.method === 'GET') {
       const [verbenas, papelera] = await Promise.all([listaCombinada(), leerJson(RUTA_PAPELERA, [])]);
@@ -186,25 +219,27 @@ const servidor = http.createServer(async (req, res) => {
     }
 
     if (url.pathname === '/api/verbenas' && req.method === 'POST') {
-      const verbena = camposLimpios(await leerCuerpo(req));
+      const verbena = prepararGuardado(null, camposLimpios(await leerCuerpo(req)));
       const clave = claveDe(verbena);
       await firebaseEscribir(clave, verbena);       // 1) Firebase
       await upsertLocal(verbena);                    // 2) JSON local
+      await actualizarSnapshot();
       return enviarJson(res, 201, { ok: true, clave });
     }
 
     const m = url.pathname.match(/^\/api\/verbenas\/(.+)$/);
     if (m && req.method === 'PUT') {
       const claveVieja = decodeURIComponent(m[1]);
-      const verbena = camposLimpios(await leerCuerpo(req));
-      const claveNueva = claveDe(verbena);
       const lista = await listaCombinada();
       const previa = lista.find((v) => v.clave === claveVieja);
       if (!previa) throw new Error('No se encontró la verbena a editar.');
+      const verbena = prepararGuardado(previa, camposLimpios(await leerCuerpo(req)));
+      const claveNueva = claveDe(verbena);
       await firebaseEscribir(claveNueva, verbena);
       if (claveNueva !== claveVieja) await firebaseBorrar(claveVieja);
       await quitarLocalDe({ ...previa, clave: claveVieja });
       await upsertLocal(verbena);
+      await actualizarSnapshot();
       return enviarJson(res, 200, { ok: true, clave: claveNueva });
     }
     if (m && req.method === 'DELETE') {
@@ -213,9 +248,30 @@ const servidor = http.createServer(async (req, res) => {
       const lista = await listaCombinada();
       const objetivo = lista.find((v) => v.clave === clave);
       if (!objetivo) throw new Error('No se encontró la verbena a borrar.');
+      const papeleraActual = await leerJson(RUTA_PAPELERA, []);
+      const remotas = await firebaseLeer('eventDeletions', true).catch(() => ({}));
+      const yaArchivada = Object.values(remotas || {}).some((r) => yaEstaEnPapelera(r, objetivo, clave))
+        || papeleraActual.some((p) => p.clave === clave
+          || yaEstaEnPapelera({ eventId: p.clave, eventData: p.verbena }, objetivo, clave));
+      if (yaArchivada) {
+        throw new Error('Esta verbena ya tiene una copia en la papelera. No se pueden duplicar eventos en la papelera.');
+      }
+      const motivo = String(body.motivo || '').trim();
+      const borradaEn = new Date().toISOString();
+      const registro = {
+        eventId: clave,
+        deletedAt: borradaEn,
+        deletedBy: FIREBASE_EMAIL || 'admin-local',
+        eventData: limpiarVerbena(objetivo),
+        reason: motivo || null,
+      };
+      // Como en AdminDeBelingo: primero se archiva el borrado y después se
+      // elimina el evento. La portada lee este registro para el movimiento.
+      const eventId = await firebasePush('eventDeletions', registro);
       await firebaseBorrar(clave);                  // 1) Firebase
       await quitarLocalDe(objetivo);                // 2) JSON local
-      await anadirPapelera({ clave, verbena: objetivo, motivo: String(body.motivo || '').trim(), borradaEn: new Date().toISOString() });
+      await anadirPapelera({ clave, eventId, verbena: limpiarVerbena(objetivo), motivo, borradaEn });
+      await actualizarSnapshot();
       return enviarJson(res, 200, { ok: true });
     }
 
@@ -224,14 +280,47 @@ const servidor = http.createServer(async (req, res) => {
       const papelera = await leerJson(RUTA_PAPELERA, []);
       const idx = papelera.findIndex((p) => p.clave === body.clave && p.borradaEn === body.borradaEn);
       if (idx < 0) throw new Error('Esa entrada ya no está en la papelera.');
-      const { clave, verbena } = papelera[idx];
-      const limpia = camposLimpios(verbena);
-      const claveNueva = clave || claveDe(limpia);
+      const entrada = papelera[idx];
+      const { clave, verbena } = entrada;
+      // Igual que el panel web: la restauración pasa por el formulario y se
+      // republica con los datos revisados, marcada como reAgregado.
+      const datos = body.datos || verbena;
+      const limpia = prepararGuardado(verbena, camposLimpios(datos), { restaurar: true });
+      const claveNueva = claveDe(limpia);
       await firebaseEscribir(claveNueva, limpia);
+      // La restauración elimina la copia de la papelera pública; si queda
+      // alguna equivalente, también, para no mostrar un borrado duplicado.
+      const remotas = await firebaseLeer('eventDeletions', true).catch(() => ({}));
+      for (const [id, r] of Object.entries(remotas || {})) {
+        if (id === entrada.eventId || id === body.eventId || r?.eventId === clave || r?.eventId === claveNueva
+          || yaEstaEnPapelera(r, limpia, claveNueva)) {
+          await firebaseBorrarRuta(`eventDeletions/${id}`);
+        }
+      }
       await upsertLocal(limpia);
       papelera.splice(idx, 1);
       await guardarJson(RUTA_PAPELERA, papelera);
+      await actualizarSnapshot();
       return enviarJson(res, 200, { ok: true, clave: claveNueva });
+    }
+
+    if (url.pathname === '/api/papelera/eliminar' && req.method === 'POST') {
+      const body = await leerCuerpo(req);
+      const papelera = await leerJson(RUTA_PAPELERA, []);
+      const idx = papelera.findIndex((p) => (body.eventId && p.eventId === body.eventId)
+        || (p.clave === body.clave && p.borradaEn === body.borradaEn));
+      if (idx < 0) throw new Error('Esa entrada ya no está en la papelera.');
+      const entrada = papelera[idx];
+      const remotas = await firebaseLeer('eventDeletions', true).catch(() => ({}));
+      for (const [id, r] of Object.entries(remotas || {})) {
+        if (id === entrada.eventId || id === body.eventId
+          || yaEstaEnPapelera(r, entrada.verbena, entrada.clave)) {
+          await firebaseBorrarRuta(`eventDeletions/${id}`);
+        }
+      }
+      papelera.splice(idx, 1);
+      await guardarJson(RUTA_PAPELERA, papelera);
+      return enviarJson(res, 200, { ok: true });
     }
 
     if (url.pathname === '/api/subir' && req.method === 'POST') {

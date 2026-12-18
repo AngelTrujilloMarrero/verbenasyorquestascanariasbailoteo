@@ -1,0 +1,110 @@
+// Registro de actividad de las verbenas, equivalente al de AdminDeBelingo.
+// Se guarda dentro de cada verbena (FechaAgregado/FechaEditado/cambios/
+// reAgregado) y los borrados en /eventDeletions. Así la portada puede
+// reconstruir altas, modificaciones, borrados y reagregados reales.
+//
+// Regla de este proyecto: no se rellenan fechas hacia atrás. Las verbenas
+// antiguas conservan sus datos; si se editan, solo reciben FechaEditado.
+
+export const isoAhora = () => new Date().toISOString();
+
+export const slug = (s) => String(s ?? '').toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+export const claveDe = (v) => [v?.fecha, slug(v?.lugar), slug(v?.artista)].filter(Boolean).join('-');
+
+const sinUndefined = (obj) => Object.fromEntries(
+  Object.entries(obj).filter(([, valor]) => valor !== undefined),
+);
+
+// Quita los campos que solo usan los paneles para pintar la lista.
+export function limpiarVerbena(v) {
+  const {
+    clave, origen, id, eventId, deletedAt, deletedBy, reason, eventData,
+    ...datos
+  } = v || {};
+  return sinUndefined({ ...datos });
+}
+
+const lista = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
+const texto = (s) => String(s ?? '').trim();
+
+// Mismos nombres de cambio que la antigua web, para que las etiquetas de
+// «Últimos movimientos» sean las mismas. Se añaden los campos propios de
+// este proyecto (isla, fuente, estado…).
+export function detectarCambios(previa, nueva) {
+  const cambios = [];
+  if (!previa) return cambios;
+  if (texto(previa.hora) !== texto(nueva.hora)) cambios.push('hora');
+  if (texto(previa.fecha) !== texto(nueva.fecha)) cambios.push('dia');
+
+  if (texto(previa.artista) !== texto(nueva.artista)) {
+    const antes = lista(previa.artista);
+    const ahora = lista(nueva.artista);
+    const añadidas = ahora.filter((x) => !antes.includes(x));
+    const quitadas = antes.filter((x) => !ahora.includes(x));
+    if (añadidas.length && !quitadas.length) cambios.push('orquesta_add');
+    else if (quitadas.length && !añadidas.length) cambios.push('orquesta_rem');
+    else cambios.push('orquestas');
+  }
+
+  if (texto(previa.lugar) !== texto(nueva.lugar)) cambios.push('lugar');
+  if (texto(previa.municipio) !== texto(nueva.municipio)) cambios.push('municipio');
+  if (texto(previa.formato) !== texto(nueva.formato)) cambios.push('tipo');
+  if (texto(previa.fuente) !== texto(nueva.fuente)) cambios.push('fuente');
+  if (texto(previa.fuente_url) !== texto(nueva.fuente_url)) cambios.push('fuente_url');
+  if (texto(previa.isla || 'Tenerife') !== texto(nueva.isla || 'Tenerife')) cambios.push('isla');
+  if (texto(previa.estado || 'activa') !== texto(nueva.estado || 'activa')) cambios.push('estado');
+  return cambios;
+}
+
+// Construye la versión que se escribe en Firebase. En una edición conserva
+// la fecha de alta si existía y sustituye los cambios anteriores por los de
+// esta edición, igual que EventForm.tsx en AdminDeBelingo.
+export function prepararGuardado(previa, datos, opciones = {}) {
+  const now = opciones.now || isoAhora();
+  const base = sinUndefined({ ...datos });
+
+  if (opciones.restaurar) {
+    return sinUndefined({
+      ...base,
+      fecha_detectada: previa?.fecha_detectada || base.fecha_detectada || '',
+      ...(previa?.FechaAgregado ? { FechaAgregado: previa.FechaAgregado } : {}),
+      FechaEditado: now,
+      reAgregado: true,
+    });
+  }
+
+  if (previa) {
+    const cambios = detectarCambios(previa, base);
+    return sinUndefined({
+      ...base,
+      // No se inventa el alta de una verbena antigua al editarla.
+      fecha_detectada: previa.fecha_detectada || base.fecha_detectada || '',
+      ...(previa.FechaAgregado ? { FechaAgregado: previa.FechaAgregado } : {}),
+      FechaEditado: now,
+      ...(cambios.length ? { cambios } : {}),
+    });
+  }
+
+  return sinUndefined({
+    ...base,
+    fecha_detectada: base.fecha_detectada || now.slice(0, 10),
+    FechaAgregado: now,
+    FechaEditado: now,
+  });
+}
+
+// Misma comprobación que useEventActions.checkIfEventAlreadyDeleted: por
+// clave o por la tupla fecha/artista/municipio/hora del evento archivado.
+export function yaEstaEnPapelera(registro, verbena, clave = claveDe(verbena)) {
+  if (!registro) return false;
+  if (registro.eventId === clave) return true;
+  const d = registro.eventData;
+  return Boolean(d && d.fecha === verbena.fecha && d.artista === verbena.artista
+    && d.municipio === verbena.municipio && d.hora === verbena.hora);
+}
+
+export function buscarEnPapelera(registros, verbena, clave = claveDe(verbena)) {
+  return (registros || []).find((r) => yaEstaEnPapelera(r, verbena, clave)) || null;
+}

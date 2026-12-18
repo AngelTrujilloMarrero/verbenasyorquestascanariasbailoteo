@@ -15,6 +15,23 @@
   .barra { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
   input, select { background:#0d0f14; color:var(--txt); border:1px solid var(--line); border-radius:.5rem; padding:.5rem .6rem; font:inherit; }
   input[type="search"] { flex:1 1 260px; }
+  .registro { min-width:130px; color:var(--mut); font-size:.76rem; }
+  .registro span { display:block; }
+  .registro .etiqueta { display:inline-block; margin:.2rem .2rem 0 0; padding:.05rem .35rem; border-radius:999px; background:#51333a; color:#ffb4ab; font-size:.7rem; }
+  .registro .etiqueta.reagregado { background:#382d59; color:#d2bbff; }
+  #papelera { background:var(--panel); border:1px dashed #59617a; border-radius:.75rem; padding:1rem; margin-top:1.25rem; }
+  #papelera h2 { margin:0; font-size:1rem; }
+  .papelera-cabecera { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-bottom:.6rem; }
+  .item-papelera { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem; padding:.7rem 0; border-top:1px solid var(--line); }
+  .item-papelera strong, .item-papelera small { display:block; }
+  .item-papelera small { color:var(--mut); margin-top:.2rem; }
+  dialog { width:min(92vw,480px); background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:1rem; padding:1.2rem; }
+  dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(2px); }
+  dialog h2 { margin:.1rem 0 .7rem; font-size:1.05rem; }
+  dialog label { display:block; margin:.7rem 0 .3rem; color:var(--mut); font-size:.85rem; }
+  dialog select, dialog input { width:100%; }
+  .modal-acciones { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:flex-end; margin-top:1rem; }
+  .modal-acciones .ancho { flex:1 1 100%; }
   button { background:var(--acc); color:#fff; border:0; border-radius:.5rem; padding:.55rem .9rem; font:inherit; cursor:pointer; }
   button.secundario { background:#262c3f; } button.peligro { background:var(--danger); }
   button:disabled { opacity:.45; cursor:not-allowed; }
@@ -87,13 +104,54 @@
     <input type="search" id="busca" placeholder="Buscar por artista, lugar o municipio…">
     <select id="filtro-isla"><option value="">Todas las islas</option></select>
     <label style="align-self:center"><input type="checkbox" id="hasta-ayer" checked> solo hasta el día anterior</label>
+    <button type="button" id="btn-papelera" class="secundario">🗑 Papelera (0)</button>
   </div>
   <div id="resumen" class="estado"></div>
   <table>
-    <thead><tr><th>Fecha</th><th>Municipio</th><th>Artista</th><th>Lugar</th><th>Fuente</th><th></th></tr></thead>
-    <tbody id="filas"><tr><td colspan="6">Cargando…</td></tr></tbody>
+    <thead><tr><th>Fecha</th><th>Municipio</th><th>Artista</th><th>Lugar</th><th>Fuente</th><th>Registro</th><th></th></tr></thead>
+    <tbody id="filas"><tr><td colspan="7">Cargando…</td></tr></tbody>
   </table>
+
+  <section id="papelera" class="oculto">
+    <div class="papelera-cabecera">
+      <h2>🗑 Verbenas eliminadas recientemente</h2>
+      <span class="estado" id="resumen-papelera"></span>
+    </div>
+    <p class="estado">Al restaurar se cargan los datos en el formulario y se vuelven a publicar como «Re-agregado». Eliminar borra la copia para siempre.</p>
+    <div id="lista-papelera"><p class="estado">Cargando…</p></div>
+  </section>
 </main>
+
+<dialog id="modal-borrado">
+  <h2>⚠️ Confirmar eliminación</h2>
+  <p id="borrado-resumen"></p>
+  <label for="motivo-borrado">Motivo de la eliminación (opcional)</label>
+  <select id="motivo-borrado">
+    <option value="">Sin especificar</option>
+    <option value="Climatológica">Climatológica</option>
+    <option value="Defunción">Defunción</option>
+    <option value="Cancelación">Cancelación</option>
+    <option value="Duplicada">Duplicada</option>
+    <option value="Errónea">Errónea</option>
+    <option value="Otro motivo">Otro motivo</option>
+  </select>
+  <input id="motivo-personalizado" class="oculto" placeholder="Especifica el motivo" style="margin-top:.5rem">
+  <div class="modal-acciones">
+    <button type="button" id="btn-cancelar-borrado" class="secundario">Cancelar</button>
+    <button type="button" id="btn-confirmar-borrado" class="peligro">Eliminar</button>
+  </div>
+</dialog>
+
+<dialog id="modal-conflicto">
+  <h2>⚠️ Verbena en la papelera</h2>
+  <p>Hay una verbena idéntica eliminada:</p>
+  <p><strong id="conflicto-texto"></strong></p>
+  <div class="modal-acciones">
+    <button type="button" id="btn-conflicto-restaurar" class="ancho">Restaurar de la papelera</button>
+    <button type="button" id="btn-conflicto-nuevo" class="secundario ancho">Crear como verbena nueva</button>
+    <button type="button" id="btn-conflicto-cancelar" class="secundario ancho">Cancelar</button>
+  </div>
+</dialog>
 
 <script type="module" src="/admin/app.js"></script>
 </body>

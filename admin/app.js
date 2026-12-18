@@ -1,10 +1,20 @@
-// Admin local de verbenas: lista, busca, añade, edita, borra (con motivo) y restaura.
+// Admin local de verbenas: lista, busca, añade, edita, borra (con motivo),
+// restaura desde el formulario y elimina copias de la papelera definitivamente.
+import { claveDe } from '/activity.js';
+
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+const fechaCorta = (iso) => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return isNaN(d) ? '—' : d.toLocaleDateString('es-ES');
+};
 
 let verbenas = [];
+let papelera = [];
 let editandoClave = null;
+let restaurando = null;
 
 function mensaje(texto, tipo = '') {
   const m = $('#mensaje');
@@ -35,7 +45,9 @@ function render() {
     <tr>
       <td>${esc(v.fecha)}${v.hora ? `<br><span class="origen">${esc(v.hora)}</span>` : ''}</td>
       <td>${esc(v.municipio)}<br><span class="origen">${esc(v.isla)}</span></td>
-      <td><strong>${esc(v.artista)}</strong><br><span class="origen">${esc(v.origen || '')}</span></td>
+      <td><strong>${esc(v.artista)}</strong><br><span class="origen">${esc(v.origen || '')}</span>
+        <br><span class="origen">Alta: ${esc(fechaCorta(v.FechaAgregado || (v.fecha_detectada ? `${v.fecha_detectada}T12:00:00` : '')))} · Edición: ${esc(fechaCorta(v.FechaEditado))}</span>
+        ${v.reAgregado ? '<br><span class="origen">Re-agregada</span>' : ''}</td>
       <td>${esc(v.lugar)}</td>
       <td>${v.fuente_url ? `<a href="${esc(v.fuente_url)}" target="_blank" rel="noopener">${esc(v.fuente || 'fuente')}</a>` : esc(v.fuente || '')}</td>
       <td class="acciones">
@@ -61,6 +73,7 @@ async function cargar() {
     sel.innerHTML = '<option value="">Todas las islas</option>' + islas.map((i) => `<option>${esc(i)}</option>`).join('');
     sel.value = actual;
     render();
+    if (!$('#papelera').classList.contains('oculto')) await renderPapelera();
     mensaje('');
   } catch (e) {
     mensaje(`Error al cargar: ${e.message}`, 'error');
@@ -75,6 +88,7 @@ function rellenarFormulario(v) {
 }
 function cancelarEdicion() {
   editandoClave = null;
+  restaurando = null;
   $('#titulo-formulario').textContent = 'Nueva verbena';
   $('#btn-guardar').textContent = 'Añadir verbena';
   $('#btn-cancelar-edicion').classList.add('oculto');
@@ -86,7 +100,21 @@ $('#form-verbena').addEventListener('submit', async (e) => {
   e.preventDefault();
   const cuerpo = Object.fromEntries(new FormData(e.target).entries());
   try {
-    if (editandoClave) {
+    if (restaurando) {
+      const destino = claveDe(cuerpo);
+      if (verbenas.some((v) => v.clave === destino)
+        && !confirm('Ya hay una verbena con esa fecha, lugar y artista. ¿La sustituimos por la restaurada?')) return;
+      await api('/api/restaurar', {
+        method: 'POST',
+        body: JSON.stringify({
+          clave: restaurando.clave,
+          borradaEn: restaurando.borradaEn,
+          eventId: restaurando.eventId,
+          datos: cuerpo,
+        }),
+      });
+      mensaje('Verbena restaurada y republicada en Firebase y en data/verbenas.json.', 'ok');
+    } else if (editandoClave) {
       await api(`/api/verbenas/${encodeURIComponent(editandoClave)}`, { method: 'PUT', body: JSON.stringify(cuerpo) });
       mensaje('Verbena actualizada en Firebase y en data/verbenas.json.', 'ok');
     } else {
@@ -107,6 +135,7 @@ document.addEventListener('click', async (e) => {
   if (btnEditar) {
     const v = verbenas.find((x) => x.clave === btnEditar.dataset.editar);
     if (!v) return;
+    restaurando = null;
     editandoClave = v.clave;
     rellenarFormulario(v);
     $('#titulo-formulario').textContent = `Editar: ${v.fecha} · ${v.artista}`;
@@ -132,17 +161,30 @@ document.addEventListener('click', async (e) => {
   }
 });
 
+function iniciarRestauracion(entrada) {
+  if (!entrada?.verbena) return;
+  editandoClave = null;
+  restaurando = entrada;
+  rellenarFormulario(entrada.verbena);
+  $('#titulo-formulario').textContent = `Restaurar: ${entrada.verbena.fecha} · ${entrada.verbena.artista}`;
+  $('#btn-guardar').textContent = 'Republicar verbena';
+  $('#btn-cancelar-edicion').classList.remove('oculto');
+  $('#formulario').scrollIntoView({ behavior: 'smooth' });
+}
+
 async function renderPapelera() {
   const caja = $('#lista-papelera');
   try {
-    const { papelera } = await api('/api/papelera');
+    ({ papelera } = await api('/api/papelera'));
     caja.innerHTML = papelera.length ? papelera.map((p, i) => `
       <div class="item-papelera">
         <span><strong>${esc(p.verbena.fecha)} · ${esc(p.verbena.artista)}</strong> — ${esc(p.verbena.lugar)} (${esc(p.verbena.municipio)})
         <br><span class="origen">borrada el ${esc(p.borradaEn)}${p.motivo ? ` · motivo: ${esc(p.motivo)}` : ''}</span></span>
-        <button data-restaurar="${i}">Restaurar</button>
+        <span class="acciones">
+          <button class="secundario" data-restaurar="${i}">Restaurar</button>
+          <button class="peligro" data-borrar-def="${i}">Eliminar</button>
+        </span>
       </div>`).join('') : '<p class="estado">Vacía.</p>';
-    caja.dataset.entradas = JSON.stringify(papelera.map((p) => ({ clave: p.clave, borradaEn: p.borradaEn })));
   } catch (e) {
     caja.innerHTML = `<p class="estado">Error al leer la papelera: ${esc(e.message)}</p>`;
   }
@@ -153,18 +195,29 @@ $('#btn-papelera').addEventListener('click', async () => {
   if (!panel.classList.contains('oculto')) await renderPapelera();
 });
 $('#lista-papelera').addEventListener('click', async (e) => {
-  const btn = e.target.closest('[data-restaurar]');
-  if (!btn) return;
-  const entradas = JSON.parse($('#lista-papelera').dataset.entradas || '[]');
-  const entrada = entradas[Number(btn.dataset.restaurar)];
+  const btnRestaurar = e.target.closest('[data-restaurar]');
+  const btnEliminar = e.target.closest('[data-borrar-def]');
+  if (btnRestaurar) {
+    const entrada = papelera[Number(btnRestaurar.dataset.restaurar)];
+    if (!entrada) return;
+    iniciarRestauracion(entrada);
+    return;
+  }
+  if (!btnEliminar) return;
+  const entrada = papelera[Number(btnEliminar.dataset.borrarDef)];
   if (!entrada) return;
+  if (!confirm(`¿Eliminar DEFINITIVAMENTE esta copia de la papelera?\n\n${entrada.verbena.artista}\n${entrada.verbena.fecha} — ${entrada.verbena.municipio}\n\nEsta acción no se puede deshacer.`)) return;
   try {
-    await api('/api/restaurar', { method: 'POST', body: JSON.stringify(entrada) });
-    mensaje('Verbena restaurada en Firebase y en data/verbenas.json.', 'ok');
+    await api('/api/papelera/eliminar', {
+      method: 'POST',
+      body: JSON.stringify({ clave: entrada.clave, borradaEn: entrada.borradaEn, eventId: entrada.eventId }),
+    });
+    if (restaurando?.clave === entrada.clave && restaurando?.borradaEn === entrada.borradaEn) cancelarEdicion();
+    mensaje('Copia eliminada definitivamente de la papelera.', 'ok');
     await renderPapelera();
     await cargar();
   } catch (err) {
-    mensaje(`No se pudo restaurar: ${err.message}`, 'error');
+    mensaje(`No se pudo eliminar: ${err.message}`, 'error');
   }
 });
 

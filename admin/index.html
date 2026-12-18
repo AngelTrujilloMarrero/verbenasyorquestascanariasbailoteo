@@ -33,7 +33,8 @@
   .acciones-form { display:flex; gap:.5rem; margin-top:.8rem; }
   #papelera { background:var(--panel); border:1px dashed var(--line); border-radius:.75rem; padding:1rem; margin-bottom:1.25rem; }
   #papelera h2 { margin:.2rem 0 .6rem; font-size:1rem; }
-  .item-papelera { display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-bottom:1px solid var(--line); }
+  .item-papelera { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; padding:.55rem 0; border-bottom:1px solid var(--line); }
+  .item-papelera .acciones { white-space:nowrap; }
   .aviso { background:#3a2a1a; border:1px solid #6b4d2a; border-radius:.5rem; padding:.6rem .8rem; margin-bottom:1rem; font-size:.9rem; }
   #mensaje { min-height:1.4em; margin:.6rem 0; font-size:.92rem; } #mensaje.error { color:var(--danger); } #mensaje.ok { color:var(--ok); }
   .oculto { display:none !important; }
@@ -53,6 +54,7 @@
 
   <section id="papelera" class="oculto">
     <h2>🗑 Papelera de borrados</h2>
+    <p class="estado">Al restaurar se cargan los datos en el formulario y se vuelven a publicar como «Re-agregado». Eliminar borra la copia para siempre.</p>
     <div id="lista-papelera"><p class="estado">Vacía.</p></div>
   </section>
 
@@ -96,6 +98,6 @@
     <tbody id="filas"><tr><td colspan="6">Cargando…</td></tr></tbody>
   </table>
 </main>
-<script src="/app.js"></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
