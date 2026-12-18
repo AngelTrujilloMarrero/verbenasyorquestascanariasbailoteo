@@ -76,6 +76,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     <span><i style="background:#ef4444"></i>FIN DE AÑO</span>
   </div>
 
+  <!-- Footer / Últimos movimientos, copiado de EventsList.tsx de la antigua web. -->
+  <div class="movimientos-footer" id="movimientos-footer"></div>
+
   <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
@@ -84,15 +87,30 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
 
     function normalizar(datos) {
       if (!datos) return [];
-      const arr = Array.isArray(datos) ? datos : Object.values(datos);
-      return arr.filter(Boolean).map((v) => ({
+      const entradas = Array.isArray(datos)
+        ? datos.map((v) => [v?.clave || '', v])
+        : Object.entries(datos);
+      return entradas.filter(([, v]) => v).map(([clave, v]) => ({
+        clave: v.clave || clave || '',
         fecha: v.fecha || '', hora: v.hora || '', lugar: v.lugar || '',
         municipio: v.municipio || '', isla: v.isla || 'Tenerife', artista: v.artista || '',
         fuente: v.fuente || '', fuente_url: v.fuente_url || v.url || '',
-        formato: v.formato || '',
+        formato: v.formato || '', fecha_detectada: v.fecha_detectada || '',
+        estado: v.estado || 'activa',
+        // Campos de actividad de AdminDeBelingo (los registros antiguos solo
+        // tienen fecha_detectada; se usan como alta sin inventar una hora).
+        FechaAgregado: v.FechaAgregado || '',
+        FechaEditado: v.FechaEditado || '',
+        cambios: Array.isArray(v.cambios) ? v.cambios.filter((c) => typeof c === 'string') : [],
+        reAgregado: v.reAgregado === true,
+        motivoEliminacion: v.motivoEliminacion || '',
       }));
     }
     function tipoDe(v) { return (v.fecha === '2026-12-31' || v.fecha.endsWith('-12-31')) ? 'FIN DE AÑO' : 'Baile Normal'; }
+    // En la web original la línea de actividad mostraba event.tipo. Aquí su
+    // equivalente es formato; si una verbena antigua no lo tiene, se usa el
+    // tipo derivado de la portada para no dejar el hueco vacío.
+    function tipoMovimiento(v) { return v.formato || tipoDe(v); }
     function formatearDia(iso) {
       if (!iso) return 'Fecha por confirmar';
       const d = new Date(iso + 'T12:00:00');
@@ -100,6 +118,294 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
     function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    // --- Últimos movimientos: mismo modelo que useEvents.ts de DeBelingo ---
+    // Las altas/ediciones/reagregados salen de los campos de actividad de cada
+    // verbena; los borrados, de /eventDeletions (se conservan 40 días, como en
+    // la web original). Los registros anteriores a este sistema solo tienen
+    // fecha_detectada: se muestran como altas con fecha, sin hora inventada.
+    const ICONOS = {
+      reloj: '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>',
+      mas: '<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>',
+      editar: '<path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>',
+      girar: '<polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>',
+      papelera: '<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>',
+      chevron: '<polyline points="6 9 12 15 18 9"></polyline>',
+      externo: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>',
+    };
+    function icono(nombre) {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[nombre] || ''}</svg>`;
+    }
+    function fechaMovimiento(valor) {
+      if (!valor) return null;
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(valor) ? new Date(`${valor}T12:00:00`) : new Date(valor);
+      return isNaN(d) ? null : d;
+    }
+    function tieneHora(valor) {
+      return /T\d{2}:\d{2}|\d{1,2}:\d{2}/.test(String(valor || ''));
+    }
+    function normalizarEliminaciones(datos) {
+      if (!datos) return [];
+      return Object.entries(datos).map(([id, r]) => {
+        const evento = normalizar([r?.eventData || {}])[0];
+        if (!evento.clave) evento.clave = r?.eventId || '';
+        return { id, ...r, eventData: evento };
+      }).filter((r) => r.eventData && (r.eventData.fecha || r.eventData.artista));
+    }
+    function anioDe(v) {
+      const anio = Number(String(v?.fecha || '').slice(0, 4));
+      return Number.isFinite(anio) ? anio : 0;
+    }
+    function minutosDe(hora) {
+      const m = String(hora || '').match(/^(\d{1,2}):(\d{2})/);
+      return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+    }
+    function lugarComparable(v) {
+      return textoPlano(v?.lugar).replace(/\b(casco|centro|plaza|plaza mayor|plaza del ayuntamiento)\b/g, '').trim();
+    }
+    // Misma heurística que areSimilarEvents (4 de 5 condiciones).
+    function eventosSimilares(a, b) {
+      if (a.clave && b.clave && a.clave === b.clave) return true;
+      const condiciones = [
+        textoPlano(a.artista) === textoPlano(b.artista),
+        textoPlano(a.municipio) === textoPlano(b.municipio),
+        tipoMovimiento(a) === tipoMovimiento(b),
+        lugarComparable(a) === lugarComparable(b),
+        (() => {
+          const ha = minutosDe(a.hora), hb = minutosDe(b.hora);
+          return ha !== null && hb !== null && Math.abs(ha - hb) <= 15;
+        })(),
+      ];
+      return condiciones.filter(Boolean).length >= 4;
+    }
+    function dentroDeVentana(a, b, horas = 12) {
+      const da = fechaMovimiento(a), db = fechaMovimiento(b);
+      return Boolean(da && db && Math.abs(da.getTime() - db.getTime()) <= horas * 3600000);
+    }
+    function construirActividad(listaVerbenas, registrosEliminados) {
+      const umbral = new Date().getFullYear() - 1;
+      const actuales = [];
+      for (const v of listaVerbenas) {
+        if (anioDe(v) < umbral) continue;
+        let type = '', fecha = '';
+        if (v.estado === 'cancelada') {
+          type = 'delete';
+          fecha = v.FechaEditado || v.FechaAgregado || v.fecha_detectada;
+        } else if (v.reAgregado) {
+          type = 'reagregado';
+          fecha = v.FechaEditado || v.FechaAgregado || v.fecha_detectada;
+        } else if (v.FechaAgregado && v.FechaEditado) {
+          const alta = fechaMovimiento(v.FechaAgregado), edicion = fechaMovimiento(v.FechaEditado);
+          type = alta && edicion && Math.abs(alta.getTime() - edicion.getTime()) < 2000 ? 'add' : 'edit';
+          fecha = type === 'add' ? v.FechaAgregado : v.FechaEditado;
+        } else if (v.FechaAgregado) {
+          type = 'add'; fecha = v.FechaAgregado;
+        } else if (v.FechaEditado) {
+          type = 'edit'; fecha = v.FechaEditado;
+        } else if (v.fecha_detectada) {
+          type = 'add'; fecha = v.fecha_detectada;
+        }
+        if (!type) continue;
+        actuales.push({
+          type, event: { ...v }, fecha,
+          ts: fechaMovimiento(fecha)?.getTime() || 0,
+          conHora: tieneHora(fecha),
+        });
+      }
+
+      // Los borrados solo se muestran durante 40 días (igual que useEvents.ts).
+      const limite = Date.now() - 40 * 86400000;
+      const borrados = [];
+      for (const r of registrosEliminados || []) {
+        const fechaBorrado = fechaMovimiento(r.deletedAt);
+        if (!fechaBorrado || fechaBorrado.getTime() < limite) continue;
+        const evento = { ...r.eventData, FechaEditado: r.deletedAt, motivoEliminacion: r.reason || r.eventData.motivoEliminacion || '' };
+        if (anioDe(evento) < umbral) continue;
+        borrados.push({
+          type: 'delete', event: evento, fecha: r.deletedAt,
+          ts: fechaBorrado.getTime(), conHora: true, deletionId: r.id,
+        });
+      }
+
+      // Si se vuelve a crear una verbena recién borrada, la web original la
+      // presenta como «Re-agregado» y consume el borrado equivalente.
+      const restantes = [...borrados];
+      const resultado = [];
+      for (const actual of actuales) {
+        if (actual.type === 'reagregado') {
+          const idx = restantes.findIndex((b) => eventosSimilares(actual.event, b.event));
+          if (idx >= 0) restantes.splice(idx, 1);
+          resultado.push(actual);
+          continue;
+        }
+        if (actual.type === 'add') {
+          const idx = restantes.findIndex((b) => eventosSimilares(actual.event, b.event) && dentroDeVentana(actual.fecha, b.fecha));
+          if (idx >= 0) {
+            const borrado = restantes[idx];
+            resultado.push({
+              type: 'reagregado',
+              event: { ...actual.event, FechaEditado: borrado.event.FechaEditado, reAgregado: true },
+              fecha: borrado.fecha, ts: borrado.ts, conHora: true,
+            });
+            restantes.splice(idx, 1);
+            continue;
+          }
+        }
+        resultado.push(actual);
+      }
+      resultado.push(...restantes);
+
+      const vistos = new Set();
+      return resultado
+        .sort((a, b) => b.ts - a.ts)
+        .filter((item) => {
+          const clave = `${item.type}|${item.event.clave || [item.event.fecha, item.event.artista, item.event.lugar].join('|')}`;
+          if (vistos.has(clave)) return false;
+          vistos.add(clave);
+          return true;
+        })
+        .slice(0, 50);
+    }
+    function calcularUltimaActualizacion() {
+      let mejor = null;
+      const considerar = (valor) => {
+        const fecha = fechaMovimiento(valor);
+        if (fecha && (!mejor || fecha.getTime() > mejor.ts)) mejor = { ts: fecha.getTime(), fecha, conHora: tieneHora(valor) };
+      };
+      for (const v of verbenas) {
+        if (v.FechaEditado) considerar(v.FechaEditado);
+        else if (v.FechaAgregado) considerar(v.FechaAgregado);
+        else considerar(v.fecha_detectada);
+      }
+      for (const item of actividad) considerar(item.fecha);
+      return mejor;
+    }
+    function textoUltimaActualizacion() {
+      const ultima = calcularUltimaActualizacion();
+      if (!ultima) return 'N/A';
+      const dia = ultima.fecha.toLocaleDateString('es-ES');
+      if (!ultima.conHora) return dia;
+      return `${dia} a las ${ultima.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}H`;
+    }
+    const ETIQUETAS_CAMBIO = {
+      hora: { label: 'Hora', color: 'amber', icon: '🕐' },
+      dia: { label: 'Día', color: 'orange', icon: '📅' },
+      orquestas: { label: 'Formación', color: 'pink', icon: '🎵' },
+      orquesta_add: { label: 'Nueva orquesta', color: 'green', icon: '➕' },
+      orquesta_rem: { label: 'Orquesta quitada', color: 'red', icon: '➖' },
+      grupo_add: { label: 'Nuevo grupo', color: 'emerald', icon: '➕' },
+      grupo_rem: { label: 'Grupo quitado', color: 'rose', icon: '➖' },
+      solista_add: { label: 'Nuevo artista', color: 'blue', icon: '➕' },
+      solista_rem: { label: 'Artista quitado', color: 'indigo', icon: '➖' },
+      dj_add: { label: 'Nuevo DJ', color: 'purple', icon: '🎧' },
+      dj_rem: { label: 'DJ quitado', color: 'pink', icon: '➖' },
+      lugar: { label: 'Lugar', color: 'teal', icon: '📍' },
+      municipio: { label: 'Municipio', color: 'cyan', icon: '🏘️' },
+      tipo: { label: 'Tipo', color: 'violet', icon: '🏷️' },
+      add: { label: 'Añadido', color: 'green', icon: '➕' },
+      remove: { label: 'Eliminado', color: 'red', icon: '➖' },
+      artist_add: { label: 'Nuevo artista', color: 'blue', icon: '➕' },
+      artist_rem: { label: 'Artista quitado', color: 'indigo', icon: '➖' },
+      artista: { label: 'Artista', color: 'blue', icon: '🎤' },
+      dj: { label: 'DJ', color: 'purple', icon: '🎧' },
+      programa: { label: 'Programa', color: 'indigo', icon: '📋' },
+      fuente: { label: 'Fuente', color: 'cyan', icon: '🔗' },
+      fuente_url: { label: 'Enlace', color: 'blue', icon: '🔗' },
+      isla: { label: 'Isla', color: 'teal', icon: '🏝️' },
+      estado: { label: 'Estado', color: 'rose', icon: '⚠️' },
+    };
+    function cambiosHtml(cambios) {
+      return cambios.map((cambio) => {
+        const info = ETIQUETAS_CAMBIO[cambio] || { label: 'Cambio', color: 'gray', icon: '✏️' };
+        return `<span class="mov-cambio mov-cambio-${info.color}"><span>${info.icon}</span>${esc(info.label)}</span>`;
+      }).join('');
+    }
+    function motivoHtml(texto) {
+      if (!texto) return 'Sin especificar';
+      const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+)/gi;
+      let html = '', ultimo = 0, m;
+      while ((m = urlRegex.exec(texto))) {
+        html += esc(texto.slice(ultimo, m.index));
+        const href = /^https?:\/\//i.test(m[0]) ? m[0] : `https://${m[0]}`;
+        html += `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(m[0])}${icono('externo')}</a>`;
+        ultimo = m.index + m[0].length;
+      }
+      return html + esc(texto.slice(ultimo));
+    }
+    function renderMovimientos() {
+      const footer = document.getElementById('movimientos-footer');
+      if (!footer) return;
+      const visiblesMov = actividad.slice(0, visibleMovimientos);
+      const nombreTipo = { add: 'Nuevo', edit: 'Modificado', reagregado: 'Re-agregado', delete: 'Eliminado' };
+      const claseTipo = { add: 'add', edit: 'edit', reagregado: 'reagregado', delete: 'delete' };
+      const iconoTipo = { add: 'mas', edit: 'editar', reagregado: 'girar', delete: 'papelera' };
+      const timeline = actividad.length ? `
+        <div class="movimientos-separador">
+          <div class="linea"></div>
+          <h4>Últimos movimientos</h4>
+          <div class="linea"></div>
+        </div>
+        <div class="activity-timeline">
+          ${visiblesMov.map((item, index) => {
+            const v = item.event;
+            const tipo = claseTipo[item.type] || 'edit';
+            const lugar = `${v.lugar ? `${v.lugar}, ` : ''}${v.municipio || ''}`;
+            const fechaEvento = fechaMovimiento(v.fecha);
+            const fechaTexto = fechaEvento ? fechaEvento.toLocaleDateString('es-ES') : 'Fecha por confirmar';
+            const ultimoVisible = index === visiblesMov.length - 1;
+            return `<div class="activity-timeline-item">
+              <div class="activity-timeline-node ${index === 0 ? 'latest' : ''} mov-node-${tipo}">${icono(iconoTipo[item.type] || 'editar')}</div>
+              <div class="mov-item-cuerpo">
+                <div class="mov-item-titulo">
+                  ${index === 0 ? '<span class="mov-badge-reciente">MÁS RECIENTE</span>' : ''}
+                  <span class="mov-tipo mov-tipo-${tipo}">${nombreTipo[item.type] || 'Modificado'}</span>
+                  <span class="mov-lugar">${esc(lugar)}</span>
+                </div>
+                <div class="mov-item-meta">
+                  <span>${esc(v.artista)}</span>
+                  <span class="sep">·</span>
+                  <span>${esc(fechaTexto)}</span>
+                  <span class="sep">·</span>
+                  <span class="tipo">${esc(tipoMovimiento(v))}</span>
+                </div>
+                ${item.type === 'delete' ? `<div class="mov-motivo">
+                  <span class="mov-motivo-label">Motivo:</span>
+                  <span class="mov-motivo-texto">${motivoHtml(v.motivoEliminacion || '')}</span>
+                </div>` : ''}
+                ${item.type === 'edit' && v.cambios?.length ? `<div class="mov-cambios">
+                  <span class="mov-cambios-label">Cambios:</span>
+                  ${cambiosHtml(v.cambios)}
+                </div>` : ''}
+                ${ultimoVisible && actividad.length > 1 ? '<div class="mov-item-inicio">Inicio del bloque</div>' : ''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="movimientos-controles">
+          ${visibleMovimientos < actividad.length ? `<button type="button" data-mov-mas title="Ver ${Math.min(5, actividad.length - visibleMovimientos)} movimientos más">
+            ${icono('chevron')} Ver más (${actividad.length - visibleMovimientos})
+          </button>` : ''}
+          ${visibleMovimientos > 5 ? `<button type="button" data-mov-comprimir>
+            <span class="mov-chevron-arriba">${icono('chevron')}</span>
+            ${visibleMovimientos === actividad.length ? 'Cerrar lista' : 'Comprimir'}
+          </button>` : ''}
+        </div>` : '';
+      footer.innerHTML = `
+        <div class="movimientos-spotlight"><div></div></div>
+        <div class="movimientos-cabecera"><div>
+          ${icono('reloj')}
+          <span>Última actualización: ${esc(textoUltimaActualizacion())}</span>
+        </div></div>
+        ${timeline}`;
+      footer.querySelector('[data-mov-mas]')?.addEventListener('click', () => {
+        visibleMovimientos = Math.min(visibleMovimientos + 5, actividad.length);
+        renderMovimientos();
+      });
+      footer.querySelector('[data-mov-comprimir]')?.addEventListener('click', () => {
+        visibleMovimientos = 5;
+        renderMovimientos();
+      });
+    }
 
     // Identificación del cartel contra la base de datos del año pasado
     // (data/formaciones.json, la de Estadísticas/Formaciones): se busca el
@@ -156,6 +462,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     }
 
     let verbenas = normalizar(local);
+    let eliminaciones = [];
+    let actividad = [];
+    let visibleMovimientos = 5;
     const abierto = new Set();
 
     // Isla seleccionada ('': todas). Por defecto Tenerife.
@@ -499,17 +808,38 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       });
     });
     render();
+    actividad = construirActividad(verbenas, eliminaciones);
+    renderMovimientos();
 
-    fetch(`${DB_URL}/verbenas.json`)
+    // Spotlight del footer: se calcula sobre el propio bloque, como en la
+    // antigua web, y sobrevive a los repintados de la línea de tiempo.
+    const footerMovimientos = document.getElementById('movimientos-footer');
+    footerMovimientos.addEventListener('mousemove', (e) => {
+      const rect = footerMovimientos.getBoundingClientRect();
+      footerMovimientos.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      footerMovimientos.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+
+    const leerPublico = (ruta) => fetch(`${DB_URL}/${ruta}.json`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((datos) => {
-        const remoto = normalizar(datos);
+      .catch(() => null);
+    Promise.allSettled([leerPublico('verbenas'), leerPublico('eventDeletions')])
+      .then(([rv, re]) => {
+        const remoto = rv.status === 'fulfilled' && rv.value ? normalizar(rv.value) : [];
         if (remoto.length) {
           verbenas = remoto;
           render();
         }
+        eliminaciones = re.status === 'fulfilled' && re.value ? normalizarEliminaciones(re.value) : [];
+        actividad = construirActividad(verbenas, eliminaciones);
+        renderMovimientos();
       })
-      .catch(() => { /* Sin conexión a la base de datos: se muestra la copia local. */ });
+      .catch(() => {
+        // Sin conexión a la base de datos: se muestran la copia local y las
+        // altas derivadas de fecha_detectada.
+        actividad = construirActividad(verbenas, []);
+        renderMovimientos();
+      });
 
     // Avisos AEMET sobre cada evento (ver cargarAvisos arriba).
     cargarAvisos();
