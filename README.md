@@ -532,7 +532,7 @@ Cada verbena en `/verbenas` es un objeto con estos campos:
 - `formato`: texto libre que describe el origen (`texto`, `cartel Facebook`, `publicación Instagram`, `programa Navidad`, `PDF programa Navidad`, etc.).
 - `fecha_detectada`: cuándo se encontró la verbena.
 - `estado`: `activa` o `cancelada`.
-- Campos de actividad (solo en altas nuevas, ediciones y restauraciones): `FechaAgregado` (ISO UTC del alta), `FechaEditado` (ISO UTC de la última edición), `cambios` (lista de campos modificados), `reAgregado` (`true` al republicar desde la papelera) y `motivoEliminacion` (opcional). No se rellenan fechas hacia atrás: los registros antiguos conservan `fecha_detectada` y solo reciben `FechaEditado` cuando se editan de verdad. Si un barrido o una escritura directa no trae `FechaEditado`, la reconciliación se la pone en ese momento sin tocar los registros que no hayan cambiado.
+- Campos de actividad: `FechaAgregado` (ISO UTC del alta), `FechaEditado` (ISO UTC de la última edición), `cambios` (lista de campos modificados), `reAgregado` (`true` al republicar desde la papelera) y `motivoEliminacion` (opcional). Las altas nuevas y las ediciones de este proyecto guardan estos campos; los registros antiguos conservan `fecha_detectada` y, si tienen `FechaEditado`, la portada los muestra como modificados como en la web antigua. Si un barrido o una escritura directa no trae `FechaEditado`, la reconciliación se la pone en ese momento sin tocar los registros que no hayan cambiado.
 
 Los borrados se archivan en `/eventDeletions` con la forma `{ eventId, deletedBy, deletedAt, eventData, reason }`. La portada lee también ese nodo (lectura pública; escritura reservada a los administradores en `database.rules.json`) y muestra los borrados durante **40 días**. Al restaurar o volver a publicar una verbena se elimina su copia de `/eventDeletions` y el registro queda marcado con `reAgregado: true`. Si una verbena se vuelve a borrar tras haber tenido un archivo antiguo, se renueva esa misma entrada en lugar de duplicarla.
 
@@ -544,7 +544,7 @@ La portada muestra en la cabecera la **última actualización** real y, al pie, 
 
 - Se muestran 5 movimientos inicialmente, se amplían de 5 en 5 con «Ver más» y se pueden comprimir o cerrar; el máximo es de 50, ordenados del más reciente al más antiguo y con la etiqueta «MÁS RECIENTE» en el primero.
 - Cada movimiento indica si es un alta, una modificación, una re-agregación o un borrado, con el icono y la etiqueta de cambios correspondientes (hora, día, lugar, municipio, artistas añadidos o quitados, fuente, formato, isla, estado…).
-- Los registros históricos que solo tienen `fecha_detectada` se muestran como altas con esa fecha, sin inventar una hora. Además, la portada ignora el patrón antiguo `FechaEditado = fecha_detectada + T00:00:00Z` cuando no hay `FechaAgregado` ni `cambios`, para no marcar como editados los registros históricos si esa migración reaparece.
+- Los registros sin campos de actividad se muestran como altas con `fecha_detectada`, sin inventar una hora. Si una verbena tiene `FechaEditado` sin `FechaAgregado`, se muestra como **Modificado**, igual que en la web antigua; si `FechaAgregado` y `FechaEditado` están a menos de 2 segundos se considera un alta.
 - Los borrados muestran el motivo (climatológica, defunción, cancelación, duplicada, errónea u otro) y solo aparecen durante 40 días. Las verbenas en estado `cancelada` también se presentan como borrado en la línea de tiempo.
 
 ### Sincronización automática y reconciliación

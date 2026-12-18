@@ -97,13 +97,12 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         fuente: v.fuente || '', fuente_url: v.fuente_url || v.url || '',
         formato: v.formato || '', fecha_detectada: v.fecha_detectada || '',
         estado: v.estado || 'activa',
-        // Campos de actividad de AdminDeBelingo (los registros antiguos solo
-        // tienen fecha_detectada; se usan como alta sin inventar una hora).
-        // Si alguna migración antigua rellenó FechaEditado con la fecha de
-        // detección a medianoche, no se toma como una edición real.
+        // Campos de actividad de AdminDeBelingo, igual que en la web antigua:
+        // si hay FechaEditado y no hay FechaAgregado, el evento se muestra
+        // como modificado. Los registros sin actividad usan fecha_detectada
+        // como alta sin inventar una hora.
         FechaAgregado: v.FechaAgregado || '',
-        FechaEditado: (!v.FechaAgregado && !(Array.isArray(v.cambios) && v.cambios.length)
-          && v.FechaEditado === `${v.fecha_detectada}T00:00:00Z`) ? '' : (v.FechaEditado || ''),
+        FechaEditado: v.FechaEditado || '',
         cambios: Array.isArray(v.cambios) ? v.cambios.filter((c) => typeof c === 'string') : [],
         reAgregado: v.reAgregado === true,
         motivoEliminacion: v.motivoEliminacion || '',
