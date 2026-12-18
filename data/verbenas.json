@@ -599,6 +599,19 @@
   },
   {
     "fecha": "2026-12-18",
+    "hora": "00:00",
+    "lugar": "Plaza de Santiago",
+    "municipio": "Gáldar",
+    "artista": "Armonía Show",
+    "fuente": "Ayuntamiento de Gáldar — Noche de Navidad 2026 (viernes 18, verbena a medianoche)",
+    "fuente_url": "https://www.galdar.es/galdar-celebra-este-viernes-su-gran-noche-de-navidad/",
+    "formato": "Noche de Navidad",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-18",
     "hora": "15:00",
     "lugar": "Hornos de Cal, El Charco",
     "municipio": "Puerto del Rosario",
@@ -750,19 +763,6 @@
     "fuente_url": "https://www.radiomaspalomas.es/eventos/programa-fiestas-santa-lucia-y-los-labradores-2026-santa-lucia-de-tirajana/3918.html",
     "formato": "programa fiestas",
     "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-19",
-    "hora": "00:00",
-    "lugar": "Plaza de Santiago",
-    "municipio": "Gáldar",
-    "artista": "Armonía Show",
-    "fuente": "Ayuntamiento de Gáldar — Noche de Navidad 2026 (viernes 18, verbena a medianoche)",
-    "fuente_url": "https://www.galdar.es/galdar-celebra-este-viernes-su-gran-noche-de-navidad/",
-    "formato": "Noche de Navidad",
-    "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "Gran Canaria"
   },
