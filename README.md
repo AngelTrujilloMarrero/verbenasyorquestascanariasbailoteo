@@ -562,8 +562,8 @@ Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicado
 - **Carnaval**: programación 2026 (13–22 de febrero), solo activa del 1 de enero al 15 de marzo; fuera de ese periodo el enlace del menú se oculta y la página muestra un aviso.
 - **Bio y redes**: historia del proyecto desde 2006 y vuelta en diciembre de 2026 al nombre Verbenas y Orquestas Canarias Bailoteo, con cuentas en Facebook e Instagram (@verbenascanariasorquestas). Entre marzo de 2026 y diciembre de 2026 la única vía oficial fue el canal de Telegram automatizado.
 - **Método y fuentes**: cómo se hace la lista, fuentes y calendario semanal de barridos de las siete islas. Oculto del menú desde el 12 de diciembre de 2026; la página sigue existiendo en `/metodo/` y su contenido está reproducido más arriba.
-- **Google tag**: todas las páginas construidas con `src/layouts/Layout.astro` cargan la etiqueta de Google (`GTM-MRWK93N2`) justo después de abrir `<head>`; el panel de `public/admin/` no la incluye.
-- **Privacidad y Términos**: textos actualizados el 12 de diciembre de 2026 con el nombre actual y las siete islas; explican las fuentes públicas de la agenda, los servicios externos (Firebase, Open-Meteo, avisos de AEMET, Google Fonts y Maps), la ausencia de cookies, cuentas y datos personales, y los derechos de acceso, rectificación y eliminación.
+- **Google tag**: todas las páginas construidas con `src/layouts/Layout.astro` cargan la etiqueta de Google Analytics 4 (`G-9120MN478L`, propiedad `verbenastenerife` → flujo `VerbenasTenerife`) justo después de abrir `<head>`; el panel de `public/admin/` no la incluye.
+- **Privacidad y Términos**: textos actualizados el 18 de diciembre de 2026 con el nombre actual y las siete islas; explican las fuentes públicas de la agenda, los servicios externos (Firebase, Open-Meteo, avisos de AEMET, Google Fonts, Google Analytics 4 y Maps), las cookies de Google Analytics, la ausencia de cuentas y datos personales, y los derechos de acceso, rectificación y eliminación.
 
 ## Desarrollo local
 
