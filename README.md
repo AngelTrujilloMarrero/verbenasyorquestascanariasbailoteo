@@ -540,7 +540,7 @@ Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicado
 
 ### Últimos movimientos
 
-La portada muestra en la cabecera la **última actualización** real y, al pie, el bloque **«Últimos movimientos»** con la misma lógica que la antigua web:
+La portada muestra en la cabecera la **última actualización** real con día y hora (por ejemplo «18/12/2026 a las 19:37H», en hora de Canarias) y, al pie, el bloque **«Últimos movimientos»** con la misma lógica que la antigua web. Si los registros más recientes solo traen fecha (sin hora), la hora y los minutos se toman del último commit que modificó `data/verbenas.json`; las ediciones y altas nuevas con `FechaEditado`/`FechaAgregado` usan su hora real.
 
 - Se muestran 5 movimientos inicialmente, se amplían de 5 en 5 con «Ver más» y se pueden comprimir o cerrar; el máximo es de 50, ordenados del más reciente al más antiguo y con la etiqueta «MÁS RECIENTE» en el primero.
 - Cada movimiento indica si es un alta, una modificación, una re-agregación o un borrado, con el icono y la etiqueta de cambios correspondientes. Cuando una verbena aparece como **Modificado** se muestran siempre sus cambios en «Cambios:» (orquesta/artista, lugar, municipio, hora, fecha, formato, fuente, isla, estado…), y si no hay detalle registrado se indica «Sin detalle».

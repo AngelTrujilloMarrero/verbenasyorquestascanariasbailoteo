@@ -1,4 +1,5 @@
 ---
+import { execFileSync } from 'node:child_process';
 import Layout from '../layouts/Layout.astro';
 import verbenasLocal from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
@@ -34,6 +35,36 @@ const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
 // página se mezclan con los de Tenerife en vivo del servicio de Vercel (multibuscador).
 const aemetAvisos = (aemetAvisosData as any)?.alerts || [];
 const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sort().pop() || '';
+// Hora de la última actualización de los datos: la fecha de detección solo
+// trae día, así que para mostrar hora y minuto se usa el último commit que
+// tocó data/verbenas.json (o el del build si no hay historial completo).
+function fechaActualizacionDatos() {
+  const leerGit = (args) => {
+    try {
+      return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    } catch {
+      return '';
+    }
+  };
+  for (const args of [
+    ['log', '-1', '--format=%cI', '--', 'data/verbenas.json'],
+    ['log', '-1', '--format=%cI'],
+  ]) {
+    const iso = leerGit(args);
+    if (iso && !isNaN(new Date(iso).getTime())) return new Date(iso).toISOString();
+  }
+  return new Date().toISOString();
+}
+const actualizadaEn = fechaActualizacionDatos();
+function textoInicialActualizacion() {
+  if (!actualizada) return '—';
+  const fecha = new Date(/^\d{4}-\d{2}-\d{2}$/.test(actualizada) ? `${actualizada}T12:00:00Z` : actualizada);
+  const horaBase = new Date(actualizadaEn);
+  if (isNaN(fecha.getTime()) || isNaN(horaBase.getTime())) return '—';
+  const dia = fecha.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
+  const hora = horaBase.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
+  return `${dia} a las ${hora}H`;
+}
 ---
 <Layout title="Verbenas y Orquestas Canarias Bailoteo - Agenda de verbenas de Canarias">
   <div class="banner">
@@ -42,7 +73,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
       </button>
     </h1>
-    <div><span class="actualizado">🕘 ÚLTIMA ACTUALIZACIÓN: <b id="actualizado-banner">{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
+    <div><span class="actualizado">🕘 ÚLTIMA ACTUALIZACIÓN: <b id="actualizado-banner">{textoInicialActualizacion()}</b></span></div>
   </div>
 
   <div class="buscador-lupa" id="buscador-lupa">
@@ -79,7 +110,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
   <!-- Footer / Últimos movimientos, copiado de EventsList.tsx de la antigua web. -->
   <div class="movimientos-footer" id="movimientos-footer"></div>
 
-  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos }}>
+  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos, actualizadaEn }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
     const contadorEl = document.getElementById('contador');
@@ -225,7 +256,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         actuales.push({
           type, event: { ...v }, fecha,
           ts: fechaMovimiento(fecha)?.getTime() || 0,
-          conHora: tieneHora(fecha),
+          conHora: tieneHora(fecha) && !fechaEditadoSintetica({ FechaEditado: fecha }),
         });
       }
 
@@ -284,24 +315,29 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     }
     function calcularUltimaActualizacion() {
       let mejor = null;
-      const considerar = (valor) => {
+      const considerar = (valor, sinHora = false) => {
         const fecha = fechaMovimiento(valor);
-        if (fecha && (!mejor || fecha.getTime() > mejor.ts)) mejor = { ts: fecha.getTime(), fecha, conHora: tieneHora(valor) };
+        if (!fecha) return;
+        const conHora = !sinHora && tieneHora(valor);
+        if (!mejor || fecha.getTime() > mejor.ts) mejor = { ts: fecha.getTime(), fecha, conHora };
       };
       for (const v of verbenas) {
-        if (v.FechaEditado) considerar(v.FechaEditado);
+        if (v.FechaEditado && !fechaEditadoSintetica(v)) considerar(v.FechaEditado);
         else if (v.FechaAgregado) considerar(v.FechaAgregado);
-        else considerar(v.fecha_detectada);
+        else if (v.fecha_detectada) considerar(v.fecha_detectada);
+        else if (v.FechaEditado) considerar(v.FechaEditado.slice(0, 10));
       }
-      for (const item of actividad) considerar(item.fecha);
+      for (const item of actividad) considerar(item.fecha, !item.conHora);
       return mejor;
     }
     function textoUltimaActualizacion() {
       const ultima = calcularUltimaActualizacion();
       if (!ultima) return 'N/A';
-      const dia = ultima.fecha.toLocaleDateString('es-ES');
-      if (!ultima.conHora) return dia;
-      return `${dia} a las ${ultima.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}H`;
+      const respaldo = new Date(actualizadaEn);
+      const horaBase = ultima.conHora || isNaN(respaldo.getTime()) ? ultima.fecha : respaldo;
+      const dia = ultima.fecha.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
+      const hora = horaBase.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
+      return `${dia} a las ${hora}H`;
     }
     function pintarUltimaActualizacion() {
       const banner = document.getElementById('actualizado-banner');
