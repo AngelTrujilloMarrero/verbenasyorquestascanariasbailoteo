@@ -1080,6 +1080,19 @@
   },
   {
     "fecha": "2026-12-24",
+    "hora": "00:00",
+    "lugar": "Plaza Virrey de Manila",
+    "municipio": "Valverde",
+    "artista": "Herreños Boys, Ritmo Latino",
+    "fuente": "Ayuntamiento de Valverde — Programa Navidad 2026-2027 (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/DhDTWsdtGTp/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "El Hierro"
+  },
+  {
+    "fecha": "2026-12-24",
     "hora": "01:30",
     "lugar": "Carpa Municipal, La Villa",
     "municipio": "Teguise",
@@ -1649,6 +1662,19 @@
     "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza Virrey de Manila",
+    "municipio": "Valverde",
+    "artista": "Herreños Boys, Primera Marcha, Ritmo Latino",
+    "fuente": "Ayuntamiento de Valverde — Programa Navidad 2026-2027 (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/DhDTWsdtGTp/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "El Hierro"
   },
   {
     "fecha": "2026-12-31",
