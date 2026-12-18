@@ -9,6 +9,7 @@
     "build:firebase": "FIREBASE_BUILD=1 astro build && FIREBASE_BUILD=1 node scripts/copy-admin.mjs",
     "dev": "astro dev",
     "fetch-aemet": "node scripts/fetch-aemet-avisos.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "preview": "astro preview",
     "admin": "node admin/server.mjs"
   },
