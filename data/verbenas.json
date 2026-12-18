@@ -1575,6 +1575,19 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:00",
+    "lugar": "Playa de Santiago",
+    "municipio": "Alajeró",
+    "artista": "Tomás Duque, DJ Antonio Trujillo",
+    "fuente": "Ayuntamiento de Alajeró (programa Navidad, Facebook)",
+    "fuente_url": "https://www.facebook.com/ayto.alajero/posts/pfbid0224if5YRxx6jmiNvFZDzrJXYNMRFexVgBeCFR4GGHnDT599t12RmC5e3HZEgxBa1Al",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "La Gomera"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
     "lugar": "Plaza de Porís de Abona",
     "municipio": "Arico",
     "artista": "Resistencia Latina, David Pérez",
@@ -1978,19 +1991,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "14:00",
-    "lugar": "Plaza de la Alameda",
-    "municipio": "Santa Cruz de La Palma",
-    "artista": "Siempre Ellas",
-    "fuente": "Ayuntamiento de Santa Cruz de La Palma",
-    "fuente_url": "https://islas24.info/es/agenda/actuacion-del-grupo-siempre-ellas-en-la-plaza-de-la-alameda",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "14:00",
     "lugar": "Plaza Francisco Delgado Díaz Flores",
     "municipio": "Fasnia",
     "artista": "Mimusic Kids Band, Jose Zalba, Exuberancia Carey, DJ Nua, Tropin",
@@ -2000,6 +2000,19 @@
     "fecha_detectada": "2026-12-18",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "14:00",
+    "lugar": "Plaza de la Alameda",
+    "municipio": "Santa Cruz de La Palma",
+    "artista": "Siempre Ellas",
+    "fuente": "Ayuntamiento de Santa Cruz de La Palma",
+    "fuente_url": "https://islas24.info/es/agenda/actuacion-del-grupo-siempre-ellas-en-la-plaza-de-la-alameda",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-31",
@@ -2329,6 +2342,19 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:00",
+    "lugar": "Plaza los Remedios",
+    "municipio": "Buenavista del Norte",
+    "artista": "DJ Simón, Latin Sound, Toke Latino",
+    "fuente": "Ayuntamiento de Buenavista del Norte (Facebook) — Fiesta Fin de Año",
+    "fuente_url": "https://www.facebook.com/aytobuenavista/posts/pfbid0HHTwkvrSPqHSgjViyW4rde83yYESxVmqNc1FPj6tuwafsf92AU1jiokKPkSVULZwl",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
     "lugar": "Recinto junto al Ayuntamiento",
     "municipio": "Candelaria",
     "artista": "Columbia, Sabrosa, Wamampy, Tony del Cielo",
@@ -2362,19 +2388,6 @@
     "fuente_url": "https://www.elsauzal.es/actividad/programacion-el-sauzal-en-navidad-2026-2027/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza los Remedios",
-    "municipio": "Buenavista del Norte",
-    "artista": "DJ Simón, Latin Sound, Toke Latino",
-    "fuente": "Ayuntamiento de Buenavista del Norte (Facebook) — Fiesta Fin de Año",
-    "fuente_url": "https://www.facebook.com/aytobuenavista/posts/pfbid0HHTwkvrSPqHSgjViyW4rde83yYESxVmqNc1FPj6tuwafsf92AU1jiokKPkSVULZwl",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-18",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -2563,19 +2576,6 @@
   {
     "fecha": "2027-01-01",
     "hora": "00:30",
-    "lugar": "Plaza de la Paz",
-    "municipio": "Puerto del Rosario",
-    "artista": "DJ Alesutro, Kalibre, Nklave",
-    "fuente": "CanariasFiestas",
-    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Fuerteventura"
-  },
-  {
-    "fecha": "2027-01-01",
-    "hora": "00:30",
     "lugar": "Plaza Andrés de Lorenzo Cáceres",
     "municipio": "Icod de los Vinos",
     "artista": "Sabrosa, Teymar, DJ Renzo El Selector, DJ Josu Carmenatis",
@@ -2585,6 +2585,19 @@
     "fecha_detectada": "2026-12-18",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2027-01-01",
+    "hora": "00:30",
+    "lugar": "Plaza de la Paz",
+    "municipio": "Puerto del Rosario",
+    "artista": "DJ Alesutro, Kalibre, Nklave",
+    "fuente": "CanariasFiestas",
+    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Fuerteventura"
   },
   {
     "fecha": "2027-01-02",
