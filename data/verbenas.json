@@ -2611,5 +2611,70 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "23:30",
+    "lugar": "Plaza Andrés de Lorenzo Cáceres",
+    "municipio": "Icod de los Vinos",
+    "artista": "Corinto Band, Adam Lorr, DJ July Hdez",
+    "fuente": "Ayuntamiento de Icod de los Vinos (Facebook) — programa Navidad, Gran Fiesta de Nochebuena",
+    "fuente_url": "https://www.facebook.com/ayuntamientoicoddelosvinos/posts/pfbid02hpN2HW2zXXPG7RYTWvAwhdn77faT2fFHRqsAuYVuiU849XkRkM8SVzGhVUYSD9KCl",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "14:00",
+    "lugar": "Plaza Francisco Delgado Díaz Flores",
+    "municipio": "Fasnia",
+    "artista": "Mimusic Kids Band, Jose Zalba, Exuberancia Carey, DJ Nua, Tropin",
+    "fuente": "Ayuntamiento de Fasnia (Facebook) — Fin de Año Tailandés",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0bV6Bwv7z1nz1oJE8N6psFGBdHAAosuxkgo6zj3XWKDX3gTGRCgWurnUtvPmqkHVkl&id=100064540370727",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "14:30",
+    "lugar": "Plaza de la Luz",
+    "municipio": "Los Silos",
+    "artista": "DJ Tomy, Chalana",
+    "fuente": "Ayuntamiento de Los Silos — programa Navidad (Drive), La última quedada del año",
+    "fuente_url": "https://drive.google.com/file/d/1dTlbYoRulwYMZa6d6Gw3jjfH5_V1qxc0",
+    "formato": "programa",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza los Remedios",
+    "municipio": "Buenavista del Norte",
+    "artista": "DJ Simón, Latin Sound, Toke Latino",
+    "fuente": "Ayuntamiento de Buenavista del Norte (Facebook) — Fiesta Fin de Año",
+    "fuente_url": "https://www.facebook.com/aytobuenavista/posts/pfbid0HHTwkvrSPqHSgjViyW4rde83yYESxVmqNc1FPj6tuwafsf92AU1jiokKPkSVULZwl",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2027-01-01",
+    "hora": "00:30",
+    "lugar": "Plaza Andrés de Lorenzo Cáceres",
+    "municipio": "Icod de los Vinos",
+    "artista": "Sabrosa, Teymar, DJ Renzo El Selector, DJ Josu Carmenatis",
+    "fuente": "Ayuntamiento de Icod de los Vinos (Facebook) — programa Navidad, Gran Fiesta de Año Nuevo",
+    "fuente_url": "https://www.facebook.com/ayuntamientoicoddelosvinos/posts/pfbid02hpN2HW2zXXPG7RYTWvAwhdn77faT2fFHRqsAuYVuiU849XkRkM8SVzGhVUYSD9KCl",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife"
   }
 ]
