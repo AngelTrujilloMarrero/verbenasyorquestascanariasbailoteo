@@ -1661,7 +1661,6 @@
     "fuente_url": "",
     "formato": "Pre Fin De Año",
     "fecha_detectada": "2026-12-16",
-    "FechaEditado": "2026-12-18T19:16:19Z",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -2221,7 +2220,6 @@
     "fuente_url": "https://www.facebook.com/photo?fbid=122332220864027536&set=pb.61550826080836.-2207520000",
     "formato": "Contigo Almediodía / Fin de Año",
     "fecha_detectada": "2026-12-18",
-    "FechaEditado": "2026-12-18T19:29:52Z",
     "estado": "activa",
     "isla": "La Palma"
   },
@@ -2362,8 +2360,7 @@
     "formato": "Fiesta de Fin de Año (menú y cotillón previa reserva)",
     "fecha_detectada": "2026-12-18",
     "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-18T19:31:38Z"
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-31",
