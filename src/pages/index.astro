@@ -42,7 +42,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
       </button>
     </h1>
-    <div><span class="actualizado">🕘 ACTUALIZADO: <b>{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
+    <div><span class="actualizado">🕘 ÚLTIMA ACTUALIZACIÓN: <b id="actualizado-banner">{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
   </div>
 
   <div class="buscador-lupa" id="buscador-lupa">
@@ -287,6 +287,12 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       if (!ultima.conHora) return dia;
       return `${dia} a las ${ultima.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}H`;
     }
+    function pintarUltimaActualizacion() {
+      const banner = document.getElementById('actualizado-banner');
+      if (!banner) return;
+      const texto = textoUltimaActualizacion();
+      banner.textContent = texto === 'N/A' ? '—' : texto;
+    }
     const ETIQUETAS_CAMBIO = {
       hora: { label: 'Hora', color: 'amber', icon: '🕐' },
       dia: { label: 'Día', color: 'orange', icon: '📅' },
@@ -333,6 +339,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       return html + esc(texto.slice(ultimo));
     }
     function renderMovimientos() {
+      pintarUltimaActualizacion();
       const footer = document.getElementById('movimientos-footer');
       if (!footer) return;
       const visiblesMov = actividad.slice(0, visibleMovimientos);
