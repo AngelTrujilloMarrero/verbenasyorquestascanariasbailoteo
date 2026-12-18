@@ -1653,6 +1653,20 @@
   },
   {
     "fecha": "2026-12-30",
+    "hora": "18:00",
+    "lugar": "Plaza Los Andenes",
+    "municipio": "La Laguna",
+    "artista": "David Pérez",
+    "fuente": "",
+    "fuente_url": "",
+    "formato": "Pre Fin De Año",
+    "fecha_detectada": "2026-12-16",
+    "FechaEditado": "2026-12-18T19:16:19Z",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-30",
     "hora": "19:00",
     "lugar": "Plaza de Nuestra Señora de la Luz, Guía casco",
     "municipio": "Guía de Isora",
