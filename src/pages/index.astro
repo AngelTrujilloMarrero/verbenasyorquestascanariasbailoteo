@@ -143,6 +143,13 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       const d = /^\d{4}-\d{2}-\d{2}$/.test(valor) ? new Date(`${valor}T12:00:00`) : new Date(valor);
       return isNaN(d) ? null : d;
     }
+    // Una edición real siempre guarda `cambios` (o parte de un alta con
+    // FechaAgregado). Los rellenos antiguos de FechaEditado con la fecha de
+    // detección a medianoche no son modificaciones: se tratan como altas.
+    function fechaEditadoSintetica(v) {
+      return !(Array.isArray(v?.cambios) && v.cambios.length)
+        && /^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z$/.test(String(v?.FechaEditado || ''));
+    }
     function tieneHora(valor) {
       return /T\d{2}:\d{2}|\d{1,2}:\d{2}/.test(String(valor || ''));
     }
@@ -202,8 +209,15 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
           fecha = type === 'add' ? v.FechaAgregado : v.FechaEditado;
         } else if (v.FechaAgregado) {
           type = 'add'; fecha = v.FechaAgregado;
+        } else if (v.cambios?.length) {
+          type = 'edit'; fecha = v.FechaEditado || v.fecha_detectada;
         } else if (v.FechaEditado) {
-          type = 'edit'; fecha = v.FechaEditado;
+          // Sin cambios registrados no se puede afirmar que sea una edición:
+          // es un alta (los rellenos históricos usan FechaEditado a medianoche).
+          type = 'add';
+          fecha = (!fechaEditadoSintetica(v) && tieneHora(v.FechaEditado))
+            ? v.FechaEditado
+            : (v.fecha_detectada || v.FechaEditado);
         } else if (v.fecha_detectada) {
           type = 'add'; fecha = v.fecha_detectada;
         }
@@ -297,9 +311,11 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     }
     const ETIQUETAS_CAMBIO = {
       hora: { label: 'Hora', color: 'amber', icon: '🕐' },
-      dia: { label: 'Día', color: 'orange', icon: '📅' },
-      orquestas: { label: 'Formación', color: 'pink', icon: '🎵' },
-      orquesta_add: { label: 'Nueva orquesta', color: 'green', icon: '➕' },
+      dia: { label: 'Fecha', color: 'orange', icon: '📅' },
+      fecha: { label: 'Fecha', color: 'orange', icon: '📅' },
+      orquestas: { label: 'Orquesta', color: 'pink', icon: '🎵' },
+      orquesta: { label: 'Orquesta', color: 'pink', icon: '🎵' },
+      orquesta_add: { label: 'Orquesta añadida', color: 'green', icon: '➕' },
       orquesta_rem: { label: 'Orquesta quitada', color: 'red', icon: '➖' },
       grupo_add: { label: 'Nuevo grupo', color: 'emerald', icon: '➕' },
       grupo_rem: { label: 'Grupo quitado', color: 'rose', icon: '➖' },
@@ -321,6 +337,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       fuente_url: { label: 'Enlace', color: 'blue', icon: '🔗' },
       isla: { label: 'Isla', color: 'teal', icon: '🏝️' },
       estado: { label: 'Estado', color: 'rose', icon: '⚠️' },
+      otros: { label: 'Otros cambios', color: 'gray', icon: '✏️' },
     };
     function cambiosHtml(cambios) {
       return cambios.map((cambio) => {
@@ -381,9 +398,11 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
                   <span class="mov-motivo-label">Motivo:</span>
                   <span class="mov-motivo-texto">${motivoHtml(v.motivoEliminacion || '')}</span>
                 </div>` : ''}
-                ${item.type === 'edit' && v.cambios?.length ? `<div class="mov-cambios">
+                ${item.type === 'edit' ? `<div class="mov-cambios">
                   <span class="mov-cambios-label">Cambios:</span>
-                  ${cambiosHtml(v.cambios)}
+                  ${v.cambios?.length
+                    ? cambiosHtml(v.cambios)
+                    : '<span class="mov-cambio mov-cambio-gray"><span>✏️</span>Sin detalle</span>'}
                 </div>` : ''}
                 ${ultimoVisible && actividad.length > 1 ? '<div class="mov-item-inicio">Inicio del bloque</div>' : ''}
               </div>

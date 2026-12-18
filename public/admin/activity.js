@@ -77,13 +77,20 @@ export function prepararGuardado(previa, datos, opciones = {}) {
 
   if (previa) {
     const cambios = detectarCambios(previa, base);
+    const sinCambios = cambios.length === 0;
     return sinUndefined({
       ...base,
       // No se inventa el alta de una verbena antigua al editarla.
       fecha_detectada: previa.fecha_detectada || base.fecha_detectada || '',
       ...(previa.FechaAgregado ? { FechaAgregado: previa.FechaAgregado } : {}),
-      FechaEditado: now,
-      ...(cambios.length ? { cambios } : {}),
+      // Si se guarda sin cambiar ningún campo no se marca como modificada:
+      // se conserva la actividad anterior y los cambios ya registrados.
+      ...(sinCambios
+        ? {
+            ...(previa.FechaEditado ? { FechaEditado: previa.FechaEditado } : {}),
+            ...(Array.isArray(previa.cambios) && previa.cambios.length ? { cambios: previa.cambios } : {}),
+          }
+        : { FechaEditado: now, cambios }),
     });
   }
 
