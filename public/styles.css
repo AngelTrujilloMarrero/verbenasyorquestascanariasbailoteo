@@ -235,6 +235,8 @@ th { color: #fff; background: rgba(255,255,255,.03); }
 .redes-sociales a:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
 .redes-sociales a.red-instagram:hover { background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4); border-color: transparent; box-shadow: 0 6px 16px rgba(221,42,123,.35); }
 .redes-sociales a.red-facebook:hover { background: #1877f2; border-color: transparent; box-shadow: 0 6px 16px rgba(24,119,242,.35); }
+.visitas { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; margin: 0 0 1rem; color: #9ca3af; font-size: .8rem; letter-spacing: .02em; }
+.visitas strong { color: #e5e7eb; font-variant-numeric: tabular-nums; }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 .anim-fade { animation: fadeInUp .6s ease-out; }
 

@@ -4,6 +4,12 @@
       ".read": true,
       ".write": "auth != null && (auth.token.email === 'atrujimar@gmail.com' || auth.token.email === 'atrujimar@yahoo.com')"
     },
+    "visitas": {
+      "total": {
+        ".read": true,
+        ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+      }
+    },
     ".read": false,
     ".write": false
   }

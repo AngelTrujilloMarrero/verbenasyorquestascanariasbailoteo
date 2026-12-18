@@ -38,7 +38,7 @@ const palabras = titulo.split(' ');
     <meta name="theme-color" content="#001f3f" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="stylesheet" href={`${base}styles.css?v=5`} />
+    <link rel="stylesheet" href={`${base}styles.css?v=6`} />
   </head>
   <body>
     <header class="site-header">
@@ -78,6 +78,11 @@ const palabras = titulo.split(' ');
             </svg>
           </a>
         </div>
+        <p class="visitas" id="visitas" hidden>
+          <span aria-hidden="true">👁️</span>
+          <strong id="visitas-num">0</strong>
+          <span id="visitas-texto">visitas</span>
+        </p>
         <p class="fino">Desarrollado con 💙 para la comunidad de Canarias</p>
         <p class="fino">
           <a href={`${base}privacidad/`}>Política de Privacidad</a>
@@ -99,6 +104,73 @@ const palabras = titulo.split(' ');
           var aviso = document.getElementById('fuera-temporada');
           if (aviso) aviso.style.display = '';
         }
+      })();
+
+      // Contador de visitas público en Firebase Realtime Database. Se suma una
+      // sola vez por pestaña/sesión del navegador: cambiar de sección o
+      // recargar no incrementa; al cerrar la pestaña y volver a entrar, sí.
+      (function () {
+        var DB = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
+        var el = document.getElementById('visitas');
+        var numEl = document.getElementById('visitas-num');
+        var textoEl = document.getElementById('visitas-texto');
+        if (!el || !numEl || !textoEl) return;
+
+        function pintar(n) {
+          if (typeof n !== 'number' || !isFinite(n)) return;
+          numEl.textContent = new Intl.NumberFormat('es-ES').format(n);
+          textoEl.textContent = n === 1 ? 'visita' : 'visitas';
+          el.hidden = false;
+        }
+        function leer() {
+          return fetch(DB + '/visitas/total.json', {
+            cache: 'no-store',
+            headers: { 'X-Firebase-ETag': 'true' },
+          }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            var etag = r.headers.get('ETag');
+            return r.json().then(function (valor) {
+              return { valor: typeof valor === 'number' ? valor : 0, etag: etag };
+            });
+          });
+        }
+        function incrementar(intento) {
+          intento = intento || 0;
+          return leer().then(function (datos) {
+            if (!datos.etag) throw new Error('Sin ETag');
+            return fetch(DB + '/visitas/total.json', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'If-Match': datos.etag },
+              body: JSON.stringify(datos.valor + 1),
+            }).then(function (r) {
+              if (r.ok) return datos.valor + 1;
+              if (r.status === 412 && intento < 4) return incrementar(intento + 1);
+              throw new Error('HTTP ' + r.status);
+            });
+          });
+        }
+
+        var yaContada = false;
+        var storageOk = true;
+        try {
+          yaContada = sessionStorage.getItem('visita_contada') === '1';
+        } catch (e) {
+          storageOk = false;
+        }
+        if (!storageOk || yaContada) {
+          leer().then(function (d) { pintar(d.valor); }).catch(function () {});
+          return;
+        }
+        try {
+          sessionStorage.setItem('visita_contada', '1');
+        } catch (e) {
+          leer().then(function (d) { pintar(d.valor); }).catch(function () {});
+          return;
+        }
+        incrementar().then(pintar).catch(function () {
+          try { sessionStorage.removeItem('visita_contada'); } catch (e) {}
+          leer().then(function (d) { pintar(d.valor); }).catch(function () {});
+        });
       })();
     </script>
   </body>
