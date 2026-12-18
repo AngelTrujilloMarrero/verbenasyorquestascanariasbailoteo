@@ -2056,6 +2056,20 @@
   },
   {
     "fecha": "2026-12-31",
+    "hora": "14:00",
+    "lugar": "Plaza de España",
+    "municipio": "Los Llanos de Aridane",
+    "artista": "Aseres",
+    "fuente": "Taburiente Digital / Verbenas de La Palma — Fin de Año 2026 La Palma (enviado por Ángel)",
+    "fuente_url": "https://www.facebook.com/photo?fbid=122332220864027536&set=pb.61550826080836.-2207520000",
+    "formato": "Contigo Almediodía / Fin de Año",
+    "fecha_detectada": "2026-12-18",
+    "FechaEditado": "2026-12-18T19:29:52Z",
+    "estado": "activa",
+    "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-31",
     "hora": "14:30",
     "lugar": "Plaza de la Luz",
     "municipio": "Los Silos",
