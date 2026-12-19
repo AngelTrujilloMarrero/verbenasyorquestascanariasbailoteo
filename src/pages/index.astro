@@ -380,6 +380,8 @@ function textoInicialActualizacion() {
       hora: { label: 'Hora', color: 'amber', icon: '🕐' },
       dia: { label: 'Fecha', color: 'orange', icon: '📅' },
       fecha: { label: 'Fecha', color: 'orange', icon: '📅' },
+      deteccion: { label: 'Fecha de detección', color: 'amber', icon: '🕘' },
+      fecha_detectada: { label: 'Fecha de detección', color: 'amber', icon: '🕘' },
       orquestas: { label: 'Orquesta', color: 'pink', icon: '🎵' },
       orquesta: { label: 'Orquesta', color: 'pink', icon: '🎵' },
       orquesta_add: { label: 'Orquesta añadida', color: 'green', icon: '➕' },
@@ -469,7 +471,7 @@ function textoInicialActualizacion() {
                   <span class="mov-cambios-label">Cambios:</span>
                   ${v.cambios?.length
                     ? cambiosHtml(v.cambios)
-                    : '<span class="mov-cambio mov-cambio-gray"><span>✏️</span>Sin detalle</span>'}
+                    : '<span class="mov-cambio mov-cambio-gray"><span>✏️</span>Actualizado</span>'}
                 </div>` : ''}
                 ${ultimoVisible && actividad.length > 1 ? '<div class="mov-item-inicio">Inicio del bloque</div>' : ''}
               </div>

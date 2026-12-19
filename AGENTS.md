@@ -34,6 +34,7 @@ Cada barrido actualiza **los tres sitios a la vez, en este orden**: primero Fire
 - Sin duplicados: en la base local `UNIQUE(fecha, lugar, artista, fuente_url)`; en Firebase, clave determinista de fecha, lugar y artista normalizados (un duplicado sobrescribe la misma entrada).
 - Se guarda cada verbena encontrada, también las de fechas futuras.
 - Si un dato no se lee bien, se marca como dudoso en vez de inventarlo.
+- **Toda edición de una verbena debe pasar por `prepararGuardado()`** (`public/admin/activity.js`) o por `scripts/sync-verbenas.mjs`, nunca por un `set`/PUT directo a Firebase: así `FechaEditado` y `cambios` se calculan solos. Si se escribe directamente por REST, hay que guardar también `cambios` con `detectarCambios(previa, datos)`; si no, la portada solo puede mostrar «Actualizado» sin detalle. Muse y el panel admin usan el mismo helper.
 
 ## Nombres canónicos de artistas
 

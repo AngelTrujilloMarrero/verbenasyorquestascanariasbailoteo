@@ -55,6 +55,10 @@ export function detectarCambios(previa, nueva) {
   if (texto(previa.formato) !== texto(nueva.formato)) cambios.push('tipo');
   if (texto(previa.fuente) !== texto(nueva.fuente)) cambios.push('fuente');
   if (texto(previa.fuente_url) !== texto(nueva.fuente_url)) cambios.push('fuente_url');
+  // La fecha/hora de detección también cambia cuando se corrigió el día o se
+  // volvió a encontrar la verbena: debe aparecer en «Cambios» igual que hora
+  // o fecha del evento.
+  if (texto(previa.fecha_detectada) !== texto(nueva.fecha_detectada)) cambios.push('deteccion');
   if (texto(previa.isla || 'Tenerife') !== texto(nueva.isla || 'Tenerife')) cambios.push('isla');
   if (texto(previa.estado || 'activa') !== texto(nueva.estado || 'activa')) cambios.push('estado');
   return cambios;
