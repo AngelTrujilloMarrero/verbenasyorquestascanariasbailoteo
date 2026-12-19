@@ -1,5 +1,4 @@
 ---
-import { execFileSync } from 'node:child_process';
 import Layout from '../layouts/Layout.astro';
 import verbenasLocal from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
@@ -34,35 +33,38 @@ const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
 // AEMET no envía cabecera CORS y el navegador no puede leer sus RSS directamente. En la
 // página se mezclan con los de Tenerife en vivo del servicio de Vercel (multibuscador).
 const aemetAvisos = (aemetAvisosData as any)?.alerts || [];
-const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sort().pop() || '';
-// Hora de la última actualización de los datos: la fecha de detección solo
-// trae día, así que para mostrar hora y minuto se usa el último commit que
-// tocó data/verbenas.json (o el del build si no hay historial completo).
-function fechaActualizacionDatos() {
-  const leerGit = (args) => {
-    try {
-      return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    } catch {
-      return '';
+// Última actualización con la misma regla que la portada: manda el último
+// movimiento con hora real (FechaEditado/FechaAgregado); si los registros
+// más recientes solo traen día (fecha_detectada), se muestra solo el día sin
+// inventar una hora con el commit o el build.
+function textoInicialActualizacion() {
+  let mejor: any = null;
+  const considerar = (valor, conHora) => {
+    if (!valor) return;
+    const fecha = new Date(valor);
+    if (isNaN(fecha.getTime())) return;
+    const dia = conHora
+      ? fecha.toLocaleDateString('en-CA', { timeZone: 'Atlantic/Canary' })
+      : String(valor).slice(0, 10);
+    const ts = conHora ? fecha.getTime() : 0;
+    if (!mejor || dia > mejor.dia || (dia === mejor.dia && conHora && (!mejor.conHora || ts > mejor.ts))) {
+      mejor = { dia, fecha, conHora, ts };
     }
   };
-  for (const args of [
-    ['log', '-1', '--format=%cI', '--', 'data/verbenas.json'],
-    ['log', '-1', '--format=%cI'],
-  ]) {
-    const iso = leerGit(args);
-    if (iso && !isNaN(new Date(iso).getTime())) return new Date(iso).toISOString();
+  const tieneHora = (valor) => /T\d{2}:\d{2}|\d{1,2}:\d{2}/.test(String(valor || ''));
+  for (const v of local as any[]) {
+    const fechaEditado = String(v?.FechaEditado || '');
+    const sintetica = !(Array.isArray(v?.cambios) && v.cambios.length)
+      && /^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z$/.test(fechaEditado);
+    if (fechaEditado && !sintetica) considerar(fechaEditado, tieneHora(fechaEditado));
+    else if (v?.FechaAgregado) considerar(v.FechaAgregado, tieneHora(v.FechaAgregado));
+    else if (v?.fecha_detectada) considerar(v.fecha_detectada, tieneHora(v.fecha_detectada));
+    else if (fechaEditado) considerar(fechaEditado.slice(0, 10), false);
   }
-  return new Date().toISOString();
-}
-const actualizadaEn = fechaActualizacionDatos();
-function textoInicialActualizacion() {
-  if (!actualizada) return '—';
-  const fecha = new Date(/^\d{4}-\d{2}-\d{2}$/.test(actualizada) ? `${actualizada}T12:00:00Z` : actualizada);
-  const horaBase = new Date(actualizadaEn);
-  if (isNaN(fecha.getTime()) || isNaN(horaBase.getTime())) return '—';
-  const dia = fecha.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
-  const hora = horaBase.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
+  if (!mejor) return '—';
+  const dia = new Date(`${mejor.dia}T12:00:00Z`).toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
+  if (!mejor.conHora) return dia;
+  const hora = mejor.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
   return `${dia} a las ${hora}H`;
 }
 ---
@@ -110,7 +112,7 @@ function textoInicialActualizacion() {
   <!-- Footer / Últimos movimientos, copiado de EventsList.tsx de la antigua web. -->
   <div class="movimientos-footer" id="movimientos-footer"></div>
 
-  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos, actualizadaEn }}>
+  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
     const contadorEl = document.getElementById('contador');
@@ -303,8 +305,19 @@ function textoInicialActualizacion() {
       resultado.push(...restantes);
 
       const vistos = new Set();
+      // Un movimiento con hora real del mismo día va antes que un alta que
+      // solo trae fecha: así el primero de la lista (y la cabecera) reflejan
+      // la última edición/alta conocida con precisión.
+      const diaDe = (item) => item.conHora
+        ? fechaMovimiento(item.fecha).toLocaleDateString('en-CA', { timeZone: 'Atlantic/Canary' })
+        : String(item.fecha).slice(0, 10);
       return resultado
-        .sort((a, b) => b.ts - a.ts)
+        .sort((a, b) => {
+          const diaA = diaDe(a), diaB = diaDe(b);
+          if (diaA !== diaB) return diaB.localeCompare(diaA);
+          if (a.conHora !== b.conHora) return a.conHora ? -1 : 1;
+          return b.ts - a.ts;
+        })
         .filter((item) => {
           const clave = `${item.type}|${item.event.clave || [item.event.fecha, item.event.artista, item.event.lugar].join('|')}`;
           if (vistos.has(clave)) return false;
@@ -319,7 +332,14 @@ function textoInicialActualizacion() {
         const fecha = fechaMovimiento(valor);
         if (!fecha) return;
         const conHora = !sinHora && tieneHora(valor);
-        if (!mejor || fecha.getTime() > mejor.ts) mejor = { ts: fecha.getTime(), fecha, conHora };
+        const dia = conHora
+          ? fecha.toLocaleDateString('en-CA', { timeZone: 'Atlantic/Canary' })
+          : String(valor).slice(0, 10);
+        const candidato = { ts: fecha.getTime(), fecha, conHora, dia };
+        if (!mejor || dia > mejor.dia
+          || (dia === mejor.dia && conHora && (!mejor.conHora || candidato.ts > mejor.ts))) {
+          mejor = candidato;
+        }
       };
       for (const v of verbenas) {
         if (v.FechaEditado && !fechaEditadoSintetica(v)) considerar(v.FechaEditado);
@@ -333,10 +353,9 @@ function textoInicialActualizacion() {
     function textoUltimaActualizacion() {
       const ultima = calcularUltimaActualizacion();
       if (!ultima) return 'N/A';
-      const respaldo = new Date(actualizadaEn);
-      const horaBase = ultima.conHora || isNaN(respaldo.getTime()) ? ultima.fecha : respaldo;
-      const dia = ultima.fecha.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
-      const hora = horaBase.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
+      const dia = new Date(`${ultima.dia}T12:00:00Z`).toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
+      if (!ultima.conHora) return dia;
+      const hora = ultima.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
       return `${dia} a las ${hora}H`;
     }
     function pintarUltimaActualizacion() {
