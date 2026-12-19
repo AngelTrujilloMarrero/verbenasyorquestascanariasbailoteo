@@ -620,14 +620,14 @@ function textoInicialActualizacion() {
         const fecha = el.dataset.fecha, hora = el.dataset.hora || '', municipio = el.dataset.municipio || '';
         const coords = COORDS[municipio] || COORDS_PLANO[textoPlano(municipio)];
         const windy = coords ? `https://www.windy.com/${coords[0]}/${coords[1]}?${coords[0]},${coords[1]},12` : 'https://www.windy.com/28.468/-16.255?28.468,-16.255,12';
-        el.innerHTML = `🌤️ <a href="${windy}" target="_blank" rel="noopener" style="color:#9ca3af">Ver en Windy ↗</a>`;
+        el.innerHTML = `🌤️ <a href="${windy}" target="_blank" rel="noopener" style="color:var(--text-muted)">Ver en Windy ↗</a>`;
         if (!fecha || !coords) return;
         const dias = Math.ceil((new Date(fecha + 'T12:00:00') - hoy) / 86400000);
         if (dias < 0 || dias > 14) return; // como en la antigua: solo 0-14 días
         const h = (hora.match(/^(\d{1,2})/) || [])[1];
         const clave = `${fecha}|${h || 'dia'}|${municipio}`;
         const pintar = (code, temp, isDay) => {
-          el.innerHTML = `<a href="${windy}" target="_blank" rel="noopener" style="color:#9ca3af">${iconoTiempo(code, isDay)}${temp !== null && temp !== undefined ? ` ${Math.round(temp)}°C` : ''} · Windy ↗</a>`;
+          el.innerHTML = `<a href="${windy}" target="_blank" rel="noopener" style="color:var(--text-muted)">${iconoTiempo(code, isDay)}${temp !== null && temp !== undefined ? ` ${Math.round(temp)}°C` : ''} · Windy ↗</a>`;
         };
         if (cacheTiempo[clave]) { const c = cacheTiempo[clave]; pintar(c.code, c.temp, c.isDay); return; }
         const params = h !== undefined
@@ -698,7 +698,7 @@ function textoInicialActualizacion() {
                 ${tipo !== 'Baile Normal' ? `<span class="card-tipo">${esc(tipo)}</span>` : ''}
                 <span class="card-lugar">📍 ${esc(v.lugar ? v.lugar + ', ' : '')}${esc(v.municipio)}</span>
                 ${islaHtml}
-                <span class="tiempo" style="color:#9ca3af" data-fecha="${esc(v.fecha)}" data-hora="${esc(v.hora || '')}" data-municipio="${esc(v.municipio)}">🌤️ Tiempo: cargando…</span>
+                <span class="tiempo" data-fecha="${esc(v.fecha)}" data-hora="${esc(v.hora || '')}" data-municipio="${esc(v.municipio)}">🌤️ Tiempo: cargando…</span>
                 ${alertasHtml(v)}
               </div>
               <div class="card-sep"><span>Verbenas y Orquestas Canarias Bailoteo</span></div>

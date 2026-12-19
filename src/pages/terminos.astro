@@ -18,8 +18,8 @@ const secciones = [
       <p class="note">Última actualización: 12 de diciembre de 2026</p>
     </div>
     {secciones.map(([t, c]) => (
-      <section class="panel"><div class="panel-cuerpo"><h2 style="font-size:1.25rem;margin-top:0">{t}</h2><p style="color:#d1d5db">{c}</p></div></section>
+      <section class="panel"><div class="panel-cuerpo"><h2 style="font-size:1.25rem;margin-top:0">{t}</h2><p style="color:var(--text-soft)">{c}</p></div></section>
     ))}
-    <p style="text-align:center;color:#6b7280;font-size:.875rem">© {new Date().getFullYear()} Verbenas y Orquestas Canarias Bailoteo — Canarias</p>
+    <p style="text-align:center;color:var(--text-faint);font-size:.875rem">© {new Date().getFullYear()} Verbenas y Orquestas Canarias Bailoteo — Canarias</p>
   </div>
 </Layout>

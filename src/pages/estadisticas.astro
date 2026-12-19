@@ -251,7 +251,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       const notaIsla = $('nota-isla');
       if ((anio === 2024 || anio === 2025) && isla && isla !== 'Tenerife') {
         const nombreIsla = (ISLAS.find((i) => i.slug === isla) || {}).nombre || isla;
-        notaIsla.innerHTML = `<p class="note" style="text-align:center;max-width:42rem;margin:1rem auto;padding:1rem;border:1px solid #374151;border-radius:.75rem">📍 Los datos históricos de 2024 y 2025 son solo de Tenerife. Todavía no hay estadísticas de ${esc(nombreIsla)} de esos años.</p>`;
+        notaIsla.innerHTML = `<p class="note" style="text-align:center;max-width:42rem;margin:1rem auto;padding:1rem;border:1px solid var(--border-strong);border-radius:.75rem">📍 Los datos históricos de 2024 y 2025 son solo de Tenerife. Todavía no hay estadísticas de ${esc(nombreIsla)} de esos años.</p>`;
         $('titulo-top15').textContent = `📊 Los 15 Primeros De ${anio} 📈`;
         $('titulo-ranking').textContent = `Ranking Completo ${anio}`;
         $('titulo-comparativa').textContent = `📈 Comparativa ${anio} vs ${anio - 1} 📅`;
@@ -374,12 +374,12 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       if (ult3 < 2) debiles.push('Baja actividad reciente');
       if (ant3 > 0 && ult3 === 0) debiles.push('Sin actuaciones en los últimos 3 meses');
       const flecha = tendencia > 0 ? '📈 Al Alza' : tendencia < 0 ? '📉 A la Baja' : '➡️ Estable';
-      const colorT = tendencia > 0 ? '#4ade80' : tendencia < 0 ? '#f87171' : '#facc15';
+      const colorT = tendencia > 0 ? 'var(--trend-up)' : tendencia < 0 ? 'var(--trend-down)' : 'var(--trend-flat)';
       cont.innerHTML = `
       <div class="analisis">
         <button type="button" class="analisis-cerrar" id="btn-cerrar-analisis" aria-label="Cerrar análisis">✕</button>
         <h3 class="analisis-titulo">📊 Análisis de ${esc(orquestaSel)}</h3>
-        <p style="text-align:center;color:#9ca3af;margin:.25rem 0 1rem">Posición #${pos + 1} en el ranking</p>
+        <p style="text-align:center;color:var(--text-muted);margin:.25rem 0 1rem">Posición #${pos + 1} en el ranking</p>
         <div class="analisis-grid">
           <div class="analisis-card">
             <h4>📈 Tendencia</h4>
@@ -411,7 +411,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
         <div class="analisis-versatilidad">
           <h4>👥 Versatilidad Geográfica</h4>
           <div style="display:flex;align-items:center;gap:1rem">
-            <div style="flex:1;height:.75rem;background:#374151;border-radius:9999px;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, (nMun / 20) * 100)}%;background:linear-gradient(to right,#8b5cf6,#ec4899);border-radius:9999px"></span></div>
+            <div style="flex:1;height:.75rem;background:var(--surface-3);border-radius:9999px;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, (nMun / 20) * 100)}%;background:linear-gradient(to right,#8b5cf6,#ec4899);border-radius:9999px"></span></div>
             <span class="pildora pildora-morado">${versatilidad} (${nMun} municipios)</span>
           </div>
         </div>
@@ -422,18 +422,18 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
           </div>
           <div class="analisis-card analisis-debiles">
             <h4>🎯 Áreas de Mejora</h4>
-            ${debiles.length ? '<ul>' + debiles.map((f) => `<li>! ${esc(f)}</li>`).join('') + '</ul>' : '<p style="color:#86efac">¡Sin áreas de mejora detectadas!</p>'}
+            ${debiles.length ? '<ul>' + debiles.map((f) => `<li>! ${esc(f)}</li>`).join('') + '</ul>' : '<p style="color:var(--success-soft)">¡Sin áreas de mejora detectadas!</p>'}
           </div>
         </div>
         <div class="analisis-vecinos">
           <h4>🏆 Comparativa en el Ranking</h4>
           <div class="analisis-grid">
-            ${antecesor ? `<div class="analisis-card"><p class="note">⬆️ #${pos} - Por encima</p><p><strong>${esc(antecesor.name)}</strong></p><p class="note">${antecesor.count} actuaciones</p><p style="color:#f87171">Te supera en ${antecesor.count - actual.count} actuaciones</p></div>` : ''}
-            <div class="analisis-card analisis-actual"><p class="note">⭐ #${pos + 1} - Posición actual</p><p><strong>${esc(actual.name)}</strong></p><p style="color:#fcd34d">${actual.count} actuaciones</p></div>
-            ${predecesor ? `<div class="analisis-card"><p class="note">⬇️ #${pos + 2} - Por debajo</p><p><strong>${esc(predecesor.name)}</strong></p><p class="note">${predecesor.count} actuaciones</p><p style="color:#86efac">Le superas en ${actual.count - predecesor.count} actuaciones</p></div>` : ''}
+            ${antecesor ? `<div class="analisis-card"><p class="note">⬆️ #${pos} - Por encima</p><p><strong>${esc(antecesor.name)}</strong></p><p class="note">${antecesor.count} actuaciones</p><p style="color:var(--danger)">Te supera en ${antecesor.count - actual.count} actuaciones</p></div>` : ''}
+            <div class="analisis-card analisis-actual"><p class="note">⭐ #${pos + 1} - Posición actual</p><p><strong>${esc(actual.name)}</strong></p><p style="color:var(--warning)">${actual.count} actuaciones</p></div>
+            ${predecesor ? `<div class="analisis-card"><p class="note">⬇️ #${pos + 2} - Por debajo</p><p><strong>${esc(predecesor.name)}</strong></p><p class="note">${predecesor.count} actuaciones</p><p style="color:var(--success-soft)">Le superas en ${actual.count - predecesor.count} actuaciones</p></div>` : ''}
           </div>
         </div>
-        <p style="text-align:center;color:#9ca3af">📊 Total de actuaciones registradas: <strong style="color:#fff">${evOrq.length}</strong></p>
+        <p style="text-align:center;color:var(--text-muted)">📊 Total de actuaciones registradas: <strong style="color:var(--text-heading)">${evOrq.length}</strong></p>
       </div>`;
       $('btn-cerrar-analisis').addEventListener('click', () => { orquestaSel = null; renderTop15(datos); });
     }
@@ -462,7 +462,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       det.innerHTML = `
       <div class="panel"><div class="panel-cuerpo">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <h3 style="margin:0;font-size:1.5rem"><span style="font-size:2.25rem">${mesExpandido.substring(0, 1).toUpperCase()}</span><span style="color:#9ca3af">${mesExpandido.substring(1)}</span></h3>
+          <h3 style="margin:0;font-size:1.5rem"><span style="font-size:2.25rem">${mesExpandido.substring(0, 1).toUpperCase()}</span><span style="color:var(--text-muted)">${mesExpandido.substring(1)}</span></h3>
           <button type="button" class="btn-cerrar" id="btn-cerrar-mes" aria-label="Cerrar detalles del mes">▴</button>
         </div>
         <div class="mes-grid">
@@ -559,15 +559,15 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
               <tr class="comp-fila" data-orq="${esc(f.name)}" data-mes="${mesComp}">
                 <td><strong>${esc(f.name)}</strong></td>
                 <td style="text-align:right"><span class="variacion ${f.variation > 0 ? 'pos' : f.variation < 0 ? 'neg' : 'cero'}">${f.variation > 0 ? '+' : ''}${f.variation.toFixed(0)}%</span></td>
-                <td style="text-align:center"><span style="color:#f472b6;font-size:.8rem;font-weight:700">👆 Detalles</span></td>
+                <td style="text-align:center"><span style="color:var(--pink-text);font-size:.8rem;font-weight:700">👆 Detalles</span></td>
               </tr>`).join('')}
           </tbody>
         </table>` : '<p class="note" style="text-align:center;padding:2rem 0">No hay orquestas comparables para este mes.</p>'}
         ${(desaparecidas.length || caidas.length) ? `
         <div class="incidencias">
           <h4>📉 REPORTE DE INCIDENCIAS</h4>
-          ${desaparecidas.map((f) => `<p><span class="punto-rojo"></span><strong>${esc(f.name)}</strong> tuvo <strong style="color:#f472b6">${f.prev}</strong> actuaciones el año pasado pero este mes <strong style="color:#ef4444;text-decoration:underline">ha desaparecido del mapa</strong>.</p>`).join('')}
-          ${caidas.map((f) => `<p><span class="punto-naranja"></span><strong>${esc(f.name)}</strong> ha sufrido una caída crítica (de <strong style="color:#f472b6">${f.prev}</strong> a <strong style="color:#f87171">${f.current}</strong>).</p>`).join('')}
+          ${desaparecidas.map((f) => `<p><span class="punto-rojo"></span><strong>${esc(f.name)}</strong> tuvo <strong style="color:var(--pink-text)">${f.prev}</strong> actuaciones el año pasado pero este mes <strong style="color:var(--danger-strong);text-decoration:underline">ha desaparecido del mapa</strong>.</p>`).join('')}
+          ${caidas.map((f) => `<p><span class="punto-naranja"></span><strong>${esc(f.name)}</strong> ha sufrido una caída crítica (de <strong style="color:var(--pink-text)">${f.prev}</strong> a <strong style="color:var(--danger)">${f.current}</strong>).</p>`).join('')}
         </div>` : ''}
       </div></div>`;
       $('btn-cerrar-comp').addEventListener('click', () => { mesComp = null; compSel = null; renderComparativa(datos, datosPrev); });
@@ -637,9 +637,9 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
           </div>
           <div class="comp-modal-cuerpo">
             <div class="comp-kpis">
-              <div class="comp-kpi"><p class="note">${anio - 1}</p><p class="comp-kpi-num" style="color:#e5e7eb">${p}</p></div>
+              <div class="comp-kpi"><p class="note">${anio - 1}</p><p class="comp-kpi-num" style="color:var(--text-soft)">${p}</p></div>
               <div class="comp-kpi ${variacion > 0 ? 'kpi-pos' : variacion < 0 ? 'kpi-neg' : ''}"><p class="note">Variación</p><p class="comp-kpi-num">${variacion > 0 ? '+' : ''}${variacion.toFixed(0)}%</p></div>
-              <div class="comp-kpi"><p class="note">${anio}</p><p class="comp-kpi-num" style="color:#60a5fa">${c}</p></div>
+              <div class="comp-kpi"><p class="note">${anio}</p><p class="comp-kpi-num" style="color:var(--blue-accent)">${c}</p></div>
             </div>
             ${bloqueDonut('Por Zonas', '📍', sCur.zonas, sPrev.zonas)}
             ${bloqueDonut('Por Días', '📅', sCur.dias, sPrev.dias)}

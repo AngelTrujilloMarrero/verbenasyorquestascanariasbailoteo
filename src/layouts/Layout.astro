@@ -35,10 +35,16 @@ const palabras = titulo.split(' ');
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#001f3f" />
+    <meta name="theme-color" content="#001f3f" id="meta-theme-color" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="stylesheet" href={`${base}styles.css?v=10`} />
+    <script is:inline>
+      // Aplica el tema guardado antes de pintar para evitar parpadeos.
+      try {
+        if (localStorage.getItem('tema') === 'claro') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href={`${base}styles.css?v=11`} />
   </head>
   <body>
     <header class="site-header">
@@ -55,6 +61,15 @@ const palabras = titulo.split(' ');
             const active = item.match ? item.match(path) : path === item.href || path === item.href.slice(0, -1);
             return <a href={item.href} class={active ? 'active' : ''} data-nav={item.label === 'Carnaval' ? 'carnaval' : undefined}>{item.label}</a>;
           })}
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Activar modo claro" title="Modo claro">
+            <svg class="icon-sol" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-luna" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -93,6 +108,33 @@ const palabras = titulo.split(' ');
       </div>
     </footer>
     <script>
+      // Selector de tema claro/oscuro. Por defecto se mantiene el modo oscuro.
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        var meta = document.getElementById('meta-theme-color');
+        function actualizar() {
+          var claro = root.dataset.theme === 'light';
+          var texto = claro ? 'Activar modo oscuro' : 'Activar modo claro';
+          btn.setAttribute('aria-label', texto);
+          btn.setAttribute('title', claro ? 'Modo oscuro' : 'Modo claro');
+          if (meta) meta.setAttribute('content', claro ? '#f8fafc' : '#001f3f');
+        }
+        actualizar();
+        btn.addEventListener('click', function () {
+          var claro = root.dataset.theme !== 'light';
+          if (claro) root.dataset.theme = 'light'; else delete root.dataset.theme;
+          try { localStorage.setItem('tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
+          actualizar();
+        });
+        window.addEventListener('storage', function (e) {
+          if (e.key !== 'tema') return;
+          if (e.newValue === 'claro') root.dataset.theme = 'light'; else delete root.dataset.theme;
+          actualizar();
+        });
+      })();
+
       // El Carnaval solo está activo entre enero y mitad de marzo.
       (function () {
         var ahora = new Date();
