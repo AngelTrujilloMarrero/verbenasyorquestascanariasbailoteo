@@ -5,6 +5,8 @@
 //
 // Regla de este proyecto: no se rellenan fechas hacia atrás. Las verbenas
 // antiguas conservan sus datos; si se editan, solo reciben FechaEditado.
+// Las altas nuevas guardan fecha_detectada con hora y FechaAgregado, sin
+// FechaEditado: ese campo solo existe si el evento se editó.
 
 export const isoAhora = () => new Date().toISOString();
 
@@ -98,7 +100,6 @@ export function prepararGuardado(previa, datos, opciones = {}) {
     ...base,
     fecha_detectada: base.fecha_detectada || now,
     FechaAgregado: now,
-    FechaEditado: now,
   });
 }
 

@@ -1,21 +1,189 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import programa from '../../data/carnaval-2026.json';
+import noticiasRepo from '../../data/noticias-carnaval.json';
+import verbenasRepo from '../../data/verbenas.json';
 
 // Programación tal cual estaba en CarnavalPage.tsx del antiguo:
 // Carnaval de Santa Cruz de Tenerife 2026, del viernes 13 al domingo 22 de febrero.
 const dias = [...new Set((programa as any[]).map((e) => e.day))];
+
+const base = import.meta.env.BASE_URL;
+const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
+
+// Fechas del Carnaval del programa cargado (13–22 de febrero de 2026). Si en
+// el futuro los actos del programa traen `fecha`, se usan esas fechas.
+// Además de los eventos con formato «Carnaval», se muestran en esta sección
+// los que caigan dentro de este intervalo.
+const fechasPrograma = (programa as any[])
+  .map((e) => String(e?.fecha || e?.date || ''))
+  .filter((f) => /^\d{4}-\d{2}-\d{2}$/.test(f))
+  .sort();
+const CARNAVAL_DESDE = fechasPrograma[0] || '2026-02-13';
+const CARNAVAL_HASTA = fechasPrograma[fechasPrograma.length - 1] || '2026-02-22';
+
+function urlSegura(valor: unknown): string {
+  const url = String(valor || '').trim();
+  return /^https?:\/\//i.test(url) ? url : '';
+}
+function formatearFechaHoraCanaria(valor: unknown): string {
+  const texto = String(valor || '').trim();
+  if (!texto) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+    const dia = new Date(`${texto}T12:00:00Z`);
+    return isNaN(dia.getTime())
+      ? texto
+      : dia.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary', day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+  const fecha = new Date(texto);
+  if (isNaN(fecha.getTime())) return texto;
+  const dia = fecha.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const hora = fecha.toLocaleTimeString('es-ES', { timeZone: 'Atlantic/Canary', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return `${dia} a las ${hora}H`;
+}
+function normalizarNoticias(datos: unknown): any[] {
+  if (!datos) return [];
+  const lista = Array.isArray(datos)
+    ? datos
+    : (typeof datos === 'object' ? Object.values(datos as Record<string, unknown>) : []);
+  return lista.filter(Boolean).map((n: any) => ({
+    fecha_detectada: String(n.fecha_detectada || ''),
+    titulo: String(n.titulo || '').trim(),
+    resumen: String(n.resumen || '').trim(),
+    municipio: String(n.municipio || '').trim(),
+    isla: String(n.isla || '').trim(),
+    fuente: String(n.fuente || '').trim(),
+    fuente_url: String(n.fuente_url || n.url || '').trim(),
+  })).filter((n) => n.titulo || n.resumen);
+}
+function ordenarNoticias(lista: any[]): any[] {
+  const ts = (n: any) => {
+    const t = Date.parse(n.fecha_detectada);
+    return Number.isFinite(t) ? t : 0;
+  };
+  return lista.slice().sort((a, b) => ts(b) - ts(a) || String(b.fecha_detectada).localeCompare(String(a.fecha_detectada)));
+}
+function normalizarVerbenas(datos: unknown): any[] {
+  if (!datos) return [];
+  const entradas: [string, any][] = Array.isArray(datos)
+    ? datos.map((v: any) => [String(v?.clave || ''), v] as [string, any])
+    : Object.entries(datos as Record<string, any>);
+  return entradas.filter(([, v]) => v).map(([clave, v]) => ({
+    clave: String(v.clave || clave || ''),
+    fecha: String(v.fecha || ''),
+    hora: String(v.hora || ''),
+    lugar: String(v.lugar || ''),
+    municipio: String(v.municipio || ''),
+    isla: String(v.isla || 'Tenerife'),
+    artista: String(v.artista || ''),
+    formato: String(v.formato || ''),
+    fuente: String(v.fuente || ''),
+    fuente_url: String(v.fuente_url || v.url || ''),
+    estado: String(v.estado || 'activa'),
+  }));
+}
+function fechaEnCanarias(desplazamientoDias = 0): string {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date());
+  const valor = (tipo: string) => Number(partes.find((p) => p.type === tipo)?.value);
+  const fecha = new Date(Date.UTC(valor('year'), valor('month') - 1, valor('day') + desplazamientoDias));
+  return fecha.toISOString().slice(0, 10);
+}
+function esEventoCarnaval(v: any): boolean {
+  if (/carnaval/i.test(String(v.formato || ''))) return true;
+  const fecha = String(v.fecha || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return false;
+  // Mismo tramo de fechas del programa (13–22 de febrero), sin atarlo al año
+  // del programa para que sirva también en la temporada siguiente.
+  const diaMes = fecha.slice(5);
+  return diaMes >= CARNAVAL_DESDE.slice(5) && diaMes <= CARNAVAL_HASTA.slice(5);
+}
+function eventosCarnavalDe(datos: unknown): any[] {
+  const ayer = fechaEnCanarias(-1);
+  const vistos = new Set<string>();
+  return normalizarVerbenas(datos)
+    .filter((v) => esEventoCarnaval(v))
+    // Mismo criterio que la portada: desde ayer en hora de Canarias.
+    .filter((v) => !v.fecha || v.fecha >= ayer)
+    .filter((v) => {
+      // Sin duplicados: una misma fecha, hora, lugar y artista sale una vez,
+      // aunque el acto cumpla a la vez las dos condiciones del filtro.
+      const clave = [v.fecha, v.hora, v.lugar, v.artista].join('|').toLowerCase();
+      if (vistos.has(clave)) return false;
+      vistos.add(clave);
+      return true;
+    })
+    .sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || (a.hora || '').localeCompare(b.hora || ''));
+}
+function formatearDiaEvento(fecha: unknown): string {
+  const texto = String(fecha || '').trim();
+  if (!texto) return 'Fecha por confirmar';
+  const d = new Date(`${texto}T12:00:00Z`);
+  if (isNaN(d.getTime())) return texto;
+  return d.toLocaleDateString('es-ES', {
+    timeZone: 'Atlantic/Canary', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  });
+}
+
+const noticiasIniciales = ordenarNoticias(normalizarNoticias(noticiasRepo));
+const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
 ---
-<Layout title="Carnaval Santa Cruz · Verbenas y Orquestas Canarias Bailoteo" description="Programación oficial de bailes y actuaciones en la calle del Carnaval de Santa Cruz de Tenerife 2026.">
+<Layout title="Carnaval Santa Cruz · Verbenas y Orquestas Canarias Bailoteo" description="Noticias y programación oficial de bailes y actuaciones en la calle del Carnaval de Santa Cruz de Tenerife.">
   <div class="claro">
     <div class="carnaval-cab">
-      <p><a href={`${import.meta.env.BASE_URL}`} style="color:#93c5fd">← Volver a la lista</a></p>
+      <p><a href={`${base}`} style="color:#93c5fd">← Volver a la lista</a></p>
       <h1>Carnaval Santa Cruz</h1>
-      <p>Programación oficial de bailes y actuaciones en la calle 2026</p>
+      <p>Noticias y programación oficial de bailes y actuaciones en la calle</p>
       <p id="fuera-temporada" style="display:none;margin-top:1rem;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:.5rem;padding:.75rem 1rem">El Carnaval vuelve en enero: esta sección solo está activa entre enero y mitad de marzo.</p>
     </div>
 
     <div class="wrap" style="margin-top:-2rem;position:relative;z-index:2">
+      <section id="seccion-noticias" class="carnaval-seccion" style={noticiasIniciales.length ? '' : 'display:none'}>
+        <h2 class="carnaval-seccion-titulo">📰 Noticias de Carnaval</h2>
+        <p class="carnaval-seccion-sub">Novedades guardadas en los barridos, de la más reciente a la más antigua.</p>
+        <div id="lista-noticias" class="lista-noticias">
+          {noticiasIniciales.map((n) => (
+            <article class="tarjeta-clara noticia-carnaval">
+              <div class="noticia-cab">
+                <span class="etiqueta-dia">📅 {formatearFechaHoraCanaria(n.fecha_detectada)}</span>
+                {(n.municipio || n.isla) && (
+                  <span class="noticia-lugar">📍 {[n.municipio, n.isla].filter(Boolean).join(' · ')}</span>
+                )}
+              </div>
+              <h3>{n.titulo || 'Noticia de Carnaval'}</h3>
+              {n.resumen && <p>{n.resumen}</p>}
+              {urlSegura(n.fuente_url) ? (
+                <p class="noticia-fuente"><a href={urlSegura(n.fuente_url)} target="_blank" rel="noopener noreferrer">{n.fuente || 'Ver noticia'} ↗</a></p>
+              ) : n.fuente ? (
+                <p class="noticia-fuente">{n.fuente}</p>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="seccion-eventos-carnaval" class="carnaval-seccion" style={eventosCarnavalIniciales.length ? '' : 'display:none'}>
+        <h2 class="carnaval-seccion-titulo">🎭 Bailes de Carnaval en la agenda</h2>
+        <p class="carnaval-seccion-sub">Actos con fecha y hora que ya están en la lista principal de verbenas.</p>
+        <div id="lista-eventos-carnaval" class="lista-eventos-carnaval">
+          {eventosCarnavalIniciales.map((e) => (
+            <article class="tarjeta-clara carnaval-evento">
+              <div class="carnaval-evento-cab">
+                <span class="etiqueta-dia">📅 {formatearDiaEvento(e.fecha)}</span>
+                {e.hora && <span class="etiqueta-hora">🕘 {e.hora} H</span>}
+              </div>
+              <h3>{e.artista || 'Baile de Carnaval'}</h3>
+              <p>📍 {[e.lugar, e.municipio].filter(Boolean).join(', ')}{e.isla ? ` · ${e.isla}` : ''}</p>
+              {e.formato && <p class="carnaval-evento-formato">🎭 {e.formato}</p>}
+              {urlSegura(e.fuente_url) && (
+                <p><a class="carnaval-evento-fuente" href={urlSegura(e.fuente_url)} target="_blank" rel="noopener noreferrer">{e.fuente || 'Ver fuente'} ↗</a></p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
       <div class="tarjeta-clara">
         <div class="aviso" style="color:#92400e;background:#fef3c7;border-color:#fcd34d"><strong>Programación ya celebrada:</strong> es la del Carnaval 2026 (13–22 de febrero), copiada tal cual del antiguo. La del Carnaval 2027 aún no está publicada.</div>
         <div style="display:flex;flex-direction:column;gap:1rem">
@@ -67,5 +235,166 @@ const dias = [...new Set((programa as any[]).map((e) => e.day))];
       diaSel = b.dataset.dia;
       filtrar();
     }));
+  </script>
+  <script define:vars={{ DB_URL, CARNAVAL_DESDE, CARNAVAL_HASTA }}>
+    // Noticias de Carnaval y bailes de la agenda. Primero se pinta la copia
+    // del repo (ya renderizada en el HTML) y después se sustituye por lo que
+    // traiga Firebase Realtime Database cuando la lectura pública responde.
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function urlSegura(valor) {
+      const url = String(valor || '').trim();
+      return /^https?:\/\//i.test(url) ? url : '';
+    }
+    function formatearFechaHoraCanaria(valor) {
+      const texto = String(valor || '').trim();
+      if (!texto) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+        const dia = new Date(`${texto}T12:00:00Z`);
+        return isNaN(dia.getTime())
+          ? texto
+          : dia.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary', day: '2-digit', month: '2-digit', year: 'numeric' });
+      }
+      const fecha = new Date(texto);
+      if (isNaN(fecha.getTime())) return texto;
+      const dia = fecha.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary', day: '2-digit', month: '2-digit', year: 'numeric' });
+      const hora = fecha.toLocaleTimeString('es-ES', { timeZone: 'Atlantic/Canary', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      return `${dia} a las ${hora}H`;
+    }
+    function normalizarNoticias(datos) {
+      if (!datos) return [];
+      const lista = Array.isArray(datos) ? datos : Object.values(datos);
+      return lista.filter(Boolean).map((n) => ({
+        fecha_detectada: String(n.fecha_detectada || ''),
+        titulo: String(n.titulo || '').trim(),
+        resumen: String(n.resumen || '').trim(),
+        municipio: String(n.municipio || '').trim(),
+        isla: String(n.isla || '').trim(),
+        fuente: String(n.fuente || '').trim(),
+        fuente_url: String(n.fuente_url || n.url || '').trim(),
+      })).filter((n) => n.titulo || n.resumen);
+    }
+    function ordenarNoticias(lista) {
+      const ts = (n) => {
+        const t = Date.parse(n.fecha_detectada);
+        return Number.isFinite(t) ? t : 0;
+      };
+      return lista.slice().sort((a, b) => ts(b) - ts(a) || String(b.fecha_detectada).localeCompare(String(a.fecha_detectada)));
+    }
+    function pintarNoticias(lista) {
+      const seccion = document.getElementById('seccion-noticias');
+      const cont = document.getElementById('lista-noticias');
+      if (!seccion || !cont) return;
+      if (!lista.length) {
+        cont.innerHTML = '';
+        seccion.style.display = 'none';
+        return;
+      }
+      seccion.style.display = '';
+      cont.innerHTML = lista.map((n) => `
+        <article class="tarjeta-clara noticia-carnaval">
+          <div class="noticia-cab">
+            <span class="etiqueta-dia">📅 ${esc(formatearFechaHoraCanaria(n.fecha_detectada))}</span>
+            ${(n.municipio || n.isla) ? `<span class="noticia-lugar">📍 ${esc([n.municipio, n.isla].filter(Boolean).join(' · '))}</span>` : ''}
+          </div>
+          <h3>${esc(n.titulo || 'Noticia de Carnaval')}</h3>
+          ${n.resumen ? `<p>${esc(n.resumen)}</p>` : ''}
+          ${urlSegura(n.fuente_url)
+            ? `<p class="noticia-fuente"><a href="${esc(urlSegura(n.fuente_url))}" target="_blank" rel="noopener noreferrer">${esc(n.fuente || 'Ver noticia')} ↗</a></p>`
+            : (n.fuente ? `<p class="noticia-fuente">${esc(n.fuente)}</p>` : '')}
+        </article>`).join('');
+    }
+    function normalizarVerbenas(datos) {
+      if (!datos) return [];
+      const entradas = Array.isArray(datos)
+        ? datos.map((v) => [v && v.clave ? v.clave : '', v])
+        : Object.entries(datos);
+      return entradas.filter(([, v]) => v).map(([clave, v]) => ({
+        clave: String(v.clave || clave || ''),
+        fecha: String(v.fecha || ''),
+        hora: String(v.hora || ''),
+        lugar: String(v.lugar || ''),
+        municipio: String(v.municipio || ''),
+        isla: String(v.isla || 'Tenerife'),
+        artista: String(v.artista || ''),
+        formato: String(v.formato || ''),
+        fuente: String(v.fuente || ''),
+        fuente_url: String(v.fuente_url || v.url || ''),
+      }));
+    }
+    function fechaEnCanarias(desplazamientoDias) {
+      const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(new Date());
+      const valor = (tipo) => Number(partes.find((p) => p.type === tipo)?.value);
+      const fecha = new Date(Date.UTC(valor('year'), valor('month') - 1, valor('day') + (desplazamientoDias || 0)));
+      return fecha.toISOString().slice(0, 10);
+    }
+    function esEventoCarnaval(v) {
+      if (/carnaval/i.test(String(v.formato || ''))) return true;
+      const fecha = String(v.fecha || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return false;
+      const diaMes = fecha.slice(5);
+      return diaMes >= CARNAVAL_DESDE.slice(5) && diaMes <= CARNAVAL_HASTA.slice(5);
+    }
+    function eventosCarnavalDe(datos) {
+      const ayer = fechaEnCanarias(-1);
+      const vistos = new Set();
+      return normalizarVerbenas(datos)
+        .filter((v) => esEventoCarnaval(v))
+        .filter((v) => !v.fecha || v.fecha >= ayer)
+        .filter((v) => {
+          const clave = [v.fecha, v.hora, v.lugar, v.artista].join('|').toLowerCase();
+          if (vistos.has(clave)) return false;
+          vistos.add(clave);
+          return true;
+        })
+        .sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || (a.hora || '').localeCompare(b.hora || ''));
+    }
+    function formatearDiaEvento(fecha) {
+      const texto = String(fecha || '').trim();
+      if (!texto) return 'Fecha por confirmar';
+      const d = new Date(`${texto}T12:00:00Z`);
+      if (isNaN(d.getTime())) return texto;
+      return d.toLocaleDateString('es-ES', {
+        timeZone: 'Atlantic/Canary', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      });
+    }
+    function pintarEventosCarnaval(lista) {
+      const seccion = document.getElementById('seccion-eventos-carnaval');
+      const cont = document.getElementById('lista-eventos-carnaval');
+      if (!seccion || !cont) return;
+      if (!lista.length) {
+        cont.innerHTML = '';
+        seccion.style.display = 'none';
+        return;
+      }
+      seccion.style.display = '';
+      cont.innerHTML = lista.map((e) => `
+        <article class="tarjeta-clara carnaval-evento">
+          <div class="carnaval-evento-cab">
+            <span class="etiqueta-dia">📅 ${esc(formatearDiaEvento(e.fecha))}</span>
+            ${e.hora ? `<span class="etiqueta-hora">🕘 ${esc(e.hora)} H</span>` : ''}
+          </div>
+          <h3>${esc(e.artista || 'Baile de Carnaval')}</h3>
+          <p>📍 ${esc([e.lugar, e.municipio].filter(Boolean).join(', '))}${e.isla ? ` · ${esc(e.isla)}` : ''}</p>
+          ${e.formato ? `<p class="carnaval-evento-formato">🎭 ${esc(e.formato)}</p>` : ''}
+          ${urlSegura(e.fuente_url) ? `<p><a class="carnaval-evento-fuente" href="${esc(urlSegura(e.fuente_url))}" target="_blank" rel="noopener noreferrer">${esc(e.fuente || 'Ver fuente')} ↗</a></p>` : ''}
+        </article>`).join('');
+    }
+    function leerPublico(ruta) {
+      return fetch(`${DB_URL}/${ruta}.json`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+    }
+    Promise.allSettled([leerPublico('noticias-carnaval'), leerPublico('verbenas')]).then(([rn, rv]) => {
+      if (rn.status === 'fulfilled' && rn.value !== null && typeof rn.value === 'object') {
+        pintarNoticias(ordenarNoticias(normalizarNoticias(rn.value)));
+      }
+      if (rv.status === 'fulfilled' && rv.value !== null && typeof rv.value === 'object') {
+        pintarEventosCarnaval(eventosCarnavalDe(rv.value));
+      }
+    });
   </script>
 </Layout>

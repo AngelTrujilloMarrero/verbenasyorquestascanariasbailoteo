@@ -1,7 +1,8 @@
 // Escritura común de verbenas con actividad para «Últimos movimientos».
 //
 // Reglas:
-// - Las altas nuevas reciben FechaAgregado y FechaEditado.
+// - Las altas nuevas guardan fecha_detectada con hora ISO y FechaAgregado;
+//   no reciben FechaEditado hasta que se editen.
 // - Las ediciones reciben FechaEditado; si la verbena ya tenía FechaAgregado,
 //   se conserva. No se rellenan fechas hacia atrás en registros antiguos.
 // - Los borrados se archivan en /eventDeletions antes de eliminar el evento.
@@ -288,7 +289,7 @@ function datosDeAlta(entrada, now) {
   datos.fecha_detectada = datos.fecha_detectada || now;
   datos.estado = datos.estado || 'activa';
   datos.isla = datos.isla || 'Tenerife';
-  return { ...datos, FechaAgregado: now, FechaEditado: now };
+  return { ...datos, FechaAgregado: now };
 }
 
 // modo='parcial' solo procesa la entrada; modo='reemplazo' archiva lo que
@@ -502,11 +503,8 @@ function completarAltaDirecta(datos, now) {
   if (!salida.fecha_detectada) { salida.fecha_detectada = now; escribir = true; }
   if (!salida.estado) { salida.estado = 'activa'; escribir = true; }
   if (!salida.isla) { salida.isla = 'Tenerife'; escribir = true; }
-  if (!salida.FechaAgregado) {
-    salida.FechaAgregado = salida.FechaEditado || now;
-    escribir = true;
-  }
-  if (!salida.FechaEditado) { salida.FechaEditado = now; escribir = true; }
+  // FechaEditado solo existe si el evento se editó: un alta nueva se
+  // reconoce por fecha_detectada (con hora) o FechaAgregado.
   return { datos: salida, escribir };
 }
 

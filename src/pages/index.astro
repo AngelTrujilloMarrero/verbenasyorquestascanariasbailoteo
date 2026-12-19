@@ -54,11 +54,16 @@ function textoInicialActualizacion() {
   const tieneHora = (valor) => /T\d{2}:\d{2}|\d{1,2}:\d{2}/.test(String(valor || ''));
   for (const v of local as any[]) {
     const fechaEditado = String(v?.FechaEditado || '');
+    const fechaDetectada = String(v?.fecha_detectada || '');
+    // FechaEditado a medianoche sin cambios solo es un relleno histórico de
+    // registros antiguos (fecha_detectada sin hora). Los eventos nuevos
+    // guardan la hora en fecha_detectada y FechaEditado solo si se editaron.
     const sintetica = !(Array.isArray(v?.cambios) && v.cambios.length)
+      && (!fechaDetectada || /^\d{4}-\d{2}-\d{2}$/.test(fechaDetectada))
       && /^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z$/.test(fechaEditado);
     if (fechaEditado && !sintetica) considerar(fechaEditado, tieneHora(fechaEditado));
     else if (v?.FechaAgregado) considerar(v.FechaAgregado, tieneHora(v.FechaAgregado));
-    else if (v?.fecha_detectada) considerar(v.fecha_detectada, tieneHora(v.fecha_detectada));
+    else if (fechaDetectada) considerar(fechaDetectada, tieneHora(fechaDetectada));
     else if (fechaEditado) considerar(fechaEditado.slice(0, 10), false);
   }
   if (!mejor) return '—';
@@ -176,15 +181,22 @@ function textoInicialActualizacion() {
       const d = /^\d{4}-\d{2}-\d{2}$/.test(valor) ? new Date(`${valor}T12:00:00`) : new Date(valor);
       return isNaN(d) ? null : d;
     }
-    // Una edición real siempre guarda `cambios` (o parte de un alta con
-    // FechaAgregado). Los rellenos antiguos de FechaEditado con la fecha de
-    // detección a medianoche no son modificaciones: se tratan como altas.
+    // Los eventos nuevos guardan hora en fecha_detectada y solo tienen
+    // FechaEditado si se editaron. Se conserva la excepción de los rellenos
+    // históricos de FechaEditado a medianoche en registros con fecha_detectada
+    // sin hora: esos no son modificaciones reales y se tratan como altas.
     function fechaEditadoSintetica(v) {
+      const fechaDetectada = String(v?.fecha_detectada || '');
       return !(Array.isArray(v?.cambios) && v.cambios.length)
+        && (!fechaDetectada || /^\d{4}-\d{2}-\d{2}$/.test(fechaDetectada))
         && /^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z$/.test(String(v?.FechaEditado || ''));
     }
     function tieneHora(valor) {
       return /T\d{2}:\d{2}|\d{1,2}:\d{2}/.test(String(valor || ''));
+    }
+    function movimientoConHora(v, type, fecha) {
+      if (type === 'add' && v.FechaEditado && fecha === v.FechaEditado && fechaEditadoSintetica(v)) return false;
+      return tieneHora(fecha);
     }
     function normalizarEliminaciones(datos) {
       if (!datos) return [];
@@ -242,23 +254,23 @@ function textoInicialActualizacion() {
           fecha = type === 'add' ? v.FechaAgregado : v.FechaEditado;
         } else if (v.FechaAgregado) {
           type = 'add'; fecha = v.FechaAgregado;
+        } else if (v.FechaEditado && !fechaEditadoSintetica(v)) {
+          // FechaEditado solo existe si el evento se editó.
+          type = 'edit'; fecha = v.FechaEditado;
         } else if (v.cambios?.length) {
           type = 'edit'; fecha = v.FechaEditado || v.fecha_detectada;
-        } else if (v.FechaEditado) {
-          // Sin cambios registrados no se puede afirmar que sea una edición:
-          // es un alta (los rellenos históricos usan FechaEditado a medianoche).
-          type = 'add';
-          fecha = (!fechaEditadoSintetica(v) && tieneHora(v.FechaEditado))
-            ? v.FechaEditado
-            : (v.fecha_detectada || v.FechaEditado);
         } else if (v.fecha_detectada) {
           type = 'add'; fecha = v.fecha_detectada;
+        } else if (v.FechaEditado) {
+          // Relleno histórico de FechaEditado sin fecha_detectada: alta sin hora.
+          type = 'add'; fecha = v.FechaEditado;
         }
         if (!type) continue;
+        const conHora = movimientoConHora(v, type, fecha);
         actuales.push({
           type, event: { ...v }, fecha,
           ts: fechaMovimiento(fecha)?.getTime() || 0,
-          conHora: tieneHora(fecha) && !fechaEditadoSintetica({ FechaEditado: fecha }),
+          conHora,
         });
       }
 
