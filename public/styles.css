@@ -677,7 +677,7 @@ html[data-theme="light"] .leyenda { color: #475569; }
 html[data-theme="light"] .tiempo { color: #475569; }
 
 /* Últimos movimientos */
-html[data-theme="light"] .movimientos-footer { background: linear-gradient(to right, #f8fafc, #e2e8f0); border-top: 1px solid #e2e8f0; }
+html[data-theme="light"] .movimientos-footer { background: linear-gradient(to right, #f8fafc, #e2e8f0); }
 html[data-theme="light"] .movimientos-spotlight > div { background: radial-gradient(circle, rgba(15,23,42,.05) 0%, transparent 70%); }
 html[data-theme="light"] .movimientos-cabecera svg,
 html[data-theme="light"] .movimientos-cabecera span { color: #b45309; }
