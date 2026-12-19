@@ -344,13 +344,14 @@ h1, h2, h3 { color: #fff; }
 .pildora-verde { color: #86efac; background: rgba(34,197,94,.1); border-color: rgba(34,197,94,.2); }
 .card-isla img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; display: block; }
 
-/* Contador de verbenas de la agenda */
-.contador { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem;
-  margin: .75rem auto .25rem; padding: 0 1rem; max-width: 80rem; }
-.contador .pildora { margin: 0; font-size: .85rem; }
-.pildora-principal { color: #fff; background: linear-gradient(135deg, rgba(37,99,235,.45), rgba(147,51,234,.45));
-  border-color: rgba(168,85,247,.6); box-shadow: 0 2px 10px rgba(147,51,234,.25); }
-.contador-num { font-size: 1.35rem; line-height: 1; }
+/* Contador de verbenas de la agenda: línea informativa, sin aspecto de botón */
+.contador { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .25rem .6rem;
+  margin: .7rem auto .2rem; padding: 0 1rem; max-width: 80rem;
+  color: var(--gray-300); font-size: .82rem; font-weight: 500; letter-spacing: .02em; }
+.contador-dato { display: inline-flex; align-items: baseline; gap: .25rem; white-space: nowrap; }
+.contador-dato-principal { color: #dbeafe; font-weight: 700; }
+.contador-num { color: #fff; font-size: 1rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.contador-sep { color: var(--gray-600); user-select: none; }
 
 /* Estadísticas (Statistics.tsx) */
 .stats-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1.25rem 0; }

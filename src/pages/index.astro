@@ -743,10 +743,12 @@ function textoInicialActualizacion() {
         const municipios = new Set(filtradas.map((v) => v.municipio).filter(Boolean)).size;
         const islas = new Set(filtradas.map((v) => v.isla || 'Tenerife')).size;
         contadorEl.innerHTML = `
-          <span class="pildora pildora-principal">🎵 <strong class="contador-num">${filtradas.length}</strong> ${filtradas.length === 1 ? 'verbena' : 'verbenas'}</span>
-          <span class="pildora pildora-azul">📅 ${dias} ${dias === 1 ? 'día' : 'días'}</span>
-          <span class="pildora pildora-verde">📍 ${municipios} ${municipios === 1 ? 'municipio' : 'municipios'}</span>
-          ${!islaSel ? `<span class="pildora pildora-morado">🏝️ ${islas} ${islas === 1 ? 'isla' : 'islas'}</span>` : ''}`;
+          <span class="contador-dato contador-dato-principal"><strong class="contador-num">${filtradas.length}</strong> ${filtradas.length === 1 ? 'verbena' : 'verbenas'}</span>
+          <span class="contador-sep" aria-hidden="true">·</span>
+          <span class="contador-dato">📅 ${dias} ${dias === 1 ? 'día' : 'días'}</span>
+          <span class="contador-sep" aria-hidden="true">·</span>
+          <span class="contador-dato">📍 ${municipios} ${municipios === 1 ? 'municipio' : 'municipios'}</span>
+          ${!islaSel ? `<span class="contador-sep" aria-hidden="true">·</span><span class="contador-dato">🏝️ ${islas} ${islas === 1 ? 'isla' : 'islas'}</span>` : ''}`;
       } else {
         contadorEl.innerHTML = '';
       }
