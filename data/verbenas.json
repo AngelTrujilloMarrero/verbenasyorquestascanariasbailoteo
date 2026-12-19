@@ -1084,14 +1084,14 @@
     "hora": "17:00",
     "lugar": "Plaza de Teror",
     "municipio": "Candelaria",
-    "artista": "no indicado (dudoso)",
-    "fuente": "CanariasFiestas",
-    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/candelaria-navidad-2026/",
-    "formato": "Web",
+    "artista": "Guarapo, Dúo Canarias",
+    "fuente": "CanariasFiestas; La Voz de Canarias — Baile de Navidad «El que no corre… baila»",
+    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
+    "formato": "Baile de Navidad",
     "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-09T00:00:00Z"
+    "FechaEditado": "2026-12-19T08:22:23Z"
   },
   {
     "fecha": "2026-12-20",
@@ -3008,5 +3008,44 @@
     "estado": "activa",
     "isla": "La Gomera",
     "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-27",
+    "hora": "14:11",
+    "lugar": "La Sombrera",
+    "municipio": "Fasnia",
+    "artista": "Dúo Siboney",
+    "fuente": "La Voz de Canarias — Fiesta de San Silvestre, Comisión de Fiestas de La Sombrera",
+    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
+    "formato": "Fiesta de San Silvestre",
+    "fecha_detectada": "2026-12-19T08:22:23Z",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza del Tranvía, La Cuesta",
+    "municipio": "La Laguna",
+    "artista": "Relieve, Tejina",
+    "fuente": "La Voz de Canarias — Fin de Año La Cuesta",
+    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-19T08:22:23Z",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2027-01-01",
+    "hora": "00:00",
+    "lugar": "Plaza de la Iglesia, Tejina",
+    "municipio": "La Laguna",
+    "artista": "Caracas Latín Brothers, DJ Wimmer",
+    "fuente": "La Voz de Canarias — Fiesta Fin de Año Tejina, Comisión de Fiestas San Bartolomé 2027",
+    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-19T08:22:23Z",
+    "estado": "activa",
+    "isla": "Tenerife"
   }
 ]
