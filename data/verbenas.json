@@ -3036,7 +3036,7 @@
     "isla": "Tenerife"
   },
   {
-    "fecha": "2027-01-01",
+    "fecha": "2026-12-31",
     "hora": "00:00",
     "lugar": "Plaza de la Iglesia, Tejina",
     "municipio": "La Laguna",
@@ -3046,6 +3046,7 @@
     "formato": "Fin de Año",
     "fecha_detectada": "2026-12-19T08:22:23Z",
     "estado": "activa",
-    "isla": "Tenerife"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-19T08:31:24Z"
   }
 ]
