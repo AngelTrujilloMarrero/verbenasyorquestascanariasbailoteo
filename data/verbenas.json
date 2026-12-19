@@ -906,7 +906,9 @@
     "formato": "Baile del Gorro de Papá Noel",
     "fecha_detectada": "2026-12-19",
     "estado": "activa",
-    "isla": "Gran Canaria"
+    "isla": "Gran Canaria",
+    "FechaAgregado": "2026-12-19T05:27:54Z",
+    "FechaEditado": "2026-12-19T05:27:54Z"
   },
   {
     "fecha": "2026-12-19",
@@ -1003,7 +1005,9 @@
     "formato": "Verbena de Navidad",
     "fecha_detectada": "2026-12-19",
     "estado": "activa",
-    "isla": "Gran Canaria"
+    "isla": "Gran Canaria",
+    "FechaAgregado": "2026-12-19T05:24:38Z",
+    "FechaEditado": "2026-12-19T05:24:38Z"
   },
   {
     "fecha": "2026-12-19",
@@ -1478,7 +1482,9 @@
     "formato": "Baile de Navidad",
     "fecha_detectada": "2026-12-19",
     "estado": "activa",
-    "isla": "Gran Canaria"
+    "isla": "Gran Canaria",
+    "FechaAgregado": "2026-12-19T05:27:54Z",
+    "FechaEditado": "2026-12-19T05:27:54Z"
   },
   {
     "fecha": "2026-12-26",

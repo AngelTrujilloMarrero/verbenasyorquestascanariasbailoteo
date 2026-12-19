@@ -1,5 +1,4 @@
 ---
-import { execFileSync } from 'node:child_process';
 import Layout from '../layouts/Layout.astro';
 import verbenasLocal from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
@@ -34,32 +33,10 @@ const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
 // AEMET no envía cabecera CORS y el navegador no puede leer sus RSS directamente. En la
 // página se mezclan con los de Tenerife en vivo del servicio de Vercel (multibuscador).
 const aemetAvisos = (aemetAvisosData as any)?.alerts || [];
-// Hora de la última actualización de los datos: la fecha de detección solo
-// trae día, así que para mostrar hora y minuto se usa el último commit que
-// tocó data/verbenas.json (o el del build si no hay historial completo).
-function fechaActualizacionDatos() {
-  const leerGit = (args) => {
-    try {
-      return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    } catch {
-      return '';
-    }
-  };
-  for (const args of [
-    ['log', '-1', '--format=%cI', '--', 'data/verbenas.json'],
-    ['log', '-1', '--format=%cI'],
-  ]) {
-    const iso = leerGit(args);
-    if (iso && !isNaN(new Date(iso).getTime())) return new Date(iso).toISOString();
-  }
-  return new Date().toISOString();
-}
-const actualizadaEn = fechaActualizacionDatos();
 // Última actualización con la misma regla que la portada: manda el último
-// movimiento con hora real (FechaEditado/FechaAgregado). Si los registros
-// más recientes solo traen día (fecha_detectada), la hora se toma del último
-// commit de data/verbenas.json solo cuando cae en ese mismo día; nunca se
-// presta la hora de otra fecha.
+// movimiento con hora real (FechaEditado/FechaAgregado/deletedAt) leído de
+// los propios eventos. Si los registros más recientes solo traen día
+// (fecha_detectada), se muestra solo el día sin inventar la hora.
 function textoInicialActualizacion() {
   let mejor: any = null;
   const considerar = (valor, conHora) => {
@@ -86,13 +63,8 @@ function textoInicialActualizacion() {
   }
   if (!mejor) return '—';
   const dia = new Date(`${mejor.dia}T12:00:00Z`).toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
-  const respaldo = new Date(actualizadaEn);
-  const diaRespaldo = isNaN(respaldo.getTime())
-    ? ''
-    : respaldo.toLocaleDateString('en-CA', { timeZone: 'Atlantic/Canary' });
-  const horaBase = mejor.conHora ? mejor.fecha : (diaRespaldo === mejor.dia ? respaldo : null);
-  if (!horaBase) return dia;
-  const hora = horaBase.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
+  if (!mejor.conHora) return dia;
+  const hora = mejor.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
   return `${dia} a las ${hora}H`;
 }
 ---
@@ -140,7 +112,7 @@ function textoInicialActualizacion() {
   <!-- Footer / Últimos movimientos, copiado de EventsList.tsx de la antigua web. -->
   <div class="movimientos-footer" id="movimientos-footer"></div>
 
-  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos, actualizadaEn }}>
+  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
     const contadorEl = document.getElementById('contador');
@@ -382,13 +354,8 @@ function textoInicialActualizacion() {
       const ultima = calcularUltimaActualizacion();
       if (!ultima) return 'N/A';
       const dia = new Date(`${ultima.dia}T12:00:00Z`).toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary' });
-      const respaldo = new Date(actualizadaEn);
-      const diaRespaldo = isNaN(respaldo.getTime())
-        ? ''
-        : respaldo.toLocaleDateString('en-CA', { timeZone: 'Atlantic/Canary' });
-      const horaBase = ultima.conHora ? ultima.fecha : (diaRespaldo === ultima.dia ? respaldo : null);
-      if (!horaBase) return dia;
-      const hora = horaBase.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
+      if (!ultima.conHora) return dia;
+      const hora = ultima.fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Canary', hourCycle: 'h23' });
       return `${dia} a las ${hora}H`;
     }
     function pintarUltimaActualizacion() {
