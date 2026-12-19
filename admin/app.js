@@ -7,7 +7,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const hoyMenos1 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
 const fechaCorta = (iso) => {
   if (!iso) return '—';
-  const d = new Date(iso);
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00` : iso);
   return isNaN(d) ? '—' : d.toLocaleDateString('es-ES');
 };
 
@@ -46,7 +46,7 @@ function render() {
       <td>${esc(v.fecha)}${v.hora ? `<br><span class="origen">${esc(v.hora)}</span>` : ''}</td>
       <td>${esc(v.municipio)}<br><span class="origen">${esc(v.isla)}</span></td>
       <td><strong>${esc(v.artista)}</strong><br><span class="origen">${esc(v.origen || '')}</span>
-        <br><span class="origen">Alta: ${esc(fechaCorta(v.FechaAgregado || (v.fecha_detectada ? `${v.fecha_detectada}T12:00:00` : '')))} · Edición: ${esc(fechaCorta(v.FechaEditado))}</span>
+        <br><span class="origen">Alta: ${esc(fechaCorta(v.FechaAgregado || v.fecha_detectada))} · Edición: ${esc(fechaCorta(v.FechaEditado))}</span>
         ${v.reAgregado ? '<br><span class="origen">Re-agregada</span>' : ''}</td>
       <td>${esc(v.lugar)}</td>
       <td>${v.fuente_url ? `<a href="${esc(v.fuente_url)}" target="_blank" rel="noopener">${esc(v.fuente || 'fuente')}</a>` : esc(v.fuente || '')}</td>

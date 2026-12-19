@@ -530,7 +530,7 @@ Cada verbena en `/verbenas` es un objeto con estos campos:
 - `artista`: nombres canónicos separados por comas, tal como vienen del cartel ya normalizado.
 - `fuente` y `fuente_url`: origen y enlace a la publicación original, cuando existe.
 - `formato`: texto libre que describe el origen (`texto`, `cartel Facebook`, `publicación Instagram`, `programa Navidad`, `PDF programa Navidad`, etc.).
-- `fecha_detectada`: cuándo se encontró la verbena.
+- `fecha_detectada`: cuándo se encontró la verbena. Las altas nuevas guardan la fecha y hora en ISO UTC (los registros antiguos conservan solo el día `YYYY-MM-DD`, que se sigue leyendo sin problema).
 - `estado`: `activa` o `cancelada`.
 - Campos de actividad: `FechaAgregado` (ISO UTC del alta), `FechaEditado` (ISO UTC de la última edición), `cambios` (lista de campos modificados), `reAgregado` (`true` al republicar desde la papelera) y `motivoEliminacion` (opcional). Las altas nuevas y las ediciones de este proyecto guardan estos campos y `cambios` indica siempre qué campos se modificaron. Los registros antiguos conservan `fecha_detectada`; un `FechaEditado` histórico a medianoche sin `cambios` se ignora a efectos de la etiqueta «Modificado». Si un barrido o una escritura directa no trae `FechaEditado`, la reconciliación se la pone en ese momento sin tocar los registros que no hayan cambiado.
 
@@ -540,7 +540,7 @@ Se guarda cada verbena encontrada, también las de fechas futuras. Sin duplicado
 
 ### Últimos movimientos
 
-La portada muestra en la cabecera la **última actualización** real con día y hora (por ejemplo «19/12/2026 a las 05:27H», en hora de Canarias) y, al pie, el bloque **«Últimos movimientos»** con la misma lógica que la antigua web. La hora sale siempre de un movimiento con hora real leído de los propios eventos (`FechaAgregado`, `FechaEditado` o `deletedAt`), nunca del commit ni del build; si los registros más recientes solo traen fecha (`fecha_detectada`), se muestra solo el día. Un movimiento con hora real del mismo día se considera más reciente que un alta que solo trae fecha.
+La portada muestra en la cabecera la **última actualización** real con día y hora (por ejemplo «19/12/2026 a las 05:27H», en hora de Canarias) y, al pie, el bloque **«Últimos movimientos»** con la misma lógica que la antigua web. La hora sale siempre de un movimiento con hora real leído de los propios eventos (`FechaAgregado`, `FechaEditado`, `deletedAt` o una `fecha_detectada` con hora), nunca del commit ni del build; si los registros antiguos solo traen fecha (`fecha_detectada` en `YYYY-MM-DD`), se muestra solo el día. Un movimiento con hora real del mismo día se considera más reciente que un alta que solo trae fecha.
 
 - Se muestran 5 movimientos inicialmente, se amplían de 5 en 5 con «Ver más» y se pueden comprimir o cerrar; el máximo es de 50, ordenados del más reciente al más antiguo y con la etiqueta «MÁS RECIENTE» en el primero.
 - Cada movimiento indica si es un alta, una modificación, una re-agregación o un borrado, con el icono y la etiqueta de cambios correspondientes. Cuando una verbena aparece como **Modificado** se muestran siempre sus cambios en «Cambios:» (orquesta/artista, lugar, municipio, hora, fecha, formato, fuente, isla, estado…), y si no hay detalle registrado se indica «Sin detalle».

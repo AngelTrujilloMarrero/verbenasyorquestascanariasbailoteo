@@ -285,7 +285,7 @@ function datosDeEdicion(previo, entrada, now) {
 function datosDeAlta(entrada, now) {
   const datos = { ...entrada.datos };
   for (const campo of CAMPOS_ACTIVIDAD) delete datos[campo];
-  datos.fecha_detectada = datos.fecha_detectada || now.slice(0, 10);
+  datos.fecha_detectada = datos.fecha_detectada || now;
   datos.estado = datos.estado || 'activa';
   datos.isla = datos.isla || 'Tenerife';
   return { ...datos, FechaAgregado: now, FechaEditado: now };
@@ -499,7 +499,7 @@ export async function sincronizar({
 function completarAltaDirecta(datos, now) {
   const salida = { ...datos };
   let escribir = false;
-  if (!salida.fecha_detectada) { salida.fecha_detectada = now.slice(0, 10); escribir = true; }
+  if (!salida.fecha_detectada) { salida.fecha_detectada = now; escribir = true; }
   if (!salida.estado) { salida.estado = 'activa'; escribir = true; }
   if (!salida.isla) { salida.isla = 'Tenerife'; escribir = true; }
   if (!salida.FechaAgregado) {

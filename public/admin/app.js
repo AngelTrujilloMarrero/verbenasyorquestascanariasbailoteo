@@ -23,7 +23,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fechaCorta = (iso) => {
   if (!iso) return '—';
-  const d = new Date(iso);
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00` : iso);
   return isNaN(d) ? '—' : d.toLocaleDateString('es-ES');
 };
 // Hasta el día anterior al actual, en hora de Canarias.
@@ -61,7 +61,7 @@ function render() {
       <td>${esc(v.lugar)}</td>
       <td>${v.fuente_url ? `<a href="${esc(v.fuente_url)}" target="_blank" rel="noopener">${esc(v.fuente || 'fuente')}</a>` : esc(v.fuente || '')}</td>
       <td class="registro">
-        <span>Alta: ${esc(fechaCorta(v.FechaAgregado || (v.fecha_detectada ? `${v.fecha_detectada}T12:00:00` : '')))}</span>
+        <span>Alta: ${esc(fechaCorta(v.FechaAgregado || v.fecha_detectada))}</span>
         <span>Edición: ${esc(fechaCorta(v.FechaEditado))}</span>
         ${v.estado && v.estado !== 'activa' ? `<span class="etiqueta">${esc(v.estado)}</span>` : ''}
         ${v.reAgregado ? '<span class="etiqueta reagregado">Re-agregada</span>' : ''}
@@ -103,7 +103,7 @@ async function cargar() {
 }
 
 function campos() {
-  const hoy = isoAhora().slice(0, 10);
+  const hoy = isoAhora();
   const previa = restaurando?.eventData || (editandoClave ? verbenas.find((v) => v.clave === editandoClave) : null);
   const f = $('#form-verbena');
   const v = {

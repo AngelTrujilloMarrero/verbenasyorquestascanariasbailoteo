@@ -96,7 +96,7 @@ export function prepararGuardado(previa, datos, opciones = {}) {
 
   return sinUndefined({
     ...base,
-    fecha_detectada: base.fecha_detectada || now.slice(0, 10),
+    fecha_detectada: base.fecha_detectada || now,
     FechaAgregado: now,
     FechaEditado: now,
   });

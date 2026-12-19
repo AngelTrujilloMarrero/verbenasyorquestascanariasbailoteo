@@ -168,7 +168,7 @@ async function actualizarSnapshot(now = new Date().toISOString()) {
 }
 
 function camposLimpios(body) {
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = new Date().toISOString();
   const v = {
     fecha: String(body.fecha || '').trim(),
     hora: String(body.hora || '').trim(),
