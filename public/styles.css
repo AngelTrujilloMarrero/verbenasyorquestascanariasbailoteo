@@ -50,7 +50,7 @@ a { color: #60a5fa; }
 @media (min-width: 768px) { .site-header nav a { font-size: 1rem; padding: .5rem 1rem; } }
 .site-header nav a:hover { background: rgba(255,255,255,.2); }
 .site-header nav a.active { background: rgba(255,255,255,.3); box-shadow: 0 4px 6px rgba(0,0,0,.3); }
-main { padding: 0 0 3rem; }
+main { padding: 0 0 1rem; }
 h1, h2, h3 { color: #fff; }
 .lead { color: var(--gray-400); max-width: 60ch; }
 .note { font-size: .9rem; color: var(--gray-400); }
@@ -408,8 +408,9 @@ th { color: #fff; background: rgba(255,255,255,.03); }
   font-size: .75rem; font-weight: 700; background: #f9fafb; padding: .25rem .75rem; border-radius: 9999px; border: 1px solid #f3f4f6; }
 
 /* Footer (App.tsx) */
-.site-footer { background: var(--gray-900); color: #fff; padding: 3rem 1rem; text-align: center; position: relative; }
+.site-footer { background: var(--gray-900); color: #fff; padding: 1.25rem 1rem 2.5rem; text-align: center; position: relative; }
 .site-footer p { color: var(--gray-300); }
+.site-footer p:first-child { margin-top: 0; }
 .site-footer .fino { color: #6b7280; font-size: .75rem; }
 .site-footer a { color: #9ca3af; }
 .site-footer a:hover { color: #d1d5db; }
