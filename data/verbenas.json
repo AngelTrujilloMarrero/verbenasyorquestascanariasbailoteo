@@ -1375,7 +1375,7 @@
   },
   {
     "fecha": "2026-12-24",
-    "hora": "23:00",
+    "hora": "23:30",
     "lugar": "Plaza de Valle de Guerra",
     "municipio": "La Laguna",
     "artista": "Maquinaria Band, DJ Las Mellizas",
@@ -1385,7 +1385,7 @@
     "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-16T00:00:00Z"
+    "FechaEditado": "2026-12-20T18:38:18Z"
   },
   {
     "fecha": "2026-12-24",
@@ -3011,7 +3011,7 @@
   },
   {
     "fecha": "2026-12-27",
-    "hora": "14:11",
+    "hora": "14:00",
     "lugar": "La Sombrera",
     "municipio": "Fasnia",
     "artista": "Dúo Siboney",
@@ -3020,7 +3020,8 @@
     "formato": "Fiesta de San Silvestre",
     "fecha_detectada": "2026-12-19T08:22:23Z",
     "estado": "activa",
-    "isla": "Tenerife"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-20T18:38:18Z"
   },
   {
     "fecha": "2026-12-31",
