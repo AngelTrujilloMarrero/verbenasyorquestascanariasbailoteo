@@ -5,8 +5,8 @@
   "name": "Verbenasdetenerife",
   "private": true,
   "scripts": {
-    "build": "astro build && node scripts/copy-admin.mjs",
-    "build:firebase": "FIREBASE_BUILD=1 astro build && FIREBASE_BUILD=1 node scripts/copy-admin.mjs",
+    "build": "node scripts/comprobar-actividad.mjs && astro build && node scripts/copy-admin.mjs",
+    "build:firebase": "node scripts/comprobar-actividad.mjs && FIREBASE_BUILD=1 astro build && FIREBASE_BUILD=1 node scripts/copy-admin.mjs",
     "dev": "astro dev",
     "fetch-aemet": "node scripts/fetch-aemet-avisos.mjs",
     "indexnow": "node scripts/indexnow.mjs",

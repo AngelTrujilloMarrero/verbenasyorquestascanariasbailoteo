@@ -1091,7 +1091,13 @@
     "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-19T08:22:23Z"
+    "FechaEditado": "2026-12-19T08:22:23Z",
+    "cambios": [
+      "orquestas",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
   },
   {
     "fecha": "2026-12-20",
@@ -1412,7 +1418,10 @@
     "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-20T18:38:18Z"
+    "FechaEditado": "2026-12-20T18:38:18Z",
+    "cambios": [
+      "hora"
+    ]
   },
   {
     "fecha": "2026-12-25",
@@ -1651,7 +1660,10 @@
     "fecha_detectada": "2026-12-19T08:22:23Z",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-20T18:38:18Z"
+    "FechaEditado": "2026-12-20T18:38:18Z",
+    "cambios": [
+      "hora"
+    ]
   },
   {
     "fecha": "2026-12-29",
@@ -1860,7 +1872,10 @@
     "fecha_detectada": "2026-12-19T08:22:23Z",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-19T08:31:24Z"
+    "FechaEditado": "2026-12-19T08:31:24Z",
+    "cambios": [
+      "dia"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -1888,7 +1903,10 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma",
-    "FechaEditado": "2026-12-21T18:34:40Z"
+    "FechaEditado": "2026-12-21T18:34:40Z",
+    "cambios": [
+      "dia"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -2188,14 +2206,17 @@
     "hora": "12:00",
     "lugar": "Plaza del Charco",
     "municipio": "Puerto de la Cruz",
-    "artista": "no indicado (dudoso)",
+    "artista": "Tejina",
     "fuente": "Ayuntamiento de Puerto de la Cruz",
     "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-08T00:00:00Z"
+    "FechaEditado": "2026-12-19T10:30:22.915Z",
+    "cambios": [
+      "orquestas"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -2290,7 +2311,7 @@
     "fuente": "Ayuntamiento de El Paso (programa Navidad)",
     "fuente_url": "https://www.mundolapalma.es/2026/12/el-paso-organiza-amplia-programacion-musical-celebrar-navidad-2026.html",
     "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
+    "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "La Palma",
     "FechaEditado": "2026-12-10T00:00:00Z"
@@ -2528,7 +2549,10 @@
     "fecha_detectada": "2026-12-14",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-21T18:34:40Z"
+    "FechaEditado": "2026-12-21T18:34:40Z",
+    "cambios": [
+      "orquesta_add"
+    ]
   },
   {
     "fecha": "2026-12-31",

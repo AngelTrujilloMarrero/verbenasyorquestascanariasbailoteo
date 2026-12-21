@@ -612,9 +612,10 @@ export async function reconciliar({
     if (antes.datos.reAgregado && datos.reAgregado === undefined) datos.reAgregado = true;
     const edicionDirecta = datos.FechaEditado && datos.FechaEditado !== antes.datos.FechaEditado;
     if (!edicionDirecta) datos.FechaEditado = now;
-    const cambiosDirectos = Array.isArray(datos.cambios)
-      && estable(datos.cambios) !== estable(antes.datos.cambios);
-    if (!cambiosDirectos && cambios.length) datos.cambios = cambios;
+    // Recalcula los cambios contra la instantánea anterior: aunque una
+    // escritura directa traiga una lista parcial (por ejemplo, solo
+    // «orquestas»), deben quedar registrados todos los campos que cambiaron.
+    if (cambios.length) datos.cambios = cambios;
     const escribir = estable(datos) !== estable(reg.datos) || borrarAnterior;
     finales.set(reg.clave, { ...reg, destino, datos, escribir, borrarAnterior });
     resumen.ediciones++;
