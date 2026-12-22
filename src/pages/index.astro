@@ -378,8 +378,8 @@ function textoInicialActualizacion() {
     }
     const ETIQUETAS_CAMBIO = {
       hora: { label: 'Hora', color: 'amber', icon: '🕐' },
-      dia: { label: 'Fecha', color: 'orange', icon: '📅' },
-      fecha: { label: 'Fecha', color: 'orange', icon: '📅' },
+      dia: { label: 'Fecha', color: 'orange', icon: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>' },
+      fecha: { label: 'Fecha', color: 'orange', icon: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>' },
       deteccion: { label: 'Fecha de detección', color: 'amber', icon: '🕘' },
       fecha_detectada: { label: 'Fecha de detección', color: 'amber', icon: '🕘' },
       orquestas: { label: 'Orquesta', color: 'pink', icon: '🎵' },
@@ -692,7 +692,7 @@ function textoInicialActualizacion() {
 
       listaEl.innerHTML = Object.keys(porDia).sort().map((dia) => `
         <div class="dia">
-          <div class="dia-titulo"><h3>📅 ${esc(formatearDia(dia))} 📅</h3></div>
+          <div class="dia-titulo"><h3><svg class="ico-fecha" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearDia(dia))} <svg class="ico-fecha" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></h3></div>
           <ul class="cards">
             ${porDia[dia].map((v, i) => {
               const id = `${dia}-${i}`;
@@ -759,7 +759,7 @@ function textoInicialActualizacion() {
         contadorEl.innerHTML = `
           <span class="contador-dato contador-dato-principal"><strong class="contador-num">${filtradas.length}</strong> ${filtradas.length === 1 ? 'verbena' : 'verbenas'}</span>
           <span class="contador-sep" aria-hidden="true">·</span>
-          <span class="contador-dato">📅 ${dias} ${dias === 1 ? 'día' : 'días'}</span>
+          <span class="contador-dato"><svg class="ico-fecha" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${dias} ${dias === 1 ? 'día' : 'días'}</span>
           <span class="contador-sep" aria-hidden="true">·</span>
           <span class="contador-dato">📍 ${municipios} ${municipios === 1 ? 'municipio' : 'municipios'}</span>
           ${!islaSel ? `<span class="contador-sep" aria-hidden="true">·</span><span class="contador-dato">🏝️ ${islas} ${islas === 1 ? 'isla' : 'islas'}</span>` : ''}`;

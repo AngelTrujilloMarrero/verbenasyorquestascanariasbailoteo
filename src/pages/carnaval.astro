@@ -146,7 +146,7 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
           {noticiasIniciales.map((n) => (
             <article class="tarjeta-clara noticia-carnaval">
               <div class="noticia-cab">
-                <span class="etiqueta-dia">📅 {formatearFechaHoraCanaria(n.fecha_detectada)}</span>
+                <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> {formatearFechaHoraCanaria(n.fecha_detectada)}</span>
                 {(n.municipio || n.isla) && (
                   <span class="noticia-lugar">📍 {[n.municipio, n.isla].filter(Boolean).join(' · ')}</span>
                 )}
@@ -170,7 +170,7 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
           {eventosCarnavalIniciales.map((e) => (
             <article class="tarjeta-clara carnaval-evento">
               <div class="carnaval-evento-cab">
-                <span class="etiqueta-dia">📅 {formatearDiaEvento(e.fecha)}</span>
+                <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> {formatearDiaEvento(e.fecha)}</span>
                 {e.hora && <span class="etiqueta-hora">🕘 {e.hora} H</span>}
               </div>
               <h3>{e.artista || 'Baile de Carnaval'}</h3>
@@ -202,7 +202,7 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
         {(programa as any[]).map((e) => (
           <article class="tarjeta-clara evento" data-dia={e.day} data-texto={`${e.artist} ${e.stage} ${e.day}`.toLowerCase()}>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;flex-wrap:wrap">
-              <span class="etiqueta-dia">📅 {e.day}</span>
+              <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> {e.day}</span>
               <span class="etiqueta-hora">🕘 {e.time}</span>
             </div>
             <h3>{e.artist}</h3>
@@ -295,7 +295,7 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
       cont.innerHTML = lista.map((n) => `
         <article class="tarjeta-clara noticia-carnaval">
           <div class="noticia-cab">
-            <span class="etiqueta-dia">📅 ${esc(formatearFechaHoraCanaria(n.fecha_detectada))}</span>
+            <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearFechaHoraCanaria(n.fecha_detectada))}</span>
             ${(n.municipio || n.isla) ? `<span class="noticia-lugar">📍 ${esc([n.municipio, n.isla].filter(Boolean).join(' · '))}</span>` : ''}
           </div>
           <h3>${esc(n.titulo || 'Noticia de Carnaval')}</h3>
@@ -374,7 +374,7 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
       cont.innerHTML = lista.map((e) => `
         <article class="tarjeta-clara carnaval-evento">
           <div class="carnaval-evento-cab">
-            <span class="etiqueta-dia">📅 ${esc(formatearDiaEvento(e.fecha))}</span>
+            <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearDiaEvento(e.fecha))}</span>
             ${e.hora ? `<span class="etiqueta-hora">🕘 ${esc(e.hora)} H</span>` : ''}
           </div>
           <h3>${esc(e.artista || 'Baile de Carnaval')}</h3>
