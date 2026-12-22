@@ -25,20 +25,21 @@ const nombreTipoIg: Record<string, string> = {
   <p class="lead">No hay una única fuente: las verbenas se anuncian en texto, en carteles, en programas en PDF y en enlaces externos. Cada semana se recopilan, se unifican en una misma ficha y se contrastan antes de publicarlas. La lista cubre las 7 islas canarias: Tenerife con el seguimiento completo, y Gran Canaria, Fuerteventura, Lanzarote, La Palma, La Gomera y El Hierro con un seguimiento más ligero, a partir de los programas de sus ayuntamientos y de las formaciones que tocan en sus verbenas.</p>
 
   <h2>Calendario semanal</h2>
-  <p>Las revisiones semanales («intocables») caen entre el miércoles y el viernes antes de Sili (19:30). El domingo, el lunes y el martes se usan como refuerzo: si un refuerzo falla, el núcleo de miércoles a viernes sigue intacto.</p>
+  <p>Las revisiones semanales («intocables») caen entre el miércoles y el viernes antes de Sili (20:15). El domingo, el lunes y el martes se usan como refuerzo: si un refuerzo falla, el núcleo de miércoles a viernes sigue intacto.</p>
   <table>
     <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
     <tbody>
       <tr><td>Domingo</td><td>11:00</td><td>Refuerzo: repaso del finde en curso, cambios de última hora</td></tr>
       <tr><td>Domingo</td><td>18:00</td><td>Refuerzo: avance de la semana que viene</td></tr>
-      <tr><td>Lunes</td><td>11:00</td><td>Refuerzo: repaso del fin de semana (Sili, Verbenas Canarias y agregadores)</td></tr>
+      <tr><td>Lunes</td><td>11:00</td><td>Refuerzo: repaso del fin de semana (Sili, Verbenas Canarias y agregadores, incluida La Voz de Canarias)</td></tr>
       <tr><td>Lunes</td><td>18:00</td><td>Refuerzo: caza de verbenas dudosas, incluidos los «me gusta» de Facebook e Instagram</td></tr>
       <tr><td>Martes</td><td>11:00</td><td>Refuerzo: segunda vuelta a los 31 ayuntamientos (webs y PDFs)</td></tr>
       <tr><td>Martes</td><td>18:00</td><td>Refuerzo: sincronización entre base local, Firebase y JSON de la web, y limpieza de cuentas inactivas</td></tr>
       <tr><td>Miércoles</td><td>10:00</td><td>Instagram: bandas, artistas, cultura y carnaval (36 cuentas)</td></tr>
       <tr><td>Miércoles</td><td>11:00</td><td>Facebook sin clasificar, lote domingo: asociaciones y resto (24 cuentas)</td></tr>
       <tr><td>Miércoles</td><td>17:00</td><td>Instagram: comisiones de fiestas (22 cuentas)</td></tr>
-      <tr><td>Miércoles</td><td>18:00</td><td>Facebook: las 31 comisiones de fiestas y Verbenas Canarias; agregadores lagenda.org y CanariasFiestas</td></tr>
+      <tr><td>Miércoles</td><td>18:00</td><td>Facebook: las 31 comisiones de fiestas y Verbenas Canarias; agregadores lagenda.org, CanariasFiestas y La Voz de Canarias</td></tr>
+      <tr><td>Miércoles</td><td>20:29</td><td>Agenda de Tenerife en imagen (miércoles a martes) en Facebook e Instagram, pidiendo correcciones</td></tr>
       <tr><td>Jueves</td><td>10:00</td><td>Facebook sin clasificar, lote lunes: bandas y artistas (24 cuentas)</td></tr>
       <tr><td>Jueves</td><td>11:00</td><td>Facebook sin clasificar, lote martes: productoras, medios y cultura (25 cuentas)</td></tr>
       <tr><td>Jueves</td><td>17:00</td><td>Instagram: orquestas y grupos musicales (34 cuentas)</td></tr>
@@ -46,7 +47,8 @@ const nombreTipoIg: Record<string, string> = {
       <tr><td>Viernes</td><td>10:00</td><td>Instagram: ayuntamientos (7 cuentas)</td></tr>
       <tr><td>Viernes</td><td>11:00</td><td>Facebook: los ayuntamientos de Tenerife (24 de 31 municipios); cada uno se lee desde su agenda o sección de fiestas, y Santa Cruz desde su portal fiestasdesantacruz.com</td></tr>
       <tr><td>Viernes</td><td>15:00</td><td>Comprobación de última hora del fin de semana: se confirma con las formaciones, el ayuntamiento y la comisión de fiestas que las verbenas del finde siguen en pie (cancelaciones por meteorología, defunción o cualquier otra causa)</td></tr>
-      <tr><td>Viernes</td><td>19:30</td><td>Contraste con la lista de Sili García (publicación y comentarios) y con la tabla viva de Tenerife Se Vive; lista final unificada</td></tr>
+      <tr><td>Viernes</td><td>20:15</td><td>Contraste con la lista de Sili García (publicación y comentarios), con La Voz de Canarias y con la tabla viva de Tenerife Se Vive; lista final unificada</td></tr>
+      <tr><td>Viernes</td><td>20:45</td><td>Foto-agenda de Tenerife (viernes a jueves) en Facebook e Instagram, tras releer a Sili y sus comentarios</td></tr>
       <tr><td>Sábado</td><td>11:00</td><td>Repaso rápido: solo cambios, cancelaciones y publicaciones tardías</td></tr>
       <tr><td>Sábado</td><td>16:00</td><td>Comprobación de última hora del resto del fin de semana (sábado tarde y domingo), igual que la del viernes a las 15:00</td></tr>
       <tr><td>Sábado</td><td>19:00</td><td>Revisión de Sili García y sus comentarios</td></tr>
@@ -59,11 +61,11 @@ const nombreTipoIg: Record<string, string> = {
     <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
     <tbody>
       <tr><td>Domingo</td><td>13:00</td><td>La Gomera: sus 6 ayuntamientos, GomeraVerde y gomeranoticias.com</td></tr>
-      <tr><td>Lunes</td><td>13:00</td><td>Gran Canaria: sus 21 ayuntamientos y su categoría de CanariasFiestas</td></tr>
+      <tr><td>Lunes</td><td>13:00</td><td>Gran Canaria: sus 21 ayuntamientos, su categoría de CanariasFiestas y el grupo público de Facebook «Informacion Bailes y Verbenas»</td></tr>
       <tr><td>Martes</td><td>13:00</td><td>Fuerteventura: sus 6 ayuntamientos y su categoría de CanariasFiestas</td></tr>
       <tr><td>Martes</td><td>15:00</td><td>Lanzarote: sus 7 ayuntamientos y el agregador VERBENAS LANZAROTE x TU EVENTO</td></tr>
       <tr><td>Miércoles</td><td>13:00</td><td>El Hierro: sus 3 ayuntamientos, el Diario El Hierro y su categoría de CanariasFiestas</td></tr>
-      <tr><td>Jueves</td><td>12:00</td><td>Gran Canaria (2º barrido, con CanariasFiestas)</td></tr>
+      <tr><td>Jueves</td><td>12:00</td><td>Gran Canaria (2º barrido, con CanariasFiestas y el grupo «Informacion Bailes y Verbenas»)</td></tr>
       <tr><td>Jueves</td><td>13:00</td><td>La Palma: sus 14 ayuntamientos, la agenda de Verbenas de La Palma y @verbenaspopulareslp</td></tr>
       <tr><td>Jueves</td><td>14:00</td><td>La Palma (2º barrido)</td></tr>
       <tr><td>Jueves</td><td>16:00</td><td>Fuerteventura (2º barrido, con CanariasFiestas)</td></tr>
@@ -107,6 +109,9 @@ const nombreTipoIg: Record<string, string> = {
     <li>Cada barrido actualiza a la vez la base local, Firebase y el JSON de la web.</li>
   </ul>
 
+  <h2>Agendas en redes</h2>
+  <p>La difusión va solo en Facebook e Instagram, en una única publicación desde Meta. Los miércoles a las 20:29 sale la agenda de Tenerife de miércoles a martes, pidiendo correcciones; los viernes a las 20:45, tras releer a Sili, la foto-agenda de viernes a jueves. Las demás islas salen en una única publicación semanal los viernes a las 18:00. Las historias son solo de Tenerife.</p>
+
   <h1>Fuentes</h1>
   <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook y {(cuentasIg as any[]).length} cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales. Estos recuentos son de Tenerife; las demás islas se siguen desde sus 57 ayuntamientos y sus agregadores, sin una lista fija de cuentas como la de Tenerife.</p>
 
@@ -149,12 +154,15 @@ const nombreTipoIg: Record<string, string> = {
   <ul>
     <li><strong>lagenda.org</strong> — <a href="https://lagenda.org/programacion/planfinde" target="_blank" rel="noopener">lagenda.org/programacion/planfinde</a>: agenda del fin de semana con días, horas y lugares. Se revisa los miércoles.</li>
     <li><strong>CanariasFiestas</strong> — <a href="https://www.canariasfiestas.es/category/tenerife/" target="_blank" rel="noopener">canariasfiestas.es/category/tenerife</a>: programas completos de fiestas con antelación. Se revisa los miércoles.</li>
+    <li><strong>La Voz de Canarias</strong> — <a href="https://lavozdecanarias.com/verbena/eventos.php" target="_blank" rel="noopener">lavozdecanarias.com/verbena/eventos.php</a>: agenda de verbenas y eventos de Tenerife. Se lee en cada pasada de los trabajos que revisan agregadores y webs; solo se guardan las verbenas públicas claras y los actos fronterizos se listan para decisión.</li>
+    <li><strong>Verbenas Canarias</strong> — página de Facebook de difusión de verbenas que se contrasta en el barrido de los miércoles y en los refuerzos.</li>
     <li><strong>Tenerife Se Vive</strong> — <a href="https://tenerifesevive.wordpress.com/2026/09/08/verbenas-tenerife/" target="_blank" rel="noopener">tenerifesevive.wordpress.com/verbenas-tenerife</a>: tabla viva de verbenas que cubre barrios sin fuente oficial. Se contrasta los viernes con la lista de Sili García.</li>
   </ul>
 
   <h2>Agregadores de las demás islas</h2>
   <ul>
     <li><strong>CanariasFiestas — Gran Canaria</strong> — <a href="https://www.canariasfiestas.es/category/gran-canaria/" target="_blank" rel="noopener">canariasfiestas.es/category/gran-canaria</a>: programas completos de fiestas de los 21 municipios, con día y hora. Se revisa los lunes y los jueves.</li>
+    <li><strong>Informacion Bailes y Verbenas</strong> — grupo público de Facebook de Gran Canaria: bailes de asociaciones, clubes y fiestas locales. Se revisa en los dos barridos semanales de Gran Canaria; solo se guardan las verbenas públicas claras.</li>
     <li><strong>CanariasFiestas — Fuerteventura</strong> — <a href="https://canariasfiestas.es/category/fuerteventura/" target="_blank" rel="noopener">canariasfiestas.es/category/fuerteventura</a>: programas completos de fiestas de los 6 municipios, con día y hora. Se revisa los martes y los jueves.</li>
     <li><strong>Verbenas de La Palma</strong> — Facebook (~27.000 seguidores) e Instagram <a href="https://www.instagram.com/verbenas_lapalma/" target="_blank" rel="noopener">@verbenas_lapalma</a>: agenda musical semanal de La Palma. Se revisa los jueves.</li>
     <li><strong>Eventos Culturales de La Palma</strong> — Instagram <a href="https://www.instagram.com/verbenaspopulareslp/" target="_blank" rel="noopener">@verbenaspopulareslp</a>: eventos culturales y festivos de La Palma. Se revisa los jueves.</li>
@@ -165,7 +173,7 @@ const nombreTipoIg: Record<string, string> = {
     <li><strong>cita.news</strong> — agenda de fines de semana de La Palma, La Gomera y El Hierro.</li>
     <li><strong>agendalapalma.com</strong> y <strong>visitlapalma.es</strong> — agendas de La Palma.</li>
   </ul>
-  <p>Los programas de los 57 ayuntamientos de las demás islas se mapearon en diciembre de 2026: unas 668 formaciones distintas, que son la guía de qué vigilar en cada isla. Gran Canaria, Fuerteventura y El Hierro se trabajan también desde su categoría de CanariasFiestas, el mismo blog de programas que en Tenerife se lee por la categoría de Tenerife. En cambio, Lanzarote y La Gomera no tienen categoría en ese blog (comprobado el 10 de diciembre de 2026), y La Palma la tiene casi vacía.</p>
+  <p>Los programas de los 57 ayuntamientos de las demás islas se mapearon en diciembre de 2026: unas 668 formaciones distintas, que son la guía de qué vigilar en cada isla. Gran Canaria, Fuerteventura y El Hierro se trabajan también desde su categoría de CanariasFiestas, el mismo blog de programas que en Tenerife se lee por la categoría de Tenerife. El blog también publica programas de Lanzarote y La Palma; las categorías que se leen de forma sistemática en los barridos son las de Tenerife, Gran Canaria, Fuerteventura y El Hierro.</p>
 
   <h2>Webs oficiales</h2>
   <p>
