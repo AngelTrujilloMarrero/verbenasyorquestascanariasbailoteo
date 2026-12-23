@@ -467,11 +467,9 @@ function textoInicialActualizacion() {
                   <span class="mov-motivo-label">Motivo:</span>
                   <span class="mov-motivo-texto">${motivoHtml(v.motivoEliminacion || '')}</span>
                 </div>` : ''}
-                ${item.type === 'edit' ? `<div class="mov-cambios">
+                ${item.type === 'edit' && v.cambios?.length ? `<div class="mov-cambios">
                   <span class="mov-cambios-label">Cambios:</span>
-                  ${v.cambios?.length
-                    ? cambiosHtml(v.cambios)
-                    : '<span class="mov-cambio mov-cambio-gray"><span>✏️</span>Sin detalle registrado</span>'}
+                  ${cambiosHtml(v.cambios)}
                 </div>` : ''}
                 ${ultimoVisible && actividad.length > 1 ? '<div class="mov-item-inicio">Inicio del bloque</div>' : ''}
               </div>
