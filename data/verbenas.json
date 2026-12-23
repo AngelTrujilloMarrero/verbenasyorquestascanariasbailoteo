@@ -2703,14 +2703,14 @@
     "hora": "23:00",
     "lugar": "Plaza Domingo Cubas, San Matías",
     "municipio": "La Laguna",
-    "artista": "Calle, David Pérez, Sonora Olympia, DJ Pacheco",
+    "artista": "Calle, Sonora Olympia, DJ Pacheco",
     "fuente": "Cartel Fin de Año San Matías — Asociación Vecinal La Montaña de San Matías / Ayuntamiento de La Laguna (enviado por Ángel)",
     "fuente_url": "",
     "formato": "cartel",
     "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-16T00:00:00Z"
+    "FechaEditado": "2026-12-23T16:34:46Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2731,13 +2731,14 @@
     "hora": "23:00",
     "lugar": "Plaza del Tranvía, La Cuesta",
     "municipio": "La Laguna",
-    "artista": "Relieve, Tejina",
-    "fuente": "La Voz de Canarias — Fin de Año La Cuesta",
+    "artista": "Relieve, Tejina, David Pérez",
+    "fuente": "La Voz de Canarias — Fin de Año La Cuesta; David Pérez 03:00-05:00 (audio David Pérez, 23 dic)",
     "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
     "formato": "Fin de Año",
     "fecha_detectada": "2026-12-19T08:22:23Z",
     "estado": "activa",
-    "isla": "Tenerife"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-23T16:34:46Z"
   },
   {
     "fecha": "2026-12-31",
