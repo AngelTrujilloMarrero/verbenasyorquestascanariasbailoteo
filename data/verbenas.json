@@ -3155,5 +3155,18 @@
     "fecha_detectada": "2026-12-23T18:20:25Z",
     "estado": "activa",
     "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "23:00 (probable)",
+    "lugar": "El Tanque",
+    "municipio": "El Tanque",
+    "artista": "Acontratiempo",
+    "fuente": "Cartel Nochebuena El Tanque 2026 (enviado por Ángel)",
+    "fuente_url": "",
+    "formato": "Baile",
+    "fecha_detectada": "2026-12-23T21:11:31Z",
+    "estado": "activa",
+    "isla": "Tenerife"
   }
 ]
