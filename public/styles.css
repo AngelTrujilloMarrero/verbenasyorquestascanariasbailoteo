@@ -123,6 +123,16 @@ h1, h2, h3 { color: #fff; }
   font-weight: 600; font-size: 1.1rem; text-align: center; flex-wrap: wrap; }
 .card-cartel-original { text-align: center; color: var(--gray-400); font-size: .85rem; margin-top: .25rem; }
 @media (min-width: 768px) { .card-artista { font-size: 1.25rem; } }
+.card-mas { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 24px;
+  margin: .35rem auto 0; padding: 0 .5rem; background: none; border: 0; font: inherit; font-size: .8rem;
+  color: var(--text-muted); cursor: pointer; }
+.card-mas svg { width: .9rem; height: .9rem; }
+.card-mas[aria-expanded="true"] svg { transform: rotate(180deg); }
+.card:hover .card-mas { color: var(--text-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .card-mas svg { transition: transform .2s; }
+  .card:hover .card-mas[aria-expanded="false"] svg { transform: translateY(2px); }
+}
 .card-detalle { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(75,85,99,.5); }
 .card-detalle h4 { color: #93c5fd; font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 .75rem; }
 .card-detalle p { color: var(--gray-300); font-size: .95rem; }

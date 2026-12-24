@@ -751,6 +751,7 @@ function textoInicialActualizacion() {
                 </div>
                 <p class="note" style="margin-top:.75rem">Recomendamos visitar las redes sociales oficiales de las orquestas para confirmar horarios y posibles cambios de última hora.</p>
               </div>` : ''}
+              <button type="button" class="card-mas" aria-expanded="${open}" aria-label="${open ? 'Ocultar' : 'Más'} información: ${esc(nombresBD || v.artista || 'Verbena')}, ${esc(v.municipio)}">${open ? 'Ocultar' : 'Más información'} ${icono('chevron')}</button>
             </li>`;
             }).join('')}
           </ul>
@@ -761,7 +762,10 @@ function textoInicialActualizacion() {
           if (e.target.closest('a')) return;
           const id = el.dataset.id;
           if (abierto.has(id)) abierto.delete(id); else abierto.add(id);
+          const conFoco = document.activeElement?.closest('.card') === el;
           render();
+          // render() recrea las tarjetas: se devuelve el foco del teclado.
+          if (conFoco) listaEl.querySelector(`.card[data-id="${id}"] .card-mas`)?.focus({ preventScroll: true });
         });
       });
 
