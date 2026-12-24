@@ -2002,14 +2002,14 @@
     "hora": "00:00",
     "lugar": "Plaza del Charco",
     "municipio": "Puerto de la Cruz",
-    "artista": "Tejina, Swing Latino, Teymar, Malibú Band",
+    "artista": "Tejina, Swing Latino, Teymar",
     "fuente": "Ayuntamiento de Puerto de la Cruz",
     "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T17:02:10Z"
+    "FechaEditado": "2026-12-24T18:07:12Z"
   },
   {
     "fecha": "2026-12-31",
@@ -3220,5 +3220,18 @@
     "fecha_detectada": "2026-12-24T16:18:55Z",
     "estado": "activa",
     "isla": "Fuerteventura"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "18:00",
+    "lugar": "Plaza del Charco",
+    "municipio": "Puerto de la Cruz",
+    "artista": "Malibú Band",
+    "fuente": "Ayuntamiento de Puerto de la Cruz",
+    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-24T18:07:12Z",
+    "estado": "activa",
+    "isla": "Tenerife"
   }
 ]
