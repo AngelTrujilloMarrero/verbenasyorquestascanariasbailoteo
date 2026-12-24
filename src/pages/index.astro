@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import verbenasLocal from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
 import aemetAvisosData from '../../data/aemet-avisos.json';
+import { completarCambios } from '../../scripts/lib/cambios-git.mjs';
 
 // Base de datos del año pasado (estadísticas 2024-2025), la misma que usa
 // Formaciones: nombre canónico, cuentas/alias y recuentos por año. En la
@@ -28,7 +29,7 @@ const ISLAS = [
 
 const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 // Solo se usa la URL pública de la base de datos. No hay apiKey ni secretos en este sitio.
-const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
+const local = completarCambios(Array.isArray(verbenasLocal) ? verbenasLocal : []);
 // Avisos AEMET de las siete islas, descargados en el build (scripts/fetch-aemet-avisos.mjs):
 // AEMET no envía cabecera CORS y el navegador no puede leer sus RSS directamente. En la
 // página se mezclan con los de Tenerife en vivo del servicio de Vercel (multibuscador).
@@ -145,6 +146,13 @@ function textoInicialActualizacion() {
         reAgregado: v.reAgregado === true,
         motivoEliminacion: v.motivoEliminacion || '',
       }));
+    }
+    // Firebase puede traer una edición sin `cambios`; si es la misma que la del
+    // build, se usan los que este dedujo del historial de git.
+    const claveEdicion = (v) => [v.fecha, v.lugar, v.artista, v.FechaEditado].join('|');
+    const cambiosDelBuild = new Map(local.filter((v) => v.cambios?.length).map((v) => [claveEdicion(v), v.cambios]));
+    function completarDetalle(lista) {
+      return lista.map((v) => (v.cambios.length ? v : { ...v, cambios: cambiosDelBuild.get(claveEdicion(v)) || [] }));
     }
     function tipoDe(v) { return (v.fecha === '2026-12-31' || v.fecha.endsWith('-12-31')) ? 'FIN DE AÑO' : 'Baile Normal'; }
     // En la web original la línea de actividad mostraba event.tipo. Aquí su
@@ -467,9 +475,9 @@ function textoInicialActualizacion() {
                   <span class="mov-motivo-label">Motivo:</span>
                   <span class="mov-motivo-texto">${motivoHtml(v.motivoEliminacion || '')}</span>
                 </div>` : ''}
-                ${item.type === 'edit' && v.cambios?.length ? `<div class="mov-cambios">
+                ${item.type === 'edit' ? `<div class="mov-cambios">
                   <span class="mov-cambios-label">Cambios:</span>
-                  ${cambiosHtml(v.cambios)}
+                  ${v.cambios?.length ? cambiosHtml(v.cambios) : 'Sin detalle registrado'}
                 </div>` : ''}
                 ${ultimoVisible && actividad.length > 1 ? '<div class="mov-item-inicio">Inicio del bloque</div>' : ''}
               </div>
@@ -922,7 +930,7 @@ function textoInicialActualizacion() {
       .catch(() => null);
     Promise.allSettled([leerPublico('verbenas'), leerPublico('eventDeletions')])
       .then(([rv, re]) => {
-        const remoto = rv.status === 'fulfilled' && rv.value ? normalizar(rv.value) : [];
+        const remoto = rv.status === 'fulfilled' && rv.value ? completarDetalle(normalizar(rv.value)) : [];
         if (remoto.length) {
           verbenas = remoto;
           render();
