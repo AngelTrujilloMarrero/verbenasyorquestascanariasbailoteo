@@ -3483,5 +3483,40 @@
     "c2024": 0,
     "c2025": 0,
     "cuentas": []
+  },
+  {
+    "nombre": "Son Aldea",
+    "tipo": "Grupo musical",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Estro",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Cielo Zurith",
+    "tipo": "Grupo musical",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Luis Almanza",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Miguelito Peñate",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
   }
 ]
