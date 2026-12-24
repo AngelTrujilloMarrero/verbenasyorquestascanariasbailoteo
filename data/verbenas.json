@@ -3055,7 +3055,7 @@
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
-    "fecha": "2027-01-01",
+    "fecha": "2026-12-31",
     "hora": "00:00",
     "lugar": "Plaza de la Constitución",
     "municipio": "Vallehermoso",
@@ -3066,7 +3066,7 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-11T00:00:00Z"
+    "FechaEditado": "2026-12-24T16:33:09Z"
   },
   {
     "fecha": "2027-01-01",
@@ -3083,7 +3083,7 @@
     "FechaEditado": "2026-12-15T00:00:00Z"
   },
   {
-    "fecha": "2027-01-01",
+    "fecha": "2026-12-31",
     "hora": "00:30",
     "lugar": "Plaza Andrés de Lorenzo Cáceres",
     "municipio": "Icod de los Vinos",
@@ -3094,10 +3094,10 @@
     "fecha_detectada": "2026-12-18",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-18T00:00:00Z"
+    "FechaEditado": "2026-12-24T16:33:09Z"
   },
   {
-    "fecha": "2027-01-01",
+    "fecha": "2026-12-31",
     "hora": "00:30",
     "lugar": "Plaza de la Paz",
     "municipio": "Puerto del Rosario",
@@ -3108,7 +3108,7 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Fuerteventura",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "FechaEditado": "2026-12-24T16:33:09Z"
   },
   {
     "fecha": "2027-01-02",
