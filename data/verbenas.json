@@ -3207,5 +3207,18 @@
     "estado": "activa",
     "isla": "La Gomera",
     "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "20:00",
+    "lugar": "Avenida Nuestra Señora del Carmen, Corralejo",
+    "municipio": "La Oliva",
+    "artista": "Missy Band, Madafaka All Star, Furia Joven, Grupo Bomba, Chicas del Klan",
+    "fuente": "Instagram Ayuntamiento de La Oliva",
+    "fuente_url": "https://www.instagram.com/p/DhNPu9EMyO_/",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-24T16:18:55Z",
+    "estado": "activa",
+    "isla": "Fuerteventura"
   }
 ]
