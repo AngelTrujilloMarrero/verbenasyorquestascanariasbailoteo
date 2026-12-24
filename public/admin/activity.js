@@ -64,6 +64,30 @@ export function detectarCambios(previa, nueva) {
   return cambios;
 }
 
+// Si cambió la fecha, el lugar o el artista también cambia la clave: se busca
+// el registro más parecido entre los que desaparecen en la versión nueva. Con
+// un empate no se elige ninguno para no atribuir cambios de otra verbena.
+const PESOS = {
+  fecha: 2, lugar: 2, artista: 2, municipio: 1, hora: 1, fuente_url: 1, fecha_detectada: 1,
+};
+export function buscarAnterior(v, version, versionNueva) {
+  const clave = claveDe(v);
+  const exacta = version.find((x) => claveDe(x) === clave);
+  if (exacta) return exacta;
+  const clavesNuevas = new Set(versionNueva.map(claveDe));
+  const candidatas = version
+    .filter((x) => !clavesNuevas.has(claveDe(x)))
+    .map((x) => ({
+      x,
+      puntos: Object.entries(PESOS)
+        .reduce((suma, [campo, peso]) => suma + (v[campo] && v[campo] === x[campo] ? peso : 0), 0),
+    }))
+    .filter((c) => c.puntos >= 4)
+    .sort((a, b) => b.puntos - a.puntos);
+  if (!candidatas.length || candidatas[0].puntos === candidatas[1]?.puntos) return null;
+  return candidatas[0].x;
+}
+
 // Construye la versión que se escribe en Firebase. En una edición conserva
 // la fecha de alta si existía y sustituye los cambios anteriores por los de
 // esta edición, igual que EventForm.tsx en AdminDeBelingo.

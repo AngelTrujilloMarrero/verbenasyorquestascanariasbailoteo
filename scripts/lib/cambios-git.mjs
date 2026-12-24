@@ -2,7 +2,7 @@
 // pero sin `cambios` (escrituras directas por REST), comparando con la versión
 // anterior de data/verbenas.json guardada en el historial de git.
 import { execFileSync } from 'node:child_process';
-import { claveDe, detectarCambios } from '../../public/admin/activity.js';
+import { buscarAnterior, detectarCambios } from '../../public/admin/activity.js';
 
 const RUTA = 'data/verbenas.json';
 
@@ -24,30 +24,6 @@ export function edicionSinDetalle(v) {
     && !(Array.isArray(v.cambios) && v.cambios.length)
     && !esRellenoHistorico(v)
     && !esAltaMismoInstante(v);
-}
-
-// Si cambió la fecha, el lugar o el artista también cambia la clave: se busca
-// el registro más parecido entre los que desaparecen en la versión nueva. Con
-// un empate no se elige ninguno para no atribuir cambios de otra verbena.
-const PESOS = {
-  fecha: 2, lugar: 2, artista: 2, municipio: 1, hora: 1, fuente_url: 1, fecha_detectada: 1,
-};
-function buscarAnterior(v, version, versionNueva) {
-  const clave = claveDe(v);
-  const exacta = version.find((x) => claveDe(x) === clave);
-  if (exacta) return exacta;
-  const clavesNuevas = new Set(versionNueva.map(claveDe));
-  const candidatas = version
-    .filter((x) => !clavesNuevas.has(claveDe(x)))
-    .map((x) => ({
-      x,
-      puntos: Object.entries(PESOS)
-        .reduce((suma, [campo, peso]) => suma + (v[campo] && v[campo] === x[campo] ? peso : 0), 0),
-    }))
-    .filter((c) => c.puntos >= 4)
-    .sort((a, b) => b.puntos - a.puntos);
-  if (!candidatas.length || candidatas[0].puntos === candidatas[1]?.puntos) return null;
-  return candidatas[0].x;
 }
 
 function git(...args) {

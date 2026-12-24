@@ -147,12 +147,25 @@ function textoInicialActualizacion() {
         motivoEliminacion: v.motivoEliminacion || '',
       }));
     }
-    // Firebase puede traer una edición sin `cambios`; si es la misma que la del
-    // build, se usan los que este dedujo del historial de git.
+    // Firebase puede traer una edición sin `cambios`. Si es la misma que la del
+    // build, se usan los que este dedujo del historial de git; si es posterior,
+    // se compara con la copia de los datos incluida en el build.
     const claveEdicion = (v) => [v.fecha, v.lugar, v.artista, v.FechaEditado].join('|');
     const cambiosDelBuild = new Map(local.filter((v) => v.cambios?.length).map((v) => [claveEdicion(v), v.cambios]));
-    function completarDetalle(lista) {
-      return lista.map((v) => (v.cambios.length ? v : { ...v, cambios: cambiosDelBuild.get(claveEdicion(v)) || [] }));
+    async function completarDetalle(lista) {
+      const completa = lista.map((v) => (v.cambios.length ? v : { ...v, cambios: cambiosDelBuild.get(claveEdicion(v)) || [] }));
+      if (!completa.some((v) => v.FechaEditado && !v.cambios.length && !fechaEditadoSintetica(v))) return completa;
+      try {
+        const { buscarAnterior, detectarCambios } = await import(`${base.replace(/\/$/, '')}/admin/activity.js?v=2`);
+        return completa.map((v) => {
+          if (!v.FechaEditado || v.cambios.length || fechaEditadoSintetica(v)) return v;
+          const anterior = buscarAnterior(v, local, completa);
+          if (!anterior || anterior.FechaEditado === v.FechaEditado) return v;
+          return { ...v, cambios: detectarCambios(anterior, v) };
+        });
+      } catch {
+        return completa;
+      }
     }
     function tipoDe(v) { return (v.fecha === '2026-12-31' || v.fecha.endsWith('-12-31')) ? 'FIN DE AÑO' : 'Baile Normal'; }
     // En la web original la línea de actividad mostraba event.tipo. Aquí su
@@ -929,8 +942,8 @@ function textoInicialActualizacion() {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
     Promise.allSettled([leerPublico('verbenas'), leerPublico('eventDeletions')])
-      .then(([rv, re]) => {
-        const remoto = rv.status === 'fulfilled' && rv.value ? completarDetalle(normalizar(rv.value)) : [];
+      .then(async ([rv, re]) => {
+        const remoto = rv.status === 'fulfilled' && rv.value ? await completarDetalle(normalizar(rv.value)) : [];
         if (remoto.length) {
           verbenas = remoto;
           render();
