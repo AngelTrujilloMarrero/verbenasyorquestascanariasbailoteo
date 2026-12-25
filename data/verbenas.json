@@ -1511,6 +1511,19 @@
   },
   {
     "fecha": "2026-12-26",
+    "hora": "17:00",
+    "lugar": "C.S.C. de Tao",
+    "municipio": "Teguise",
+    "artista": "DJ CHK",
+    "fuente": "VERBENAS LANZAROTE x TU EVENTO (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/DhTMWUqkewQ/",
+    "formato": "Vuelta al Pasado",
+    "fecha_detectada": "2026-12-25T12:09:28Z",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-26",
     "hora": "19:00",
     "lugar": "Recinto Ferial, Cruce de Arinaga",
     "municipio": "Agüimes",
@@ -1593,6 +1606,19 @@
     "estado": "activa",
     "isla": "La Palma",
     "FechaEditado": "2026-12-17T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "20:30",
+    "lugar": "Centro Sociocultural Santiago el Mayor, Tahíche",
+    "municipio": "Teguise",
+    "artista": "DJ CHK, DJ Fran Bernal",
+    "fuente": "VERBENAS LANZAROTE x TU EVENTO (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/DhTktijN1Az/",
+    "formato": "Vuelta al Pasado",
+    "fecha_detectada": "2026-12-25T12:09:28Z",
+    "estado": "activa",
+    "isla": "Lanzarote"
   },
   {
     "fecha": "2026-12-26",
@@ -2013,6 +2039,20 @@
   },
   {
     "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza de la Constitución",
+    "municipio": "Vallehermoso",
+    "artista": "Tentación Gomera",
+    "fuente": "Ayuntamiento de Vallehermoso (programa Navidad, Facebook)",
+    "fuente_url": "https://www.facebook.com/photo/?fbid=1615706140602572&set=pcb.1615706207269232",
+    "formato": "Gran baile de Fin de Año",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "La Gomera",
+    "FechaEditado": "2026-12-24T16:40:44Z"
+  },
+  {
+    "fecha": "2026-12-31",
     "hora": "00:10",
     "lugar": "Plaza Dr. Pedro Betancor León",
     "municipio": "Mogán",
@@ -2122,6 +2162,34 @@
     "estado": "activa",
     "isla": "Lanzarote",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:30",
+    "lugar": "Plaza Andrés de Lorenzo Cáceres",
+    "municipio": "Icod de los Vinos",
+    "artista": "Sabrosa, Teymar, DJ Renzo El Selector, DJ Josu Carmenatis",
+    "fuente": "Ayuntamiento de Icod de los Vinos (Facebook) — programa Navidad, Gran Fiesta de Año Nuevo",
+    "fuente_url": "https://www.facebook.com/ayuntamientoicoddelosvinos/posts/pfbid02hpN2HW2zXXPG7RYTWvAwhdn77faT2fFHRqsAuYVuiU849XkRkM8SVzGhVUYSD9KCl",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-24T16:33:09Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:30",
+    "lugar": "Plaza de la Paz",
+    "municipio": "Puerto del Rosario",
+    "artista": "DJ Alesutro, Kalibre, Nklave",
+    "fuente": "CanariasFiestas",
+    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Fuerteventura",
+    "FechaEditado": "2026-12-24T16:33:09Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2513,6 +2581,19 @@
   },
   {
     "fecha": "2026-12-31",
+    "hora": "18:00",
+    "lugar": "Plaza del Charco",
+    "municipio": "Puerto de la Cruz",
+    "artista": "Malibú Band",
+    "fuente": "Ayuntamiento de Puerto de la Cruz",
+    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-24T18:07:12Z",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
     "hora": "19:00",
     "lugar": "Plaza Buganvilla, Los Gigantes",
     "municipio": "Santiago del Teide",
@@ -2524,6 +2605,19 @@
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-08T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "20:00",
+    "lugar": "Avenida Nuestra Señora del Carmen, Corralejo",
+    "municipio": "La Oliva",
+    "artista": "Missy Band, Madafaka All Star, Furia Joven, Grupo Bomba, Chicas del Klan",
+    "fuente": "Instagram Ayuntamiento de La Oliva",
+    "fuente_url": "https://www.instagram.com/p/DhNPu9EMyO_/",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-24T16:18:55Z",
+    "estado": "activa",
+    "isla": "Fuerteventura"
   },
   {
     "fecha": "2026-12-31",
@@ -3055,20 +3149,6 @@
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Plaza de la Constitución",
-    "municipio": "Vallehermoso",
-    "artista": "Tentación Gomera",
-    "fuente": "Ayuntamiento de Vallehermoso (programa Navidad, Facebook)",
-    "fuente_url": "https://www.facebook.com/photo/?fbid=1615706140602572&set=pcb.1615706207269232",
-    "formato": "Gran baile de Fin de Año",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "La Gomera",
-    "FechaEditado": "2026-12-24T16:40:44Z"
-  },
-  {
     "fecha": "2027-01-01",
     "hora": "00:15",
     "lugar": "Plaza Tran Tran, Gran Tarajal",
@@ -3081,34 +3161,6 @@
     "estado": "activa",
     "isla": "Fuerteventura",
     "FechaEditado": "2026-12-15T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:30",
-    "lugar": "Plaza Andrés de Lorenzo Cáceres",
-    "municipio": "Icod de los Vinos",
-    "artista": "Sabrosa, Teymar, DJ Renzo El Selector, DJ Josu Carmenatis",
-    "fuente": "Ayuntamiento de Icod de los Vinos (Facebook) — programa Navidad, Gran Fiesta de Año Nuevo",
-    "fuente_url": "https://www.facebook.com/ayuntamientoicoddelosvinos/posts/pfbid02hpN2HW2zXXPG7RYTWvAwhdn77faT2fFHRqsAuYVuiU849XkRkM8SVzGhVUYSD9KCl",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-18",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T16:33:09Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:30",
-    "lugar": "Plaza de la Paz",
-    "municipio": "Puerto del Rosario",
-    "artista": "DJ Alesutro, Kalibre, Nklave",
-    "fuente": "CanariasFiestas",
-    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Fuerteventura",
-    "FechaEditado": "2026-12-24T16:33:09Z"
   },
   {
     "fecha": "2027-01-02",
@@ -3207,31 +3259,5 @@
     "estado": "activa",
     "isla": "La Gomera",
     "FechaEditado": "2026-12-11T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "20:00",
-    "lugar": "Avenida Nuestra Señora del Carmen, Corralejo",
-    "municipio": "La Oliva",
-    "artista": "Missy Band, Madafaka All Star, Furia Joven, Grupo Bomba, Chicas del Klan",
-    "fuente": "Instagram Ayuntamiento de La Oliva",
-    "fuente_url": "https://www.instagram.com/p/DhNPu9EMyO_/",
-    "formato": "Fin de Año",
-    "fecha_detectada": "2026-12-24T16:18:55Z",
-    "estado": "activa",
-    "isla": "Fuerteventura"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "18:00",
-    "lugar": "Plaza del Charco",
-    "municipio": "Puerto de la Cruz",
-    "artista": "Malibú Band",
-    "fuente": "Ayuntamiento de Puerto de la Cruz",
-    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
-    "formato": "Fin de Año",
-    "fecha_detectada": "2026-12-24T18:07:12Z",
-    "estado": "activa",
-    "isla": "Tenerife"
   }
 ]
