@@ -2042,14 +2042,14 @@
     "hora": "00:00",
     "lugar": "Plaza de la Constitución",
     "municipio": "Vallehermoso",
-    "artista": "Tentación Gomera",
+    "artista": "Tentación Gomera, Atlantic",
     "fuente": "Ayuntamiento de Vallehermoso (programa Navidad, Facebook)",
     "fuente_url": "https://www.facebook.com/photo/?fbid=1615706140602572&set=pcb.1615706207269232",
     "formato": "Gran baile de Fin de Año",
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-24T16:40:44Z"
+    "FechaEditado": "2026-12-25T14:05:04Z"
   },
   {
     "fecha": "2026-12-31",
@@ -3248,16 +3248,16 @@
   },
   {
     "fecha": "2027-01-06",
-    "hora": "12:00 (probable)",
+    "hora": "14:00 (probable)",
     "lugar": "Ermita de Los Reyes",
     "municipio": "Valle Gran Rey",
-    "artista": "no indicado (dudoso)",
+    "artista": "no indicado",
     "fuente": "Ayuntamiento de Valle Gran Rey (cartel Navidad/Reyes, Facebook)",
     "fuente_url": "https://www.facebook.com/photo/?fbid=1705399414898479&set=a.474564514648648",
-    "formato": "programa Navidad",
+    "formato": "Baile de Reyes",
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-11T00:00:00Z"
+    "FechaEditado": "2026-12-25T14:05:04Z"
   }
 ]
