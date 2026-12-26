@@ -134,27 +134,33 @@ async function refrescarFormaciones() {
     previo.tipo = previo.tipo || f.tipo;
   }
   const remotas = [...porNombre.values()];
-  // Conserva el orden existente para las formaciones ya conocidas y añade las
-  // nuevas al final ordenadas por recuento, evitando reordenar todo el archivo.
-  const posiciones = new Map(locales.map((f, i) => [slug(f.nombre), i]));
-  const finales = remotas.sort((a, b) => {
-    const ia = posiciones.get(slug(a.nombre)), ib = posiciones.get(slug(b.nombre));
-    if (ia !== undefined && ib !== undefined) return ia - ib;
-    if (ia !== undefined) return -1;
-    if (ib !== undefined) return 1;
-    return b.c2025 - a.c2025 || b.c2024 - a.c2024 || cmp(a.nombre, b.nombre);
-  }).map((f) => Object.fromEntries(CAMPOS_FORMACION.map((c) => [c, f[c]])));
+  // Fusión: la base del repo se conserva y lo que haya en Firebase la
+  // actualiza (mismos nombres) o se añade al final. Así una escritura parcial
+  // de Muse (solo las formaciones nuevas) no borra las 484 del JSON.
+  const localesPorClave = new Map(locales.map((f) => [slug(f.nombre), canonicaFormacion(f)]));
+  const actualizadas = new Map();
+  const nuevas = [];
+  for (const f of remotas) {
+    const clave = slug(f.nombre);
+    if (localesPorClave.has(clave)) actualizadas.set(clave, f);
+    else nuevas.push(f);
+  }
+  const finales = locales.map((f) => actualizadas.get(slug(f.nombre)) || canonicaFormacion(f));
+  finales.push(...nuevas.sort((a, b) => b.c2025 - a.c2025 || b.c2024 - a.c2024 || cmp(a.nombre, b.nombre)));
+  const salida = finales.map((f) => Object.fromEntries(CAMPOS_FORMACION.map((c) => [c, f[c]])));
 
-  const textoNuevo = `${JSON.stringify(finales, null, 2)}\n`;
+  const textoNuevo = `${JSON.stringify(salida, null, 2)}\n`;
   const textoViejo = `${JSON.stringify(locales.map((f) => Object.fromEntries(CAMPOS_FORMACION.map((c) => [c, canonicaFormacion(f)[c]]))), null, 2)}\n`;
   if (textoNuevo === textoViejo) {
-    console.log(`Sin cambios en formaciones: data/formaciones.json ya refleja las ${finales.length} formaciones de Firebase.`);
+    console.log(`Sin cambios en formaciones: data/formaciones.json ya refleja las ${salida.length} formaciones (incluidas las ${actualizadas.size} de Firebase).`);
     return;
   }
   await writeFile(RUTA_FORMACIONES, textoNuevo, 'utf8');
-  const antes = new Set(locales.map((f) => slug(f.nombre)));
-  const ahora = new Set(finales.map((f) => slug(f.nombre)));
-  console.log(`Actualizado data/formaciones.json desde Firebase: ${finales.length} formaciones (${[...ahora].filter((c) => !antes.has(c)).length} nuevas, ${[...antes].filter((c) => !ahora.has(c)).length} bajas).`);
+  const cambiadas = [...actualizadas.values()].filter((f) => {
+    const antes = localesPorClave.get(slug(f.nombre));
+    return JSON.stringify(antes) !== JSON.stringify(f);
+  }).length;
+  console.log(`Actualizado data/formaciones.json desde Firebase: ${salida.length} formaciones (${nuevas.length} nuevas, ${cambiadas} actualizadas).`);
 }
 
 try {
