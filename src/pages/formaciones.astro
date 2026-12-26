@@ -3,6 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import verbenas from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
 import redes from '../../data/formaciones-redes.json';
+import { identificadas } from '../../public/admin/formaciones.js';
+
+// Solo la URL pública de Firebase, igual que en la portada: los nombres
+// canónicos, alias y recuentos de 2024-2025 siguen viniendo del build, pero
+// las actuaciones de este año y la última fecha se refrescan en vivo.
+const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 
 // Nombres canónicos como en la base de datos antigua (historicalStats.json
 // del proyecto DeBelingoConAngel, 2024-2025): "Tropin", "Sabrosa", "Calle"...
@@ -27,37 +33,12 @@ for (const f of formacionesBase) {
 // canónico o cualquiera de sus alias de Facebook. Los artistas sueltos del
 // cartel que no son formaciones monitorizadas (solistas, DJs) no crean
 // tarjetas nuevas, como en el antiguo.
-// La identificación es la misma que en la portada (index.astro): sin
-// distinguir mayúsculas ni tildes («Paraíso» casa con «Paraiso» en la base),
-// con la forma pegada («Orquestawamampy») solo dentro de una sola palabra, y
-// suprimiendo un nombre genérico contenido en la frase larga de otra
-// formación («Tenerife» dentro de «Orquesta Generasión Tenerife»).
-function textoPlano(s: unknown) {
-  return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-}
-function identificadas(cartel: string) {
-  const texto = ` ${textoPlano(cartel)} `;
-  const tokens = texto.trim().split(/\s+/).filter(Boolean);
-  const hits = new Map<string, Stats & { frase: string }>();
-  for (const s of stats.values()) {
-    for (const candidato of [s.nombre, ...s.alias]) {
-      if (!candidato) continue;
-      const frase = textoPlano(candidato);
-      if (!frase) continue;
-      let ok = texto.includes(` ${frase} `);
-      if (!ok && frase.replace(/ /g, '').length >= 5) {
-        const compacto = frase.replace(/ /g, '');
-        ok = tokens.some((t) => t.startsWith(compacto) || t.endsWith(compacto));
-      }
-      if (!ok) continue;
-      const previo = hits.get(s.nombre);
-      if (!previo || frase.length > previo.frase.length) hits.set(s.nombre, { ...s, frase });
-    }
-  }
-  return [...hits.values()].filter((h) => ![...hits.values()].some((o) => o !== h && o.frase.length > h.frase.length && o.frase.includes(h.frase)));
-}
+// La identificación usa la misma función que el refresco en vivo (public/admin/formaciones.js).
+const baseFormaciones = [...stats.values()].map(({ nombre, tipo, c2024, c2025, alias }) => (
+  { nombre, tipo, c2024, c2025, alias }
+));
 for (const v of verbenas as any[]) {
-  for (const s of identificadas(String(v.artista || ''))) {
+  for (const s of identificadas(String(v.artista || ''), baseFormaciones)) {
     const destino = stats.get(s.nombre)!;
     destino.actual += 1;
     if (!destino.ultima || v.fecha > destino.ultima) destino.ultima = v.fecha;
@@ -93,7 +74,7 @@ function fechaBonita(iso: string) {
       {formaciones.map((f, i) => {
         const c = contactos[f.nombre];
         return (
-          <article class="formacion" data-nombre={(f.nombre + ' ' + f.alias.join(' ')).toLowerCase()}>
+          <article class="formacion" data-nombre={(f.nombre + ' ' + f.alias.join(' ')).toLowerCase()} data-canonico={f.nombre}>
             <div class="formacion-cab" style={`background:${gradientes[i % gradientes.length]}`}>
               <div class="iniciales">{iniciales(f.nombre)}</div>
             </div>
@@ -104,7 +85,7 @@ function fechaBonita(iso: string) {
                 <span class="pildora pildora-morado">🎵 2025: <strong>{f.c2025}</strong></span>
                 <span class="pildora">🎵 2024: <strong>{f.c2024}</strong></span>
               </div>
-              <p class="note">{f.tipo}{f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}</p>
+              <p class="note" data-ultima>{f.tipo}{f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}</p>
               {c && (
                 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding-top:.5rem">
                   {c.facebook && <a href={c.facebook} target="_blank" rel="noopener" aria-label={`Facebook de ${f.nombre}`}>📘</a>}
@@ -124,7 +105,7 @@ function fechaBonita(iso: string) {
     <p class="note" id="sin-resultados" style="display:none;text-align:center;padding:3rem 0">No se encontraron formaciones con ese nombre.</p>
     <p class="note" style="text-align:center;margin-top:2rem">Recuentos de 2024 y 2025 sacados del histórico de la base de datos antigua. Las fotos de las formaciones tampoco están: el antiguo las sacaba de sus redes sociales y aquí no hay imágenes guardadas.</p>
   </div>
-  <script>
+  <script define:vars={{ BASE_FORMACIONES: baseFormaciones, DB_URL, BASE: import.meta.env.BASE_URL }}>
     const input = document.getElementById('f-busca');
     const grid = document.getElementById('grid');
     const sin = document.getElementById('sin-resultados');
@@ -138,5 +119,46 @@ function fechaBonita(iso: string) {
       });
       sin.style.display = visibles ? 'none' : '';
     });
+
+    // Refresco en vivo desde Firebase, igual que la portada y Estadísticas:
+    // solo cambian los recuentos de este año y la última verbena; los nombres
+    // canónicos, alias, 2024-2025 y contactos siguen viniendo del build.
+    function fechaBonita(iso) {
+      if (!iso) return '';
+      return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    Promise.all([
+      fetch(`${DB_URL}/verbenas.json`).then((r) => (r.ok ? r.json() : null)),
+      import(`${BASE.replace(/\/$/, '')}/admin/formaciones.js`),
+    ])
+      .then(([datos, { identificadas }]) => {
+        const entradas = Array.isArray(datos) ? datos : Object.entries(datos || {}).map(([, v]) => v);
+        const registros = entradas.filter((v) => v && typeof v === 'object' && v.fecha);
+        if (!registros.length) return;
+        const conteos = new Map();
+        for (const v of registros) {
+          for (const s of identificadas(String(v.artista || ''), BASE_FORMACIONES)) {
+            const acc = conteos.get(s.nombre) || { actual: 0, ultima: '' };
+            acc.actual += 1;
+            if (v.fecha > acc.ultima) acc.ultima = v.fecha;
+            conteos.set(s.nombre, acc);
+          }
+        }
+        const tarjetas = new Map();
+        grid.querySelectorAll('.formacion').forEach((el) => tarjetas.set(el.dataset.canonico, el));
+        const orden = BASE_FORMACIONES
+          .map((f) => ({ ...f, ...(conteos.get(f.nombre) || { actual: 0, ultima: '' }) }))
+          .sort((a, b) => b.actual - a.actual || b.c2025 - a.c2025 || a.nombre.localeCompare(b.nombre, 'es'));
+        for (const f of orden) {
+          const el = tarjetas.get(f.nombre);
+          if (!el) continue;
+          el.querySelector('.pildora-azul strong').textContent = String(f.actual);
+          el.querySelector('[data-ultima]').textContent = `${f.tipo}${f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}`;
+          grid.appendChild(el);
+        }
+      })
+      .catch(() => {
+        // Sin conexión a Firebase: se mantienen los recuentos del build.
+      });
   </script>
 </Layout>
