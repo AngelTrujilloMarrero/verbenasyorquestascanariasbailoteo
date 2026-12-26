@@ -51,6 +51,9 @@ const TODOS: Evento[] = [...histEventos, ...eventos2026];
 // availableYears en la antigua: años de los eventos en vivo + años del
 // histórico, de mayor a menor.
 const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].sort((a, b) => b - a);
+// Solo la URL pública de Firebase, igual que en la portada: la página arranca
+// con la copia del build y después refresca las verbenas del año en vivo.
+const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 ---
 
 <Layout
@@ -122,7 +125,10 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
   <div id="modal-comp"></div>
   </div>
 
-  <script define:vars={{ TODOS, ANIOS, ISLAS }}>
+  <script define:vars={{ HIST_EVENTOS: histEventos, TODOS_BUILD: TODOS, ANIOS_BUILD: ANIOS, ISLAS, DB_URL }}>
+    // Estado inicial: la copia del build. Al cargar se sustituye por Firebase.
+    let TODOS = TODOS_BUILD;
+    let ANIOS = ANIOS_BUILD;
     const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     const MESES_CAP = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
     const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -650,14 +656,16 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       $('btn-cerrar-acomp').addEventListener('click', () => { compSel = null; cont.innerHTML = ''; });
     }
 
-    document.querySelectorAll('.stats-anio-btn').forEach((b) => {
-      b.addEventListener('click', () => {
-        // Tal cual: al cambiar de año solo se reinician la orquesta
-        // seleccionada y el contador del ranking.
-        anio = +b.dataset.anio;
-        orquestaSel = null; visibles = 20;
-        renderAnio();
-      });
+    // Delegación en el contenedor: sirve tanto para los botones del build
+    // como para los que se repinten al recibir datos en vivo de Firebase.
+    $('pildoras-anio').addEventListener('click', (e) => {
+      const b = e.target.closest('.stats-anio-btn');
+      if (!b) return;
+      // Tal cual: al cambiar de año solo se reinician la orquesta
+      // seleccionada y el contador del ranking.
+      anio = +b.dataset.anio;
+      orquestaSel = null; visibles = 20;
+      renderAnio();
     });
     document.querySelectorAll('#pildoras-isla .isla-btn').forEach((b) => {
       b.addEventListener('click', () => {
@@ -676,5 +684,40 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       renderRanking(datosAnio(anio));
     });
     renderAnio();
+
+    // Refresco en vivo desde Firebase, igual que la portada: una alta o una
+    // cancelación se refleja sin esperar al workflow diario ni al despliegue.
+    // Si la lectura falla o devuelve vacío, se conserva la copia del build.
+    function renderPildorasAnio() {
+      $('pildoras-anio').innerHTML = ANIOS.map((a) =>
+        `<button type="button" class="stats-anio-btn${a === anio ? ' activo' : ''}" data-anio="${a}">${a}</button>`
+      ).join('');
+    }
+    function desdeFirebase(datos) {
+      const entradas = Array.isArray(datos) ? datos : Object.entries(datos || {}).map(([, v]) => v);
+      return entradas.filter((v) => v && typeof v === 'object').map((v) => ({
+        d: v.fecha || '',
+        m: v.municipio || '',
+        o: String(v.artista || ''),
+        isla: v.isla || 'Tenerife',
+        t: String(v.fecha || '').endsWith('-12-31') ? 'FIN DE AÑO' : 'Baile Normal',
+        cancelado: !!(v.cancelado || v.estado === 'cancelada' || v.estado === 'cancelado'),
+      })).filter((e) => e.d);
+    }
+    fetch(`${DB_URL}/verbenas.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((datos) => {
+        const remoto = desdeFirebase(datos);
+        if (!remoto.length) return;
+        TODOS = [...HIST_EVENTOS, ...remoto];
+        ANIOS = [...new Set(TODOS.map((x) => +x.d.slice(0, 4)).filter(Boolean))].sort((a, b) => b - a);
+        cacheAnios.clear();
+        if (!ANIOS.includes(anio)) anio = ANIOS[0];
+        renderPildorasAnio();
+        renderAnio();
+      })
+      .catch(() => {
+        // Sin conexión a Firebase: se mantiene la copia incluida en el build.
+      });
   </script>
 </Layout>
