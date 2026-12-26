@@ -7,7 +7,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claveDe, limpiarVerbena, slug } from '../public/admin/activity.js';
+import { claveDe, limpiarVerbena } from '../public/admin/activity.js';
 import { completarCambios, edicionSinDetalle } from './lib/cambios-git.mjs';
 import { CAMPOS_ACTIVIDAD, CAMPOS_DATOS } from './lib/verbenas-sync.mjs';
 
@@ -18,6 +18,9 @@ const DB_URL = (process.env.FIREBASE_DATABASE_URL
   || 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/$/, '');
 const ORDEN = [...CAMPOS_DATOS, ...CAMPOS_ACTIVIDAD];
 const CAMPOS_FORMACION = ['nombre', 'tipo', 'cuentas', 'c2024', 'c2025'];
+// Clave de formación sin quitar tildes: «Que Chimba» y «Qué Chimba» son dos
+// formaciones distintas en el JSON y en /formaciones. Misma regla que la página.
+const claveFormacion = (nombre) => String(nombre || '').trim().toLowerCase();
 
 // Orden estable de registros y de claves para comparar sin commits espurios
 // por el orden en que Firebase devuelva cada registro o cada campo.
@@ -125,7 +128,7 @@ async function refrescarFormaciones() {
     if (!v || typeof v !== 'object') continue;
     const f = canonicaFormacion(v);
     if (!f.nombre) continue;
-    const clave = slug(f.nombre);
+    const clave = claveFormacion(f.nombre);
     const previo = porNombre.get(clave);
     if (!previo) { porNombre.set(clave, f); continue; }
     previo.cuentas = [...new Set([...previo.cuentas, ...f.cuentas])];
@@ -137,15 +140,15 @@ async function refrescarFormaciones() {
   // Fusión: la base del repo se conserva y lo que haya en Firebase la
   // actualiza (mismos nombres) o se añade al final. Así una escritura parcial
   // de Muse (solo las formaciones nuevas) no borra las 484 del JSON.
-  const localesPorClave = new Map(locales.map((f) => [slug(f.nombre), canonicaFormacion(f)]));
+  const localesPorClave = new Map(locales.map((f) => [claveFormacion(f.nombre), canonicaFormacion(f)]));
   const actualizadas = new Map();
   const nuevas = [];
   for (const f of remotas) {
-    const clave = slug(f.nombre);
+    const clave = claveFormacion(f.nombre);
     if (localesPorClave.has(clave)) actualizadas.set(clave, f);
     else nuevas.push(f);
   }
-  const finales = locales.map((f) => actualizadas.get(slug(f.nombre)) || canonicaFormacion(f));
+  const finales = locales.map((f) => actualizadas.get(claveFormacion(f.nombre)) || canonicaFormacion(f));
   finales.push(...nuevas.sort((a, b) => b.c2025 - a.c2025 || b.c2024 - a.c2024 || cmp(a.nombre, b.nombre)));
   const salida = finales.map((f) => Object.fromEntries(CAMPOS_FORMACION.map((c) => [c, f[c]])));
 
@@ -157,7 +160,7 @@ async function refrescarFormaciones() {
   }
   await writeFile(RUTA_FORMACIONES, textoNuevo, 'utf8');
   const cambiadas = [...actualizadas.values()].filter((f) => {
-    const antes = localesPorClave.get(slug(f.nombre));
+    const antes = localesPorClave.get(claveFormacion(f.nombre));
     return JSON.stringify(antes) !== JSON.stringify(f);
   }).length;
   console.log(`Actualizado data/formaciones.json desde Firebase: ${salida.length} formaciones (${nuevas.length} nuevas, ${cambiadas} actualizadas).`);

@@ -30,20 +30,6 @@
   {
     "fecha": "2026-12-11",
     "hora": "19:00",
-    "lugar": "Kiosko de la Comisión de Fiestas San Bartolo",
-    "municipio": "Puntallana",
-    "artista": "Pedro Rodríguez, DJ Morti",
-    "fuente": "Verbenas de La Palma",
-    "fuente_url": "https://www.instagram.com/p/DgvrR6QoHwl/",
-    "formato": "publicación Instagram",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-11",
-    "hora": "19:00",
     "lugar": "Club de Mayores",
     "municipio": "Vega de San Mateo",
     "artista": "Maestro Florido, Mariachi Peleón, Haché Tamarindos",
@@ -53,6 +39,20 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-11",
+    "hora": "19:00",
+    "lugar": "Kiosko de la Comisión de Fiestas San Bartolo",
+    "municipio": "Puntallana",
+    "artista": "Pedro Rodríguez, DJ Morti",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://www.instagram.com/p/DgvrR6QoHwl/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -100,20 +100,6 @@
   {
     "fecha": "2026-12-11",
     "hora": "20:00",
-    "lugar": "Santa Lucía",
-    "municipio": "Granadilla de Abona",
-    "artista": "DJ ZEBEN C, Son Canarias, El Ferna",
-    "fuente": "Comisión de fiestas Santa Lucía",
-    "fuente_url": "https://facebook.com/61586578777224/posts/pfbid0vdKJd7zwGDcbVkXpzxttGif21G4nSsbpEirMnvdjG3dXg6ys2ioZCdhvUPhV2gySl/",
-    "formato": "fiesta",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-11T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-11",
-    "hora": "20:00",
     "lugar": "Plaza de la Iglesia, La Oliva",
     "municipio": "La Oliva",
     "artista": "Los Muchachitos del Swing",
@@ -124,6 +110,20 @@
     "estado": "activa",
     "isla": "Fuerteventura",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-11",
+    "hora": "20:00",
+    "lugar": "Santa Lucía",
+    "municipio": "Granadilla de Abona",
+    "artista": "DJ ZEBEN C, Son Canarias, El Ferna",
+    "fuente": "Comisión de fiestas Santa Lucía",
+    "fuente_url": "https://facebook.com/61586578777224/posts/pfbid0vdKJd7zwGDcbVkXpzxttGif21G4nSsbpEirMnvdjG3dXg6ys2ioZCdhvUPhV2gySl/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-11T00:00:00Z"
   },
   {
     "fecha": "2026-12-11",
@@ -198,20 +198,6 @@
   {
     "fecha": "2026-12-11",
     "hora": "23:00",
-    "lugar": "Plaza junto a la Asociación de Vecinos, Los Tarahales",
-    "municipio": "Las Palmas de Gran Canaria",
-    "artista": "Arena",
-    "fuente": "Ayuntamiento de Las Palmas de Gran Canaria — Fiestas de Los Tarahales 2026",
-    "fuente_url": "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/El-barrio-de-Los-Tarahales-celebra-sus-fiestas-populares-del-10-al-13-de-diciembre-con-actividades-para-todos-los-publicos/",
-    "formato": "programa fiestas",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-11",
-    "hora": "23:00",
     "lugar": "Castillo del Romeral",
     "municipio": "San Bartolomé de Tirajana",
     "artista": "Armonía Show",
@@ -222,6 +208,20 @@
     "estado": "activa",
     "isla": "Gran Canaria",
     "FechaEditado": "2026-12-17T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-11",
+    "hora": "23:00",
+    "lugar": "Plaza junto a la Asociación de Vecinos, Los Tarahales",
+    "municipio": "Las Palmas de Gran Canaria",
+    "artista": "Arena",
+    "fuente": "Ayuntamiento de Las Palmas de Gran Canaria — Fiestas de Los Tarahales 2026",
+    "fuente_url": "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/El-barrio-de-Los-Tarahales-celebra-sus-fiestas-populares-del-10-al-13-de-diciembre-con-actividades-para-todos-los-publicos/",
+    "formato": "programa fiestas",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-12",
@@ -268,6 +268,20 @@
   {
     "fecha": "2026-12-12",
     "hora": "19:00",
+    "lugar": "Plaza de Ntra. Sra. de Los Remedios, Yaiza",
+    "municipio": "Yaiza",
+    "artista": "La Resistencia",
+    "fuente": "Living Lanzarote — Navidad en Yaiza y Playa Blanca 2026",
+    "fuente_url": "https://www.livinglanzarote.com/es/2026/12/10/navidad-yaiza-playa-blanca-2026-programa-mercadillos-reyes/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "19:00",
     "lugar": "Plaza de Nuestra Señora de la Luz, Guía casco",
     "municipio": "Guía de Isora",
     "artista": "Extra, K-Narias, St. Pedro, L4S Ku4tro, Ray Castellano, Virginia Guantanamera",
@@ -295,16 +309,16 @@
   },
   {
     "fecha": "2026-12-12",
-    "hora": "19:00",
-    "lugar": "Plaza de Ntra. Sra. de Los Remedios, Yaiza",
-    "municipio": "Yaiza",
-    "artista": "La Resistencia",
-    "fuente": "Living Lanzarote — Navidad en Yaiza y Playa Blanca 2026",
-    "fuente_url": "https://www.livinglanzarote.com/es/2026/12/10/navidad-yaiza-playa-blanca-2026-programa-mercadillos-reyes/",
-    "formato": "programa Navidad",
+    "hora": "20:00",
+    "lugar": "La Romera y Placeres",
+    "municipio": "Los Realejos",
+    "artista": "Acontratiempo",
+    "fuente": "Grupo Acontratiempo",
+    "fuente_url": "https://www.facebook.com/profile.php?id=100034737505084",
+    "formato": "cartel Facebook",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
-    "isla": "Lanzarote",
+    "isla": "Tenerife",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -319,20 +333,6 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Fuerteventura",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-12",
-    "hora": "20:00",
-    "lugar": "La Romera y Placeres",
-    "municipio": "Los Realejos",
-    "artista": "Acontratiempo",
-    "fuente": "Grupo Acontratiempo",
-    "fuente_url": "https://www.facebook.com/profile.php?id=100034737505084",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Tenerife",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -422,11 +422,11 @@
   {
     "fecha": "2026-12-12",
     "hora": "23:00",
-    "lugar": "Plaza junto a la Asociación de Vecinos, Los Tarahales",
-    "municipio": "Las Palmas de Gran Canaria",
-    "artista": "Acuarela",
-    "fuente": "Ayuntamiento de Las Palmas de Gran Canaria — Fiestas de Los Tarahales 2026",
-    "fuente_url": "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/El-barrio-de-Los-Tarahales-celebra-sus-fiestas-populares-del-10-al-13-de-diciembre-con-actividades-para-todos-los-publicos/",
+    "lugar": "Plaza de la Iglesia",
+    "municipio": "Santa Lucía de Tirajana",
+    "artista": "Los Peques",
+    "fuente": "Radio MasPalomas — Programa Fiestas Santa Lucía y Los Labradores 2026",
+    "fuente_url": "https://www.radiomaspalomas.es/eventos/programa-fiestas-santa-lucia-y-los-labradores-2026-santa-lucia-de-tirajana/3918.html",
     "formato": "programa fiestas",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
@@ -436,11 +436,11 @@
   {
     "fecha": "2026-12-12",
     "hora": "23:00",
-    "lugar": "Plaza de la Iglesia",
-    "municipio": "Santa Lucía de Tirajana",
-    "artista": "Los Peques",
-    "fuente": "Radio MasPalomas — Programa Fiestas Santa Lucía y Los Labradores 2026",
-    "fuente_url": "https://www.radiomaspalomas.es/eventos/programa-fiestas-santa-lucia-y-los-labradores-2026-santa-lucia-de-tirajana/3918.html",
+    "lugar": "Plaza junto a la Asociación de Vecinos, Los Tarahales",
+    "municipio": "Las Palmas de Gran Canaria",
+    "artista": "Acuarela",
+    "fuente": "Ayuntamiento de Las Palmas de Gran Canaria — Fiestas de Los Tarahales 2026",
+    "fuente_url": "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/El-barrio-de-Los-Tarahales-celebra-sus-fiestas-populares-del-10-al-13-de-diciembre-con-actividades-para-todos-los-publicos/",
     "formato": "programa fiestas",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
@@ -492,20 +492,6 @@
   {
     "fecha": "2026-12-13",
     "hora": "14:00",
-    "lugar": "Plaza Andrés de Lorenzo Cáceres",
-    "municipio": "Icod de los Vinos",
-    "artista": "Sabor y Gaitas, Arodi LLanos, Mary Ángel, Showman Pacho, May Rosendo, Delbes, Carla y su Tropic Show, Bel Beat",
-    "fuente": "Instagram @icod_vinos — 8º Gaitazo Latino",
-    "fuente_url": "https://www.instagram.com/p/DgqIisJOJGh/",
-    "formato": "publicación Instagram",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-11T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-13",
-    "hora": "14:00",
     "lugar": "La Romera y Placeres",
     "municipio": "Los Realejos",
     "artista": "Kimbara",
@@ -516,6 +502,20 @@
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-13",
+    "hora": "14:00",
+    "lugar": "Plaza Andrés de Lorenzo Cáceres",
+    "municipio": "Icod de los Vinos",
+    "artista": "Sabor y Gaitas, Arodi LLanos, Mary Ángel, Showman Pacho, May Rosendo, Delbes, Carla y su Tropic Show, Bel Beat",
+    "fuente": "Instagram @icod_vinos — 8º Gaitazo Latino",
+    "fuente_url": "https://www.instagram.com/p/DgqIisJOJGh/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-11T00:00:00Z"
   },
   {
     "fecha": "2026-12-13",
@@ -534,16 +534,16 @@
   {
     "fecha": "2026-12-13",
     "hora": "17:00",
-    "lugar": "Sociedad Balcón Canario, Las Ledas",
-    "municipio": "Breña Baja",
-    "artista": "Grupo Ilusión Gomera",
-    "fuente": "Verbenas de La Palma",
-    "fuente_url": "https://facebook.com/100086402606803/posts/pfbid0pf7uhRrGVVkLEQXUMp9Z296QEjFGH6d53bHgSjFjqyeQDTMGB772S2q3g9UEZHZTl/",
-    "formato": "publicación Facebook",
-    "fecha_detectada": "2026-12-10",
+    "lugar": "Plaza de la Iglesia, San Andrés",
+    "municipio": "Santa Cruz de Tenerife",
+    "artista": "Panorama Latino, Seis de Seis, Calle, Clase Aparte",
+    "fuente": "Fiestas de San Andrés y Santa Lucía",
+    "fuente_url": "https://nairatenerife.com/fiestas/santa-cruz-de-tenerife/san-andres-y-santa-lucia-2026/",
+    "formato": "web",
+    "fecha_detectada": "2026-12-08",
     "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-08T00:00:00Z"
   },
   {
     "fecha": "2026-12-13",
@@ -562,16 +562,16 @@
   {
     "fecha": "2026-12-13",
     "hora": "17:00",
-    "lugar": "Plaza de la Iglesia, San Andrés",
-    "municipio": "Santa Cruz de Tenerife",
-    "artista": "Panorama Latino, Seis de Seis, Calle, Clase Aparte",
-    "fuente": "Fiestas de San Andrés y Santa Lucía",
-    "fuente_url": "https://nairatenerife.com/fiestas/santa-cruz-de-tenerife/san-andres-y-santa-lucia-2026/",
-    "formato": "web",
-    "fecha_detectada": "2026-12-08",
+    "lugar": "Sociedad Balcón Canario, Las Ledas",
+    "municipio": "Breña Baja",
+    "artista": "Grupo Ilusión Gomera",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://facebook.com/100086402606803/posts/pfbid0pf7uhRrGVVkLEQXUMp9Z296QEjFGH6d53bHgSjFjqyeQDTMGB772S2q3g9UEZHZTl/",
+    "formato": "publicación Facebook",
+    "fecha_detectada": "2026-12-10",
     "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-08T00:00:00Z"
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-13",
@@ -660,6 +660,20 @@
   {
     "fecha": "2026-12-18",
     "hora": "15:00",
+    "lugar": "Hornos de Cal, El Charco",
+    "municipio": "Puerto del Rosario",
+    "artista": "STNV, Jony, Gente Nueva",
+    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
+    "fuente_url": "https://www.instagram.com/reel/DhCvY7bstew/",
+    "formato": "Tardeo Lunar / Noches de Luna Llena",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "Fuerteventura",
+    "FechaEditado": "2026-12-17T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "15:00",
     "lugar": "Plaza de Las Palmas",
     "municipio": "Arrecife",
     "artista": "Ruido Legal, DJ Nandy, Latín Dúo, La Leyenda, Graduado Escolar, Swing del Norte",
@@ -687,20 +701,6 @@
   },
   {
     "fecha": "2026-12-18",
-    "hora": "15:00",
-    "lugar": "Hornos de Cal, El Charco",
-    "municipio": "Puerto del Rosario",
-    "artista": "STNV, Jony, Gente Nueva",
-    "fuente": "Instagram Ayuntamiento de Puerto del Rosario",
-    "fuente_url": "https://www.instagram.com/reel/DhCvY7bstew/",
-    "formato": "Tardeo Lunar / Noches de Luna Llena",
-    "fecha_detectada": "2026-12-17",
-    "estado": "activa",
-    "isla": "Fuerteventura",
-    "FechaEditado": "2026-12-17T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-18",
     "hora": "18:30",
     "lugar": "Asociación Las Camelias, Argual",
     "municipio": "Los Llanos de Aridane",
@@ -712,20 +712,6 @@
     "estado": "activa",
     "isla": "La Palma",
     "FechaEditado": "2026-12-17T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-18",
-    "hora": "20:00",
-    "lugar": "San Isidro",
-    "municipio": "Granadilla de Abona",
-    "artista": "Son Canarias, David Pérez, Vándalos",
-    "fuente": "Comisión de Fiestas San Isidro 2027 (vía Tenerife Suena, Facebook)",
-    "fuente_url": "https://facebook.com/61592700225778/posts/pfbid0wJJcHUSUh4vkpqQG5RQSxGfyv5FRgGsqAxJUBAPs95UnuxSMTMMFazEofs9MMB6Ql/",
-    "formato": "Facebook",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-11T00:00:00Z"
   },
   {
     "fecha": "2026-12-18",
@@ -757,6 +743,20 @@
   },
   {
     "fecha": "2026-12-18",
+    "hora": "20:00",
+    "lugar": "San Isidro",
+    "municipio": "Granadilla de Abona",
+    "artista": "Son Canarias, David Pérez, Vándalos",
+    "fuente": "Comisión de Fiestas San Isidro 2027 (vía Tenerife Suena, Facebook)",
+    "fuente_url": "https://facebook.com/61592700225778/posts/pfbid0wJJcHUSUh4vkpqQG5RQSxGfyv5FRgGsqAxJUBAPs95UnuxSMTMMFazEofs9MMB6Ql/",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-18",
     "hora": "20:00 (probable)",
     "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
     "municipio": "Teguise",
@@ -772,20 +772,6 @@
   {
     "fecha": "2026-12-18",
     "hora": "21:00",
-    "lugar": "Plaza de la Iglesia de Valle de Guerra",
-    "municipio": "La Laguna",
-    "artista": "DJ Fran Gil, Laura Mambox",
-    "fuente": "Ruta Salsera Tenerife (Instagram)",
-    "fuente_url": "https://www.instagram.com/p/Dgz2UCIiU9h/",
-    "formato": "Instagram",
-    "fecha_detectada": "2026-12-16",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-16T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-18",
-    "hora": "21:00",
     "lugar": "Centro Cultural de Santa Lucía (Teleclub)",
     "municipio": "Santa Lucía de Tirajana",
     "artista": "Parranda El Paradero, Parranda del Cura, Parranda El Pajullo",
@@ -796,6 +782,20 @@
     "estado": "activa",
     "isla": "Gran Canaria",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "21:00",
+    "lugar": "Plaza de la Iglesia de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "DJ Fran Gil, Laura Mambox",
+    "fuente": "Ruta Salsera Tenerife (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/Dgz2UCIiU9h/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-16T00:00:00Z"
   },
   {
     "fecha": "2026-12-19",
@@ -884,6 +884,20 @@
   {
     "fecha": "2026-12-19",
     "hora": "19:00",
+    "lugar": "Bar Macario, Los Galguitos",
+    "municipio": "San Andrés y Sauces",
+    "artista": "Pedro Rodríguez",
+    "fuente": "Verbenas de La Palma",
+    "fuente_url": "https://www.instagram.com/p/Dg8pFt1opQA/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-17T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "19:00",
     "lugar": "Salón de actos de Barrial",
     "municipio": "Gáldar",
     "artista": "Luz de Luna",
@@ -895,20 +909,6 @@
     "isla": "Gran Canaria",
     "FechaAgregado": "2026-12-19T05:27:54Z",
     "FechaEditado": "2026-12-19T05:27:54Z"
-  },
-  {
-    "fecha": "2026-12-19",
-    "hora": "19:00",
-    "lugar": "Bar Macario, Los Galguitos",
-    "municipio": "San Andrés y Sauces",
-    "artista": "Pedro Rodríguez",
-    "fuente": "Verbenas de La Palma",
-    "fuente_url": "https://www.instagram.com/p/Dg8pFt1opQA/",
-    "formato": "publicación Instagram",
-    "fecha_detectada": "2026-12-17",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-17T00:00:00Z"
   },
   {
     "fecha": "2026-12-19",
@@ -941,20 +941,6 @@
   {
     "fecha": "2026-12-19",
     "hora": "20:30",
-    "lugar": "Local de la Asociación de Vecinos Virgen Blanca de Marzagán",
-    "municipio": "Las Palmas de Gran Canaria",
-    "artista": "Línea Latina",
-    "fuente": "Línea Latina — Fiesta Pre Fin de Año en Marzagán",
-    "fuente_url": "https://www.facebook.com/groups/1634184617069047/permalink/2580941792393320/",
-    "formato": "fiesta",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-19",
-    "hora": "20:30",
     "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
     "municipio": "Teguise",
     "artista": "Macaco",
@@ -965,6 +951,20 @@
     "estado": "activa",
     "isla": "Lanzarote",
     "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "20:30",
+    "lugar": "Local de la Asociación de Vecinos Virgen Blanca de Marzagán",
+    "municipio": "Las Palmas de Gran Canaria",
+    "artista": "Línea Latina",
+    "fuente": "Línea Latina — Fiesta Pre Fin de Año en Marzagán",
+    "fuente_url": "https://www.facebook.com/groups/1634184617069047/permalink/2580941792393320/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-19",
@@ -983,16 +983,17 @@
   {
     "fecha": "2026-12-19",
     "hora": "22:00",
-    "lugar": "Plaza del Rosario",
-    "municipio": "Agüimes",
-    "artista": "Star Music, Paco Guedes, Línea DJ",
-    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
-    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
+    "lugar": "Plaza de Marpequeña",
+    "municipio": "Telde",
+    "artista": "Los Chicos del Klan",
+    "fuente": "Informacion Bailes y Verbenas (grupo Facebook) — Navidad de Marpequeña, Ca'Kiko",
+    "fuente_url": "https://facebook.com/groups/585559201616817/permalink/3581785445327496/",
+    "formato": "Verbena de Navidad",
+    "fecha_detectada": "2026-12-19",
     "estado": "activa",
     "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "FechaAgregado": "2026-12-19T05:24:38Z",
+    "FechaEditado": "2026-12-19T05:24:38Z"
   },
   {
     "fecha": "2026-12-19",
@@ -1011,17 +1012,16 @@
   {
     "fecha": "2026-12-19",
     "hora": "22:00",
-    "lugar": "Plaza de Marpequeña",
-    "municipio": "Telde",
-    "artista": "Los Chicos del Klan",
-    "fuente": "Informacion Bailes y Verbenas (grupo Facebook) — Navidad de Marpequeña, Ca'Kiko",
-    "fuente_url": "https://facebook.com/groups/585559201616817/permalink/3581785445327496/",
-    "formato": "Verbena de Navidad",
-    "fecha_detectada": "2026-12-19",
+    "lugar": "Plaza del Rosario",
+    "municipio": "Agüimes",
+    "artista": "Star Music, Paco Guedes, Línea DJ",
+    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
+    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
-    "FechaAgregado": "2026-12-19T05:24:38Z",
-    "FechaEditado": "2026-12-19T05:24:38Z"
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-19",
@@ -1091,7 +1091,13 @@
     "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-19T08:22:23Z"
+    "FechaEditado": "2026-12-19T08:22:23Z",
+    "cambios": [
+      "orquestas",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
   },
   {
     "fecha": "2026-12-20",
@@ -1152,39 +1158,11 @@
   {
     "fecha": "2026-12-24",
     "hora": "00:00",
-    "lugar": "Plaza del Rosario",
-    "municipio": "Agüimes",
-    "artista": "Tony Bob DJ, DJ Antonio Boada",
-    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
-    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "00:00",
     "lugar": "Cancha de Punta Mujeres",
     "municipio": "Haría",
     "artista": "Swing del Norte, DJ Ángel Pérez",
     "fuente": "Cooltura Lanzarote — Programa de Navidad de Haría 2026-2027",
     "fuente_url": "https://coolturalanzarote.com/articles/haria-llena-sus-pueblos-de-navidad-con-un-programa-que-acabara-malabharia",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Lanzarote",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "00:00",
-    "lugar": "Plaza del pueblo, La Graciosa",
-    "municipio": "Teguise",
-    "artista": "DJ Ludo, Los Conejeros",
-    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
-    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
@@ -1220,6 +1198,34 @@
   },
   {
     "fecha": "2026-12-24",
+    "hora": "00:00",
+    "lugar": "Plaza del Rosario",
+    "municipio": "Agüimes",
+    "artista": "Tony Bob DJ, DJ Antonio Boada",
+    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
+    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "00:00",
+    "lugar": "Plaza del pueblo, La Graciosa",
+    "municipio": "Teguise",
+    "artista": "DJ Ludo, Los Conejeros",
+    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
+    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-24",
     "hora": "01:30",
     "lugar": "Carpa Municipal, La Villa",
     "municipio": "Teguise",
@@ -1230,6 +1236,33 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "12:00",
+    "lugar": "Avenida del Gran Poder, Bajamar",
+    "municipio": "San Cristóbal de La Laguna",
+    "artista": "Los Balboa Boys",
+    "fuente": "Fiestas De Bajamar (Facebook) — Brindis de Nochebuena",
+    "fuente_url": "https://www.facebook.com/FiestasDeBajamar/posts/pfbid02pFD2vMFyLfinCwvP4SVvUCn2ZgfDXqJ4rTaJpvEfmvG64pnECvYzQLWrSRcmycvjl",
+    "formato": "Brindis de Nochebuena",
+    "fecha_detectada": "2026-12-21T18:34:40Z",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "12:00",
+    "lugar": "Carpa de la Plaza de Montserrat",
+    "municipio": "San Andrés y Sauces",
+    "artista": "Saoco, DJ Renzo El Selector, DJ Equis",
+    "fuente": "Ayuntamiento de San Andrés y Sauces",
+    "fuente_url": "https://lapalmaisland.com/fiestas-y-eventos/programa-navidad-2026-2027-en-san-andres-y-sauces/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -1249,6 +1282,26 @@
   {
     "fecha": "2026-12-24",
     "hora": "12:00",
+    "lugar": "Plaza del Charco",
+    "municipio": "Puerto de la Cruz",
+    "artista": "Insomnia, Christmas Rock, The Boys Machine, DJ Danny Méndez",
+    "fuente": "Ayuntamiento de Puerto de la Cruz (cartel Navidad en Puerto de la Cruz)",
+    "fuente_url": "https://www.puertodelacruz.es/sitecontent/uploads/2020/12/WhatsApp-Image-2026-12-21-at-13.54.27.jpeg",
+    "formato": "Navidad en Puerto de la Cruz",
+    "fecha_detectada": "2026-12-22T11:18:38Z",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-23T08:08:35Z",
+    "cambios": [
+      "hora",
+      "orquestas",
+      "tipo",
+      "fuente"
+    ]
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "12:00",
     "lugar": "Recova Municipal",
     "municipio": "Arrecife",
     "artista": "Dani Valiente, DJ Checha, Maquinaria Reducido, Sin Cobertura",
@@ -1259,47 +1312,6 @@
     "estado": "activa",
     "isla": "Lanzarote",
     "FechaEditado": "2026-12-15T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "12:00",
-    "lugar": "Carpa de la Plaza de Montserrat",
-    "municipio": "San Andrés y Sauces",
-    "artista": "Saoco, DJ Renzo El Selector, DJ Equis",
-    "fuente": "Ayuntamiento de San Andrés y Sauces",
-    "fuente_url": "https://lapalmaisland.com/fiestas-y-eventos/programa-navidad-2026-2027-en-san-andres-y-sauces/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "12:00",
-    "lugar": "Avenida del Gran Poder, Bajamar",
-    "municipio": "San Cristóbal de La Laguna",
-    "artista": "Los Balboa Boys",
-    "fuente": "Fiestas De Bajamar (Facebook) — Brindis de Nochebuena",
-    "fuente_url": "https://www.facebook.com/FiestasDeBajamar/posts/pfbid02pFD2vMFyLfinCwvP4SVvUCn2ZgfDXqJ4rTaJpvEfmvG64pnECvYzQLWrSRcmycvjl",
-    "formato": "Brindis de Nochebuena",
-    "fecha_detectada": "2026-12-21T18:34:40Z",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "12:00",
-    "lugar": "Plaza del Charco",
-    "municipio": "Puerto de la Cruz",
-    "artista": "Insomnia, Christmas Rock, The Boys Machine, DJ Danny Méndez",
-    "fuente": "Ayuntamiento de Puerto de la Cruz (cartel Navidad en Puerto de la Cruz)",
-    "fuente_url": "https://www.puertodelacruz.es/sitecontent/uploads/2020/12/WhatsApp-Image-2026-12-21-at-13.54.27.jpeg",
-    "formato": "Navidad en Puerto de la Cruz",
-    "fecha_detectada": "2026-12-22T11:18:38Z",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-23T08:08:35Z"
   },
   {
     "fecha": "2026-12-24",
@@ -1355,7 +1367,10 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma",
-    "FechaEditado": "2026-12-24T11:20:44Z"
+    "FechaEditado": "2026-12-24T11:20:44Z",
+    "cambios": [
+      "orquesta_add"
+    ]
   },
   {
     "fecha": "2026-12-24",
@@ -1416,6 +1431,19 @@
   {
     "fecha": "2026-12-24",
     "hora": "23:30",
+    "lugar": "Chiringuito de la Comisión de Fiestas, Icod el Alto",
+    "municipio": "Los Realejos",
+    "artista": "no indicado (dudoso)",
+    "fuente": "Comisión de Fiestas 2027 Icod el Alto (Facebook)",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid03BNjDPcQrNMzni6qHTVGeixbLz991UpwDwzakULmQBAQva2YXyTTiWFCNDtFS79ql&id=100064388273353",
+    "formato": "Fiesta de Navidad",
+    "fecha_detectada": "2026-12-23T18:20:25Z",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "23:30",
     "lugar": "Plaza Andrés de Lorenzo Cáceres",
     "municipio": "Icod de los Vinos",
     "artista": "Corinto Band, Adam Lorr, DJ July Hdez",
@@ -1439,20 +1467,10 @@
     "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-20T18:38:18Z"
-  },
-  {
-    "fecha": "2026-12-24",
-    "hora": "23:30",
-    "lugar": "Chiringuito de la Comisión de Fiestas, Icod el Alto",
-    "municipio": "Los Realejos",
-    "artista": "no indicado (dudoso)",
-    "fuente": "Comisión de Fiestas 2027 Icod el Alto (Facebook)",
-    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid03BNjDPcQrNMzni6qHTVGeixbLz991UpwDwzakULmQBAQva2YXyTTiWFCNDtFS79ql&id=100064388273353",
-    "formato": "Fiesta de Navidad",
-    "fecha_detectada": "2026-12-23T18:20:25Z",
-    "estado": "activa",
-    "isla": "Tenerife"
+    "FechaEditado": "2026-12-20T18:38:18Z",
+    "cambios": [
+      "hora"
+    ]
   },
   {
     "fecha": "2026-12-25",
@@ -1499,19 +1517,6 @@
   {
     "fecha": "2026-12-26",
     "hora": "17:00",
-    "lugar": "Plaza Grande",
-    "municipio": "Santa María de Guía de Gran Canaria",
-    "artista": "Armonía Show, Star Music, Son Aldea, DJ Promaster, Una Más, Pedro Afonso, DJ Estro",
-    "fuente": "Ayuntamiento de Santa María de Guía — Instagram",
-    "fuente_url": "https://www.instagram.com/p/DhSwAc2jffC/",
-    "formato": "Recréate en Guía",
-    "fecha_detectada": "2026-12-24T12:39:55Z",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-26",
-    "hora": "17:00",
     "lugar": "C.S.C. de Tao",
     "municipio": "Teguise",
     "artista": "DJ CHK",
@@ -1524,17 +1529,16 @@
   },
   {
     "fecha": "2026-12-26",
-    "hora": "19:00",
-    "lugar": "Recinto Ferial, Cruce de Arinaga",
-    "municipio": "Agüimes",
-    "artista": "DJ Ulises Acosta, El Combo Dominicano, Los Salvapantallas, Los 600, Señor Natilla, Paco Sánchez DJ, Pedro Quintana",
-    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
-    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
+    "hora": "17:00",
+    "lugar": "Plaza Grande",
+    "municipio": "Santa María de Guía de Gran Canaria",
+    "artista": "Armonía Show, Star Music, Son Aldea, DJ Promaster, Una Más, Pedro Afonso, DJ Estro",
+    "fuente": "Ayuntamiento de Santa María de Guía — Instagram",
+    "fuente_url": "https://www.instagram.com/p/DhSwAc2jffC/",
+    "formato": "Recréate en Guía",
+    "fecha_detectada": "2026-12-24T12:39:55Z",
     "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "isla": "Gran Canaria"
   },
   {
     "fecha": "2026-12-26",
@@ -1549,6 +1553,20 @@
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "19:00",
+    "lugar": "Recinto Ferial, Cruce de Arinaga",
+    "municipio": "Agüimes",
+    "artista": "DJ Ulises Acosta, El Combo Dominicano, Los Salvapantallas, Los 600, Señor Natilla, Paco Sánchez DJ, Pedro Quintana",
+    "fuente": "Canarias Fiestas — Agüimes, Navidad 2026",
+    "fuente_url": "https://www.canariasfiestas.es/2026/12/09/aguimes-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-26",
@@ -1568,20 +1586,6 @@
   {
     "fecha": "2026-12-26",
     "hora": "20:00",
-    "lugar": "Plaza del Llano, Alcalá",
-    "municipio": "Guía de Isora",
-    "artista": "Sabrosa, Nueva Línea",
-    "fuente": "Ayuntamiento de Guía de Isora",
-    "fuente_url": "http://Lagenda.org/programacion/navidad-en-guia-de-isora-2026-2027-tenerife-diciembre-enero-44957",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T00:49:28Z"
-  },
-  {
-    "fecha": "2026-12-26",
-    "hora": "20:00",
     "lugar": "Plaza del Amparo",
     "municipio": "Icod de los Vinos",
     "artista": "Generación Zero, Volcánicos, DJ Chris G",
@@ -1595,17 +1599,20 @@
   },
   {
     "fecha": "2026-12-26",
-    "hora": "20:30",
-    "lugar": "Trasera del Cabildo Insular",
-    "municipio": "Santa Cruz de La Palma",
-    "artista": "LaSeka, Family Soul Band, Chicas del Klan",
-    "fuente": "Ayuntamiento de Santa Cruz de La Palma",
-    "fuente_url": "https://www.instagram.com/p/Dg9-sYwoEdG/",
-    "formato": "publicación Instagram",
-    "fecha_detectada": "2026-12-17",
+    "hora": "20:00",
+    "lugar": "Plaza del Llano, Alcalá",
+    "municipio": "Guía de Isora",
+    "artista": "Sabrosa, Nueva Línea",
+    "fuente": "Ayuntamiento de Guía de Isora",
+    "fuente_url": "http://Lagenda.org/programacion/navidad-en-guia-de-isora-2026-2027-tenerife-diciembre-enero-44957",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-08",
     "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-17T00:00:00Z"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-24T00:49:28Z",
+    "cambios": [
+      "orquesta_add"
+    ]
   },
   {
     "fecha": "2026-12-26",
@@ -1622,17 +1629,17 @@
   },
   {
     "fecha": "2026-12-26",
-    "hora": "21:00",
-    "lugar": "Plaza de San Roque",
-    "municipio": "Firgas",
-    "artista": "5bertura, Aseres, La Leyenda, DJ Alessio García",
-    "fuente": "Ayuntamiento Villa de Firgas — Facebook",
-    "fuente_url": "https://www.facebook.com/VilladeFirgas/posts/pfbid0kMFiEitdeqy9VPD2iUcsFwkAGNPAYQzrBevwCDU2FACgokErmTLQxzJJ5eWR3yKel",
-    "formato": "Precampanadas",
-    "fecha_detectada": "2026-12-10",
+    "hora": "20:30",
+    "lugar": "Trasera del Cabildo Insular",
+    "municipio": "Santa Cruz de La Palma",
+    "artista": "LaSeka, Family Soul Band, Chicas del Klan",
+    "fuente": "Ayuntamiento de Santa Cruz de La Palma",
+    "fuente_url": "https://www.instagram.com/p/Dg9-sYwoEdG/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-17",
     "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-24T12:39:55Z"
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-17T00:00:00Z"
   },
   {
     "fecha": "2026-12-26",
@@ -1651,6 +1658,26 @@
   {
     "fecha": "2026-12-26",
     "hora": "21:00",
+    "lugar": "Plaza de San Roque",
+    "municipio": "Firgas",
+    "artista": "5bertura, Aseres, La Leyenda, DJ Alessio García",
+    "fuente": "Ayuntamiento Villa de Firgas — Facebook",
+    "fuente_url": "https://www.facebook.com/VilladeFirgas/posts/pfbid0kMFiEitdeqy9VPD2iUcsFwkAGNPAYQzrBevwCDU2FACgokErmTLQxzJJ5eWR3yKel",
+    "formato": "Precampanadas",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-24T12:39:55Z",
+    "cambios": [
+      "orquestas",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "21:00",
     "lugar": "Plaza de Tifariti",
     "municipio": "Valsequillo de Gran Canaria",
     "artista": "Los Coquillos, Armonía Show, Yoni y Aya, DJ Miguelito Peñate",
@@ -1660,7 +1687,13 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-24T12:39:55Z"
+    "FechaEditado": "2026-12-24T12:39:55Z",
+    "cambios": [
+      "orquesta_add",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
   },
   {
     "fecha": "2026-12-26",
@@ -1743,21 +1776,10 @@
     "fecha_detectada": "2026-12-19T08:22:23Z",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-20T18:38:18Z"
-  },
-  {
-    "fecha": "2026-12-29",
-    "hora": "18:00",
-    "lugar": "Recinto Ferial",
-    "municipio": "Puerto del Rosario",
-    "artista": "Teresa Negrín, Guarapo de la Gomera, Jacomar",
-    "fuente": "CanariasFiestas",
-    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Fuerteventura",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "FechaEditado": "2026-12-20T18:38:18Z",
+    "cambios": [
+      "hora"
+    ]
   },
   {
     "fecha": "2026-12-29",
@@ -1772,6 +1794,20 @@
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-29",
+    "hora": "18:00",
+    "lugar": "Recinto Ferial",
+    "municipio": "Puerto del Rosario",
+    "artista": "Teresa Negrín, Guarapo de la Gomera, Jacomar",
+    "fuente": "CanariasFiestas",
+    "fuente_url": "https://www.canariasfiestas.es/2026/11/25/puerto-del-rosario-navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Fuerteventura",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-30",
@@ -1804,19 +1840,6 @@
   {
     "fecha": "2026-12-30",
     "hora": "18:00",
-    "lugar": "Plaza Los Andenes",
-    "municipio": "La Laguna",
-    "artista": "David Pérez",
-    "fuente": "",
-    "fuente_url": "",
-    "formato": "Pre Fin De Año",
-    "fecha_detectada": "2026-12-16",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-30",
-    "hora": "18:00",
     "lugar": "Club Municipal de Mayores",
     "municipio": "Santa Brígida",
     "artista": "Demelza y Raúl",
@@ -1827,6 +1850,19 @@
     "estado": "activa",
     "isla": "Gran Canaria",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-30",
+    "hora": "18:00",
+    "lugar": "Plaza Los Andenes",
+    "municipio": "La Laguna",
+    "artista": "David Pérez",
+    "fuente": "",
+    "fuente_url": "",
+    "formato": "Pre Fin De Año",
+    "fecha_detectada": "2026-12-16",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-30",
@@ -1845,6 +1881,20 @@
   {
     "fecha": "2026-12-30",
     "hora": "20:00",
+    "lugar": "Carpa Municipal, La Villa",
+    "municipio": "Teguise",
+    "artista": "Kiddo, DJ Enygma, DJ Javi Fajardo, DJ Diego Díaz",
+    "fuente": "Juventud Lanzarote — Campanadas Juveniles 2026 (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/DgyAwFrtV2A/",
+    "formato": "campanadas juveniles",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-30",
+    "hora": "20:00",
     "lugar": "Plaza del Centro Comercial Punta Larga",
     "municipio": "Candelaria",
     "artista": "Gaita Venezolana Capillao en Gaitas, Luis Deseda",
@@ -1857,18 +1907,48 @@
     "FechaEditado": "2026-12-11T00:00:00Z"
   },
   {
-    "fecha": "2026-12-30",
-    "hora": "20:00",
-    "lugar": "Carpa Municipal, La Villa",
-    "municipio": "Teguise",
-    "artista": "Kiddo, DJ Enygma, DJ Javi Fajardo, DJ Diego Díaz",
-    "fuente": "Juventud Lanzarote — Campanadas Juveniles 2026 (Instagram)",
-    "fuente_url": "https://www.instagram.com/p/DgyAwFrtV2A/",
-    "formato": "campanadas juveniles",
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Calle León y Castillo",
+    "municipio": "Arucas",
+    "artista": "DJ Ake",
+    "fuente": "Radio MasPalomas — Programa Navidad Arucas 2026",
+    "fuente_url": "https://www.radiomaspalomas.es/eventos/programa-navidad-arucas-2026/3938.html",
+    "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
-    "isla": "Lanzarote",
+    "isla": "Gran Canaria",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Carpa de la Plaza de Montserrat",
+    "municipio": "San Andrés y Sauces",
+    "artista": "Grupo Libertad, DJ July García",
+    "fuente": "Ayuntamiento de San Andrés y Sauces",
+    "fuente_url": "https://islas24.info/es/agenda/fiestas-y-romerias/la-palma",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-21T18:34:40Z",
+    "cambios": [
+      "dia"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Castillo del Romeral",
+    "municipio": "San Bartolomé de Tirajana",
+    "artista": "Yet Garbey, Star Music, DJ Aroy",
+    "fuente": "Sbt LaAgenda (Facebook) — Fiesta Año Nuevo 2027",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wEvWc2TcPovo5R1pfET3awXZfzATA2FGnfjAWQavfA47AwkVtVrAGTwh3xfCArtal&id=61569548400404",
+    "formato": "Fiesta de Fin de Año",
+    "fecha_detectada": "2026-12-21T18:34:40Z",
+    "estado": "activa",
+    "isla": "Gran Canaria"
   },
   {
     "fecha": "2026-12-31",
@@ -1882,6 +1962,20 @@
     "fecha_detectada": "2026-12-18",
     "estado": "activa",
     "isla": "La Gomera",
+    "FechaEditado": "2026-12-18T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza Virrey de Manila",
+    "municipio": "Valverde",
+    "artista": "Herreños Boys, Primera Marcha, Ritmo Latino",
+    "fuente": "Ayuntamiento de Valverde — Programa Navidad 2026-2027 (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/DhDTWsdtGTp/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-18",
+    "estado": "activa",
+    "isla": "El Hierro",
     "FechaEditado": "2026-12-18T00:00:00Z"
   },
   {
@@ -1901,20 +1995,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:00",
-    "lugar": "Calle León y Castillo",
-    "municipio": "Arucas",
-    "artista": "DJ Ake",
-    "fuente": "Radio MasPalomas — Programa Navidad Arucas 2026",
-    "fuente_url": "https://www.radiomaspalomas.es/eventos/programa-navidad-arucas-2026/3938.html",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
     "lugar": "Plaza de San Juan",
     "municipio": "Arucas",
     "artista": "El Combo Dominicano, DJ Promaster",
@@ -1929,30 +2009,19 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:00",
-    "lugar": "Plaza de Valle de Guerra",
-    "municipio": "La Laguna",
-    "artista": "KDTS, Columbia, Kevin Ramos, Dámaso León, Eny Lacombe",
-    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
-    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
-    "formato": "cartel Navidad",
-    "fecha_detectada": "2026-12-16",
+    "lugar": "Plaza de San Marcos",
+    "municipio": "Tegueste",
+    "artista": "Atenia, DJ Aitor Llanera, DJ Chaqui, DJ Marcel González",
+    "fuente": "Ayuntamiento de Tegueste",
+    "fuente_url": "https://www.tegueste.es/wp-content/uploads/2026/11/PROGRAMA-DE-NAVIDAD-2026_of-1.pdf",
+    "formato": "PDF programa Navidad",
+    "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-16T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Plaza de la Iglesia, Tejina",
-    "municipio": "La Laguna",
-    "artista": "Caracas Latín Brothers, DJ Wimmer",
-    "fuente": "La Voz de Canarias — Fiesta Fin de Año Tejina, Comisión de Fiestas San Bartolomé 2027",
-    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
-    "formato": "Fin de Año",
-    "fecha_detectada": "2026-12-19T08:22:23Z",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-19T08:31:24Z"
+    "FechaEditado": "2026-12-23T19:26:16Z",
+    "cambios": [
+      "orquesta_add"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -1971,71 +2040,16 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:00",
-    "lugar": "Carpa de la Plaza de Montserrat",
-    "municipio": "San Andrés y Sauces",
-    "artista": "Grupo Libertad, DJ July García",
-    "fuente": "Ayuntamiento de San Andrés y Sauces",
-    "fuente_url": "https://islas24.info/es/agenda/fiestas-y-romerias/la-palma",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-21T18:34:40Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Castillo del Romeral",
-    "municipio": "San Bartolomé de Tirajana",
-    "artista": "Yet Garbey, Star Music, DJ Aroy",
-    "fuente": "Sbt LaAgenda (Facebook) — Fiesta Año Nuevo 2027",
-    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wEvWc2TcPovo5R1pfET3awXZfzATA2FGnfjAWQavfA47AwkVtVrAGTwh3xfCArtal&id=61569548400404",
-    "formato": "Fiesta de Fin de Año",
-    "fecha_detectada": "2026-12-21T18:34:40Z",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Plaza de San Marcos",
-    "municipio": "Tegueste",
-    "artista": "Atenia, DJ Aitor Llanera, DJ Chaqui, DJ Marcel González",
-    "fuente": "Ayuntamiento de Tegueste",
-    "fuente_url": "https://www.tegueste.es/wp-content/uploads/2026/11/PROGRAMA-DE-NAVIDAD-2026_of-1.pdf",
-    "formato": "PDF programa Navidad",
-    "fecha_detectada": "2026-12-08",
+    "lugar": "Plaza de Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "KDTS, Columbia, Kevin Ramos, Dámaso León, Eny Lacombe",
+    "fuente": "Romería Valle de Guerra 2027 (Instagram, cartel Navidad Valle de Guerra)",
+    "fuente_url": "https://www.instagram.com/p/DguLiIdgVoB/",
+    "formato": "cartel Navidad",
+    "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-23T19:26:16Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Plaza Virrey de Manila",
-    "municipio": "Valverde",
-    "artista": "Herreños Boys, Primera Marcha, Ritmo Latino",
-    "fuente": "Ayuntamiento de Valverde — Programa Navidad 2026-2027 (Instagram)",
-    "fuente_url": "https://www.instagram.com/p/DhDTWsdtGTp/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-18",
-    "estado": "activa",
-    "isla": "El Hierro",
-    "FechaEditado": "2026-12-18T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Plaza del Charco",
-    "municipio": "Puerto de la Cruz",
-    "artista": "Tejina, Swing Latino, Teymar",
-    "fuente": "Ayuntamiento de Puerto de la Cruz",
-    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T18:07:12Z"
+    "FechaEditado": "2026-12-16T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2049,7 +2063,44 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-25T14:05:04Z"
+    "FechaEditado": "2026-12-25T14:05:04Z",
+    "cambios": [
+      "orquesta_add"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza de la Iglesia, Tejina",
+    "municipio": "La Laguna",
+    "artista": "Caracas Latín Brothers, DJ Wimmer",
+    "fuente": "La Voz de Canarias — Fiesta Fin de Año Tejina, Comisión de Fiestas San Bartolomé 2027",
+    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-19T08:22:23Z",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-19T08:31:24Z",
+    "cambios": [
+      "dia"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:00",
+    "lugar": "Plaza del Charco",
+    "municipio": "Puerto de la Cruz",
+    "artista": "Tejina, Swing Latino, Teymar",
+    "fuente": "Ayuntamiento de Puerto de la Cruz",
+    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-24T18:07:12Z",
+    "cambios": [
+      "orquesta_rem"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -2057,20 +2108,6 @@
     "lugar": "Plaza Dr. Pedro Betancor León",
     "municipio": "Mogán",
     "artista": "Yoni y Aya, Una Más",
-    "fuente": "Local Guide Gran Canaria — Fin de año Gran Canaria 2026-2027",
-    "fuente_url": "https://localguidegrancanaria.com/fin-de-ano-gran-canaria/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:10",
-    "lugar": "Plaza Sarmiento y Coto",
-    "municipio": "Mogán",
-    "artista": "Una Más, Aquarela, DJ Promaster",
     "fuente": "Local Guide Gran Canaria — Fin de año Gran Canaria 2026-2027",
     "fuente_url": "https://localguidegrancanaria.com/fin-de-ano-gran-canaria/",
     "formato": "programa Navidad",
@@ -2095,16 +2132,30 @@
   },
   {
     "fecha": "2026-12-31",
-    "hora": "00:30",
-    "lugar": "Plaza Pérez Galdós",
+    "hora": "00:10",
+    "lugar": "Plaza Sarmiento y Coto",
     "municipio": "Mogán",
-    "artista": "La Leyenda, DJ Aroa, DJ Airsho Ortega",
+    "artista": "Una Más, Aquarela, DJ Promaster",
     "fuente": "Local Guide Gran Canaria — Fin de año Gran Canaria 2026-2027",
     "fuente_url": "https://localguidegrancanaria.com/fin-de-ano-gran-canaria/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:30",
+    "lugar": "Carpa Municipal, La Villa",
+    "municipio": "Teguise",
+    "artista": "Banda Nueva, Dani Valiente y su Orquesta, Mambo con Fuego",
+    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
+    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -2124,29 +2175,32 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:30",
-    "lugar": "Carpa Municipal, La Villa",
-    "municipio": "Teguise",
-    "artista": "Banda Nueva, Dani Valiente y su Orquesta, Mambo con Fuego",
-    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
-    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
+    "lugar": "Plaza Andrés de Lorenzo Cáceres",
+    "municipio": "Icod de los Vinos",
+    "artista": "Sabrosa, Teymar, DJ Renzo El Selector, DJ Josu Carmenatis",
+    "fuente": "Ayuntamiento de Icod de los Vinos (Facebook) — programa Navidad, Gran Fiesta de Año Nuevo",
+    "fuente_url": "https://www.facebook.com/ayuntamientoicoddelosvinos/posts/pfbid02hpN2HW2zXXPG7RYTWvAwhdn77faT2fFHRqsAuYVuiU849XkRkM8SVzGhVUYSD9KCl",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-18",
     "estado": "activa",
-    "isla": "Lanzarote",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-24T16:33:09Z",
+    "cambios": [
+      "dia"
+    ]
   },
   {
     "fecha": "2026-12-31",
     "hora": "00:30",
-    "lugar": "Plaza del Muelle, La Graciosa",
-    "municipio": "Teguise",
-    "artista": "DJ Ludo, Finito Pero Apretao",
-    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
-    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
+    "lugar": "Plaza Pérez Galdós",
+    "municipio": "Mogán",
+    "artista": "La Leyenda, DJ Aroa, DJ Airsho Ortega",
+    "fuente": "Local Guide Gran Canaria — Fin de año Gran Canaria 2026-2027",
+    "fuente_url": "https://localguidegrancanaria.com/fin-de-ano-gran-canaria/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
-    "isla": "Lanzarote",
+    "isla": "Gran Canaria",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -2166,20 +2220,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "00:30",
-    "lugar": "Plaza Andrés de Lorenzo Cáceres",
-    "municipio": "Icod de los Vinos",
-    "artista": "Sabrosa, Teymar, DJ Renzo El Selector, DJ Josu Carmenatis",
-    "fuente": "Ayuntamiento de Icod de los Vinos (Facebook) — programa Navidad, Gran Fiesta de Año Nuevo",
-    "fuente_url": "https://www.facebook.com/ayuntamientoicoddelosvinos/posts/pfbid02hpN2HW2zXXPG7RYTWvAwhdn77faT2fFHRqsAuYVuiU849XkRkM8SVzGhVUYSD9KCl",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-18",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T16:33:09Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:30",
     "lugar": "Plaza de la Paz",
     "municipio": "Puerto del Rosario",
     "artista": "DJ Alesutro, Kalibre, Nklave",
@@ -2189,7 +2229,24 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Fuerteventura",
-    "FechaEditado": "2026-12-24T16:33:09Z"
+    "FechaEditado": "2026-12-24T16:33:09Z",
+    "cambios": [
+      "dia"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "00:30",
+    "lugar": "Plaza del Muelle, La Graciosa",
+    "municipio": "Teguise",
+    "artista": "DJ Ludo, Finito Pero Apretao",
+    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
+    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2264,6 +2321,34 @@
   {
     "fecha": "2026-12-31",
     "hora": "12:00",
+    "lugar": "Av. de las Playas, Puerto del Carmen",
+    "municipio": "Tías",
+    "artista": "DJ Ángel Pérez, Malpeis, Macaronesia, The Papas and the Mojo",
+    "fuente": "Cooltura Lanzarote — Programa de Navidad en Tías 2026-2027",
+    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-la-navidad-en-tias-con-musica-artesania-y-fiesta-de-fin-de-ano-frente-al",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "12:00",
+    "lugar": "Plaza Grande",
+    "municipio": "Santa María de Guía de Gran Canaria",
+    "artista": "Los Lola, Aithamy DJ, Swing del Mambo, Calle Obispo, La Factoría del Swing, Línea DJ",
+    "fuente": "Qué hacer en Las Palmas — Nochevieja 2026 en Gran Canaria",
+    "fuente_url": "https://quehacerenlaspalmas.com/fiestas/nochevieja-gran-canaria",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "12:00",
     "lugar": "Plaza de Las Palmas",
     "municipio": "Arrecife",
     "artista": "Parranda Aviento, DJ Lute, Kilombo Improvisado, DJ Ale Ossorio, Mambo con Fuego, DJ Javi Fajardo",
@@ -2278,16 +2363,16 @@
   {
     "fecha": "2026-12-31",
     "hora": "12:00",
-    "lugar": "Recova Municipal",
-    "municipio": "Arrecife",
-    "artista": "Sentimiento con Arte, DJ Javi Sánchez, Entre Hermanos, Dani Valiente",
-    "fuente": "Cooltura Lanzarote — Programa Navidad Arrecife 2026",
-    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-navidad-de-arrecife-con-conciertos-en-la-recova-y-la-plaza-de-las-palmas",
-    "formato": "Nochevieja",
-    "fecha_detectada": "2026-12-15",
+    "lugar": "Plaza de San Gregorio",
+    "municipio": "Telde",
+    "artista": "Los 600, Tataband, Los Salvapantallas, Banda de Agaete, DJ Cholo",
+    "fuente": "Qué hacer en Las Palmas — Nochevieja 2026 en Gran Canaria",
+    "fuente_url": "https://quehacerenlaspalmas.com/fiestas/nochevieja-gran-canaria",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
     "estado": "activa",
-    "isla": "Lanzarote",
-    "FechaEditado": "2026-12-15T00:00:00Z"
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2320,48 +2405,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "12:00",
-    "lugar": "Plaza Grande",
-    "municipio": "Santa María de Guía de Gran Canaria",
-    "artista": "Los Lola, Aithamy DJ, Swing del Mambo, Calle Obispo, La Factoría del Swing, Línea DJ",
-    "fuente": "Qué hacer en Las Palmas — Nochevieja 2026 en Gran Canaria",
-    "fuente_url": "https://quehacerenlaspalmas.com/fiestas/nochevieja-gran-canaria",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "12:00",
-    "lugar": "Plaza de San Gregorio",
-    "municipio": "Telde",
-    "artista": "Los 600, Tataband, Los Salvapantallas, Banda de Agaete, DJ Cholo",
-    "fuente": "Qué hacer en Las Palmas — Nochevieja 2026 en Gran Canaria",
-    "fuente_url": "https://quehacerenlaspalmas.com/fiestas/nochevieja-gran-canaria",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "12:00",
-    "lugar": "Av. de las Playas, Puerto del Carmen",
-    "municipio": "Tías",
-    "artista": "DJ Ángel Pérez, Malpeis, Macaronesia, The Papas and the Mojo",
-    "fuente": "Cooltura Lanzarote — Programa de Navidad en Tías 2026-2027",
-    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-la-navidad-en-tias-con-musica-artesania-y-fiesta-de-fin-de-ano-frente-al",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Lanzarote",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "12:00",
     "lugar": "Plaza de la Constitución",
     "municipio": "Vallehermoso",
     "artista": "Tentación Gomera, José Manuel Jiménez",
@@ -2371,7 +2414,24 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-24T16:40:44Z"
+    "FechaEditado": "2026-12-24T16:40:44Z",
+    "cambios": [
+      "tipo"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "12:00",
+    "lugar": "Recova Municipal",
+    "municipio": "Arrecife",
+    "artista": "Sentimiento con Arte, DJ Javi Sánchez, Entre Hermanos, Dani Valiente",
+    "fuente": "Cooltura Lanzarote — Programa Navidad Arrecife 2026",
+    "fuente_url": "https://coolturalanzarote.com/articles/programa-completo-de-navidad-de-arrecife-con-conciertos-en-la-recova-y-la-plaza-de-las-palmas",
+    "formato": "Nochevieja",
+    "fecha_detectada": "2026-12-15",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-15T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2569,19 +2629,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "18:00",
-    "lugar": "Tunte",
-    "municipio": "San Bartolomé de Tirajana",
-    "artista": "DJ Music, Acuarela",
-    "fuente": "Sbt LaAgenda (Facebook) — Fiesta Año Nuevo 2027",
-    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wEvWc2TcPovo5R1pfET3awXZfzATA2FGnfjAWQavfA47AwkVtVrAGTwh3xfCArtal&id=61569548400404",
-    "formato": "Fiesta de Fin de Año",
-    "fecha_detectada": "2026-12-21T18:34:40Z",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "18:00",
     "lugar": "Plaza del Charco",
     "municipio": "Puerto de la Cruz",
     "artista": "Malibú Band",
@@ -2591,6 +2638,19 @@
     "fecha_detectada": "2026-12-24T18:07:12Z",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "18:00",
+    "lugar": "Tunte",
+    "municipio": "San Bartolomé de Tirajana",
+    "artista": "DJ Music, Acuarela",
+    "fuente": "Sbt LaAgenda (Facebook) — Fiesta Año Nuevo 2027",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wEvWc2TcPovo5R1pfET3awXZfzATA2FGnfjAWQavfA47AwkVtVrAGTwh3xfCArtal&id=61569548400404",
+    "formato": "Fiesta de Fin de Año",
+    "fecha_detectada": "2026-12-21T18:34:40Z",
+    "estado": "activa",
+    "isla": "Gran Canaria"
   },
   {
     "fecha": "2026-12-31",
@@ -2658,7 +2718,13 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-22T17:17:48Z"
+    "FechaEditado": "2026-12-22T17:17:48Z",
+    "cambios": [
+      "orquestas",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -2672,21 +2738,23 @@
     "fecha_detectada": "2026-12-17",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T16:44:50Z"
+    "FechaEditado": "2026-12-24T16:44:50Z",
+    "cambios": [
+      "orquestas"
+    ]
   },
   {
     "fecha": "2026-12-31",
     "hora": "22:00",
-    "lugar": "Plaza de El Médano",
-    "municipio": "Granadilla de Abona",
-    "artista": "Ideales, Maracaibo, Pasión Gomera, Tropin, DJ Javi Plasencia",
-    "fuente": "Ayuntamiento de Granadilla de Abona",
-    "fuente_url": "https://www.facebook.com/aytogranadilladeabona/posts/pfbid028QCg5agUHS5Nh2N9euB4DUk6Cs6BEhVdVKj3ZeFVzoTKiCc8QyFoE3tUX4PyCyGhl",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
+    "lugar": "Los Llanos de Aridane",
+    "municipio": "Los Llanos de Aridane",
+    "artista": "Libertad",
+    "fuente": "Verbenas Canarias (Facebook), cartel Grupo Libertad",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid022HHEiG4ekR9BYbGMwZyAzh2TvuKELqJJEbMc2RHo28GbsdvRQYPDWdSwDAM9LRWQl&id=61571901525201",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-23T18:20:25Z",
     "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-08T00:00:00Z"
+    "isla": "La Palma"
   },
   {
     "fecha": "2026-12-31",
@@ -2705,6 +2773,20 @@
   {
     "fecha": "2026-12-31",
     "hora": "22:00",
+    "lugar": "Plaza de El Médano",
+    "municipio": "Granadilla de Abona",
+    "artista": "Ideales, Maracaibo, Pasión Gomera, Tropin, DJ Javi Plasencia",
+    "fuente": "Ayuntamiento de Granadilla de Abona",
+    "fuente_url": "https://www.facebook.com/aytogranadilladeabona/posts/pfbid028QCg5agUHS5Nh2N9euB4DUk6Cs6BEhVdVKj3ZeFVzoTKiCc8QyFoE3tUX4PyCyGhl",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-08T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "22:00",
     "lugar": "Plaza de La Candelaria",
     "municipio": "Santa Cruz de Tenerife",
     "artista": "Pepe Benavente, Saoco, Corinto Band, Maracaibo, Dorada Band, DJ Wes, Tay de León, DJ Kike Álvarez",
@@ -2714,20 +2796,26 @@
     "fecha_detectada": "2026-12-14",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-23T15:10:28Z"
+    "FechaEditado": "2026-12-23T15:10:28Z",
+    "cambios": [
+      "orquesta_add",
+      "tipo",
+      "fuente"
+    ]
   },
   {
     "fecha": "2026-12-31",
-    "hora": "22:00",
-    "lugar": "Los Llanos de Aridane",
-    "municipio": "Los Llanos de Aridane",
-    "artista": "Libertad",
-    "fuente": "Verbenas Canarias (Facebook), cartel Grupo Libertad",
-    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid022HHEiG4ekR9BYbGMwZyAzh2TvuKELqJJEbMc2RHo28GbsdvRQYPDWdSwDAM9LRWQl&id=61571901525201",
-    "formato": "Fin de Año",
-    "fecha_detectada": "2026-12-23T18:20:25Z",
+    "hora": "22:30",
+    "lugar": "Plaza de la Constitución",
+    "municipio": "San Miguel de Abona",
+    "artista": "Fernando Martín, Pasión Gomera, Nueva Ilusión",
+    "fuente": "Ayuntamiento de San Miguel de Abona",
+    "fuente_url": "https://www.sanmigueldeabona.es/2026/12/14/san-miguel-de-abona-prepara-una-gran-fiesta-de-fin-de-ano-para-dar-la-bienvenida-a-2027/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-14",
     "estado": "activa",
-    "isla": "La Palma"
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-14T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2745,17 +2833,103 @@
   },
   {
     "fecha": "2026-12-31",
-    "hora": "22:30",
-    "lugar": "Plaza de la Constitución",
-    "municipio": "San Miguel de Abona",
-    "artista": "Fernando Martín, Pasión Gomera, Nueva Ilusión",
-    "fuente": "Ayuntamiento de San Miguel de Abona",
-    "fuente_url": "https://www.sanmigueldeabona.es/2026/12/14/san-miguel-de-abona-prepara-una-gran-fiesta-de-fin-de-ano-para-dar-la-bienvenida-a-2027/",
+    "hora": "23:00",
+    "lugar": "Cancha de Punta Mujeres",
+    "municipio": "Haría",
+    "artista": "Los Conejeros, Swing del Norte",
+    "fuente": "Cooltura Lanzarote — Programa de Navidad de Haría 2026-2027",
+    "fuente_url": "https://coolturalanzarote.com/articles/haria-llena-sus-pueblos-de-navidad-con-un-programa-que-acabara-malabharia",
     "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-14",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Centro Cultural de Los Canarios",
+    "municipio": "Fuencaliente de La Palma",
+    "artista": "Calle 3",
+    "fuente": "Ayuntamiento de Fuencaliente (programa Navidad)",
+    "fuente_url": "https://www.mundolapalma.es/2026/12/fuencaliente-presenta-programa-navidad-2026-2027.html",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-17",
+    "estado": "activa",
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-17T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Comunidad Cuatro Caminos",
+    "municipio": "Puntagorda",
+    "artista": "Son Sabor, Leonardo Lires",
+    "fuente": "Ayuntamiento de Puntagorda",
+    "fuente_url": "https://lapalmaisland.com/fiestas-y-eventos/programa-navidad-2026-en-puntagorda/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza Domingo Cubas, San Matías",
+    "municipio": "La Laguna",
+    "artista": "Calle, Sonora Olympia, DJ Pacheco",
+    "fuente": "Cartel Fin de Año San Matías — Asociación Vecinal La Montaña de San Matías / Ayuntamiento de La Laguna (enviado por Ángel)",
+    "fuente_url": "",
+    "formato": "cartel",
+    "fecha_detectada": "2026-12-16",
     "estado": "activa",
     "isla": "Tenerife",
-    "FechaEditado": "2026-12-14T00:00:00Z"
+    "FechaEditado": "2026-12-23T16:34:46Z",
+    "cambios": [
+      "orquesta_rem"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza San Fernando",
+    "municipio": "San Bartolomé de Tirajana",
+    "artista": "DJ Toni Bob, Sr Ratilla, DJ Sammyto, Yet Garbey, Óscar Martínez DJ",
+    "fuente": "Sbt LaAgenda (Facebook) — Fiesta Año Nuevo 2027",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wEvWc2TcPovo5R1pfET3awXZfzATA2FGnfjAWQavfA47AwkVtVrAGTwh3xfCArtal&id=61569548400404",
+    "formato": "Fiesta de Fin de Año",
+    "fecha_detectada": "2026-12-21T18:34:40Z",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza de Los Abrigos",
+    "municipio": "Granadilla de Abona",
+    "artista": "Nueva Ilusión, Fernandito",
+    "fuente": "Ayuntamiento de Granadilla de Abona",
+    "fuente_url": "http://Lagenda.org/programacion/navidad-en-granadilla-2026-2027-tenerife-programa-festivo-diciembre-enero-44930",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-08T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza de San Juan Degollado",
+    "municipio": "Arafo",
+    "artista": "Revelación, Nueva Línea, Dorada Band, Acapulco",
+    "fuente": "Ayuntamiento de Arafo",
+    "fuente_url": "https://www.teneriffa-news.com/es/agenda/agenda-tenerife/fiesta-nochevieja-plaza-san-juan",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-08T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -2788,16 +2962,62 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:00",
-    "lugar": "Plaza de San Juan Degollado",
-    "municipio": "Arafo",
-    "artista": "Revelación, Nueva Línea, Dorada Band, Acapulco",
-    "fuente": "Ayuntamiento de Arafo",
-    "fuente_url": "https://www.teneriffa-news.com/es/agenda/agenda-tenerife/fiesta-nochevieja-plaza-san-juan",
+    "lugar": "Plaza de los Leones, La Villa",
+    "municipio": "Teguise",
+    "artista": "Sintonía Show",
+    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
+    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza del Cristo",
+    "municipio": "Tacoronte",
+    "artista": "Acapulco, Victoria Escudero, Caracas Latín Brothers, DJ Renzo El Selector",
+    "fuente": "Ayuntamiento de Tacoronte — Programa de Navidad y Reyes 2026-2027",
+    "fuente_url": "https://www.tacoronte.es/eventos/programa-de-navidad-reyes-2026-2027-tacoronte/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-08T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza del Cristo",
+    "municipio": "La Laguna",
+    "artista": "Morocho, Pepe Benavente, Virginia Guantanamera, Edwin Rivera",
+    "fuente": "Ayuntamiento de La Laguna (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/Dg0GVs6DeAK/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-11T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
+    "lugar": "Plaza del Tranvía, La Cuesta",
+    "municipio": "La Laguna",
+    "artista": "Relieve, Tejina, David Pérez",
+    "fuente": "La Voz de Canarias — Fin de Año La Cuesta; David Pérez 03:00-05:00 (audio David Pérez, 23 dic)",
+    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
+    "formato": "Fin de Año",
+    "fecha_detectada": "2026-12-19T08:22:23Z",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-23T16:34:46Z",
+    "cambios": [
+      "orquesta_add",
+      "fuente"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -2830,34 +3050,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:00",
-    "lugar": "Teatro El Sauzal y sus inmediaciones",
-    "municipio": "El Sauzal",
-    "artista": "DJ Jorge García, Alex Guzmán, Kimbara",
-    "fuente": "Ayuntamiento de El Sauzal",
-    "fuente_url": "https://www.elsauzal.es/actividad/programacion-el-sauzal-en-navidad-2026-2027/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-08T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Centro Cultural de Los Canarios",
-    "municipio": "Fuencaliente de La Palma",
-    "artista": "Calle 3",
-    "fuente": "Ayuntamiento de Fuencaliente (programa Navidad)",
-    "fuente_url": "https://www.mundolapalma.es/2026/12/fuencaliente-presenta-programa-navidad-2026-2027.html",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-17",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-17T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
     "lugar": "Salón de Actos de la Casa de la Cultura, Santo Domingo",
     "municipio": "Garafía",
     "artista": "Walter",
@@ -2872,127 +3064,16 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:00",
-    "lugar": "Plaza de Los Abrigos",
-    "municipio": "Granadilla de Abona",
-    "artista": "Nueva Ilusión, Fernandito",
-    "fuente": "Ayuntamiento de Granadilla de Abona",
-    "fuente_url": "http://Lagenda.org/programacion/navidad-en-granadilla-2026-2027-tenerife-programa-festivo-diciembre-enero-44930",
+    "lugar": "Teatro El Sauzal y sus inmediaciones",
+    "municipio": "El Sauzal",
+    "artista": "DJ Jorge García, Alex Guzmán, Kimbara",
+    "fuente": "Ayuntamiento de El Sauzal",
+    "fuente_url": "https://www.elsauzal.es/actividad/programacion-el-sauzal-en-navidad-2026-2027/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-08T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Cancha de Punta Mujeres",
-    "municipio": "Haría",
-    "artista": "Los Conejeros, Swing del Norte",
-    "fuente": "Cooltura Lanzarote — Programa de Navidad de Haría 2026-2027",
-    "fuente_url": "https://coolturalanzarote.com/articles/haria-llena-sus-pueblos-de-navidad-con-un-programa-que-acabara-malabharia",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Lanzarote",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza Domingo Cubas, San Matías",
-    "municipio": "La Laguna",
-    "artista": "Calle, Sonora Olympia, DJ Pacheco",
-    "fuente": "Cartel Fin de Año San Matías — Asociación Vecinal La Montaña de San Matías / Ayuntamiento de La Laguna (enviado por Ángel)",
-    "fuente_url": "",
-    "formato": "cartel",
-    "fecha_detectada": "2026-12-16",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-23T16:34:46Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza del Cristo",
-    "municipio": "La Laguna",
-    "artista": "Morocho, Pepe Benavente, Virginia Guantanamera, Edwin Rivera",
-    "fuente": "Ayuntamiento de La Laguna (Instagram)",
-    "fuente_url": "https://www.instagram.com/p/Dg0GVs6DeAK/",
-    "formato": "Instagram",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-11T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza del Tranvía, La Cuesta",
-    "municipio": "La Laguna",
-    "artista": "Relieve, Tejina, David Pérez",
-    "fuente": "La Voz de Canarias — Fin de Año La Cuesta; David Pérez 03:00-05:00 (audio David Pérez, 23 dic)",
-    "fuente_url": "https://lavozdecanarias.com/verbena/eventos.php",
-    "formato": "Fin de Año",
-    "fecha_detectada": "2026-12-19T08:22:23Z",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-23T16:34:46Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Comunidad Cuatro Caminos",
-    "municipio": "Puntagorda",
-    "artista": "Son Sabor, Leonardo Lires",
-    "fuente": "Ayuntamiento de Puntagorda",
-    "fuente_url": "https://lapalmaisland.com/fiestas-y-eventos/programa-navidad-2026-en-puntagorda/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza San Fernando",
-    "municipio": "San Bartolomé de Tirajana",
-    "artista": "DJ Toni Bob, Sr Ratilla, DJ Sammyto, Yet Garbey, Óscar Martínez DJ",
-    "fuente": "Sbt LaAgenda (Facebook) — Fiesta Año Nuevo 2027",
-    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wEvWc2TcPovo5R1pfET3awXZfzATA2FGnfjAWQavfA47AwkVtVrAGTwh3xfCArtal&id=61569548400404",
-    "formato": "Fiesta de Fin de Año",
-    "fecha_detectada": "2026-12-21T18:34:40Z",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza del Cristo",
-    "municipio": "Tacoronte",
-    "artista": "Acapulco, Victoria Escudero, Caracas Latín Brothers, DJ Renzo El Selector",
-    "fuente": "Ayuntamiento de Tacoronte — Programa de Navidad y Reyes 2026-2027",
-    "fuente_url": "https://www.tacoronte.es/eventos/programa-de-navidad-reyes-2026-2027-tacoronte/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-08T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00",
-    "lugar": "Plaza de los Leones, La Villa",
-    "municipio": "Teguise",
-    "artista": "Sintonía Show",
-    "fuente": "Cooltura Lanzarote — Programa de Navidad de Teguise y La Graciosa 2026-2027",
-    "fuente_url": "https://coolturalanzarote.com/articles/todo-el-programa-de-navidad-de-teguise-y-la-graciosa-del-encendido-del-alumbrado-a-la-cabalgata",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Lanzarote",
-    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -3020,34 +3101,6 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:30",
-    "lugar": "Recinto de El Drago",
-    "municipio": "Barlovento",
-    "artista": "Grupo Pa Tí, DJ Gero",
-    "fuente": "Ayuntamiento de Barlovento",
-    "fuente_url": "https://islas24.info/es/agenda/fiestas-y-romerias/la-palma",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Palma",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:30",
-    "lugar": "Plaza de Tigaday",
-    "municipio": "Frontera",
-    "artista": "Dinacord, Clase Aparte",
-    "fuente": "Ayuntamiento de La Frontera — Programa Navidad 2026 (Facebook)",
-    "fuente_url": "https://www.facebook.com/ayuntamiento.lafrontera/posts/pfbid02Wubg1YBW38bkKUdqd4mJmVJbnJBJ5PWUP1CNyK3ySpU3iXmAX2cCjX1ashSQfV94l",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "El Hierro",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -3081,6 +3134,23 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:30",
+    "lugar": "Plaza de Santa Úrsula",
+    "municipio": "Santa Úrsula",
+    "artista": "Armonía Latina, DJ Christian, Fórmula Latina",
+    "fuente": "Ayuntamiento de Santa Úrsula",
+    "fuente_url": "https://www.santaursula.es/evento/navidad-a-la-luz-de-las-velas-programacion-navidena-santa-ursula-2026-2027/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-14",
+    "estado": "activa",
+    "isla": "Tenerife",
+    "FechaEditado": "2026-12-24T17:02:10Z",
+    "cambios": [
+      "orquesta_add"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:30",
     "lugar": "Plaza de Santiago",
     "municipio": "Gáldar",
     "artista": "Armonía Show, DJ Aythami",
@@ -3090,6 +3160,20 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:30",
+    "lugar": "Plaza de Tigaday",
+    "municipio": "Frontera",
+    "artista": "Dinacord, Clase Aparte",
+    "fuente": "Ayuntamiento de La Frontera — Programa Navidad 2026 (Facebook)",
+    "fuente_url": "https://www.facebook.com/ayuntamiento.lafrontera/posts/pfbid02Wubg1YBW38bkKUdqd4mJmVJbnJBJ5PWUP1CNyK3ySpU3iXmAX2cCjX1ashSQfV94l",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "El Hierro",
     "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
@@ -3109,16 +3193,16 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:30",
-    "lugar": "Plaza de Santa Úrsula",
-    "municipio": "Santa Úrsula",
-    "artista": "Armonía Latina, DJ Christian, Fórmula Latina",
-    "fuente": "Ayuntamiento de Santa Úrsula",
-    "fuente_url": "https://www.santaursula.es/evento/navidad-a-la-luz-de-las-velas-programacion-navidena-santa-ursula-2026-2027/",
+    "lugar": "Recinto de El Drago",
+    "municipio": "Barlovento",
+    "artista": "Grupo Pa Tí, DJ Gero",
+    "fuente": "Ayuntamiento de Barlovento",
+    "fuente_url": "https://islas24.info/es/agenda/fiestas-y-romerias/la-palma",
     "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-14",
+    "fecha_detectada": "2026-12-10",
     "estado": "activa",
-    "isla": "Tenerife",
-    "FechaEditado": "2026-12-24T17:02:10Z"
+    "isla": "La Palma",
+    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -3258,6 +3342,11 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera",
-    "FechaEditado": "2026-12-25T14:05:04Z"
+    "FechaEditado": "2026-12-25T14:05:04Z",
+    "cambios": [
+      "hora",
+      "orquestas",
+      "tipo"
+    ]
   }
 ]
