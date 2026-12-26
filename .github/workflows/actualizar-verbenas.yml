@@ -1,4 +1,4 @@
-name: Actualizar verbenas.json desde Firebase
+name: Actualizar verbenas.json y formaciones.json desde Firebase
 
 on:
   schedule:
@@ -29,17 +29,17 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Refrescar data/verbenas.json desde Firebase
+      - name: Refrescar data/verbenas.json y data/formaciones.json desde Firebase
         run: node scripts/actualizar-verbenas-firebase.mjs
 
       - name: Subir solo si hay cambios
         run: |
-          if git diff --quiet -- data/verbenas.json; then
-            echo "Sin cambios en data/verbenas.json"
+          if git diff --quiet -- data/verbenas.json data/formaciones.json; then
+            echo "Sin cambios en data/verbenas.json ni data/formaciones.json"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/verbenas.json
-          git commit -m "Actualizar verbenas.json desde Firebase"
+          git add data/verbenas.json data/formaciones.json
+          git commit -m "Actualizar verbenas.json y formaciones.json desde Firebase"
           git push

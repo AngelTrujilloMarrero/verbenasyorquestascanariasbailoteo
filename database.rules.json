@@ -12,6 +12,10 @@
       ".read": true,
       ".write": "auth != null && (auth.token.email === 'atrujimar@gmail.com' || auth.token.email === 'atrujimar@yahoo.com')"
     },
+    "formaciones": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.email === 'atrujimar@gmail.com' || auth.token.email === 'atrujimar@yahoo.com')"
+    },
     "visitas": {
       "total": {
         ".read": true,

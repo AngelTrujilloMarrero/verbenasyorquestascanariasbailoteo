@@ -20,7 +20,7 @@ Web estática en **Astro 7.4.14** que publica la lista semanal de verbenas de Te
 
 - `data/verbenas.json`: las verbenas actuales. Cada verbena lleva el campo `isla` (nombre de la isla; todas las actuales son `Tenerife`); las verbenas nuevas de otras islas se guardan con su isla.
 - `data/cuentas.json`: 224 cuentas de Facebook clasificadas.
-- `data/formaciones.json`: 185 formaciones con recuentos de actuaciones en 2024 y 2025.
+- `data/formaciones.json`: 484 formaciones con recuentos de actuaciones en 2024 y 2025. Respaldo del nodo `/formaciones` de Firebase (cada formación con `nombre`, `tipo`, `cuentas`, `c2024`, `c2025`); el workflow diario lo refresca desde ahí si hay cambios.
 - `data/historico.json`: 1.307 eventos de 2024-2025, alimenta la página de Estadísticas.
 - `data/instagram-cuentas.json`: 99 cuentas relevantes de Instagram.
 - `data/carnaval-2026.json`: datos de Carnaval.
@@ -31,7 +31,7 @@ Firebase Realtime Database `verbenasdetenerife-b9f68` (europe-west1), ruta `/ver
 
 Cada barrido actualiza **los tres sitios a la vez, en este orden**: primero Firebase (`/verbenas`), después la base local (`verbenas.db`) y `data/verbenas.json`, y por último se sube el JSON a GitHub, que es el único paso que puede pedir permiso a Ángel. Si uno se queda atrás, la web muestra datos viejos.
 
-- **Respaldo automático diario**: `.github/workflows/actualizar-verbenas.yml` lee `/verbenas` de Firebase una vez al día (07:00 UTC) y actualiza `data/verbenas.json` solo si hay cambios, sin pedir permiso. Así quien solo pueda escribir en Firebase no necesita subir el JSON a mano; `verbenas.db` sigue refrescándose en la máquina de Ángel con la sincronización local. No hay nodo `/formaciones` en Firebase, así que `data/formaciones.json` se sigue manteniendo en el repo.
+- **Respaldo automático diario**: `.github/workflows/actualizar-verbenas.yml` lee `/verbenas` y `/formaciones` de Firebase una vez al día (07:00 UTC) y actualiza `data/verbenas.json` y `data/formaciones.json` solo si hay cambios, sin pedir permiso. Así quien solo pueda escribir en Firebase no necesita subir los JSON a mano; `verbenas.db` sigue refrescándose en la máquina de Ángel con la sincronización local.
 
 - Sin duplicados: en la base local `UNIQUE(fecha, lugar, artista, fuente_url)`; en Firebase, clave determinista de fecha, lugar y artista normalizados (un duplicado sobrescribe la misma entrada).
 - Se guarda cada verbena encontrada, también las de fechas futuras.

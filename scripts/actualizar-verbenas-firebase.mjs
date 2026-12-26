@@ -1,20 +1,23 @@
 #!/usr/bin/env node
-// Refresca data/verbenas.json desde la lectura pública de Firebase (/verbenas).
-// Pensado para el workflow diario de GitHub Actions: no escribe en Firebase,
-// no usa credenciales y solo modifica el JSON si hay diferencias reales.
-// Si Firebase no responde o devuelve una lista vacía, aborta sin tocar el repo.
+// Refresca data/verbenas.json y data/formaciones.json desde la lectura pública
+// de Firebase (/verbenas y /formaciones). Pensado para el workflow diario de
+// GitHub Actions: no escribe en Firebase, no usa credenciales y solo modifica
+// cada JSON si hay diferencias reales. Si /verbenas no responde o vuelve
+// vacío, aborta sin tocar nada; si /formaciones aún no existe, se salta.
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claveDe, limpiarVerbena } from '../public/admin/activity.js';
+import { claveDe, limpiarVerbena, slug } from '../public/admin/activity.js';
 import { completarCambios, edicionSinDetalle } from './lib/cambios-git.mjs';
 import { CAMPOS_ACTIVIDAD, CAMPOS_DATOS } from './lib/verbenas-sync.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const RUTA = join(ROOT, 'data', 'verbenas.json');
+const RUTA_VERBENAS = join(ROOT, 'data', 'verbenas.json');
+const RUTA_FORMACIONES = join(ROOT, 'data', 'formaciones.json');
 const DB_URL = (process.env.FIREBASE_DATABASE_URL
   || 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/$/, '');
 const ORDEN = [...CAMPOS_DATOS, ...CAMPOS_ACTIVIDAD];
+const CAMPOS_FORMACION = ['nombre', 'tipo', 'cuentas', 'c2024', 'c2025'];
 
 // Orden estable de registros y de claves para comparar sin commits espurios
 // por el orden en que Firebase devuelva cada registro o cada campo.
@@ -29,6 +32,21 @@ function canonica(v) {
   for (const campo of ORDEN) if (campo in limpia) salida[campo] = limpia[campo];
   for (const campo of Object.keys(limpia).sort()) if (!(campo in salida)) salida[campo] = limpia[campo];
   return salida;
+}
+function canonicaFormacion(f) {
+  return {
+    nombre: String(f.nombre || '').trim(),
+    tipo: String(f.tipo || ''),
+    cuentas: Array.isArray(f.cuentas) ? f.cuentas.map(String) : [],
+    c2024: Number(f.c2024) || 0,
+    c2025: Number(f.c2025) || 0,
+  };
+}
+
+async function leer(ruta) {
+  const r = await fetch(`${DB_URL}/${ruta}.json`, { signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`Firebase devolvió ${r.status} al leer /${ruta}`);
+  return r.json();
 }
 
 // Misma regla que completarDetalle() en la portada: una edición escrita por
@@ -46,14 +64,8 @@ function completarConLocal(remotas, locales) {
   ));
 }
 
-async function leerFirebase() {
-  const r = await fetch(`${DB_URL}/verbenas.json`, { signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`Firebase devolvió ${r.status} al leer /verbenas`);
-  return r.json();
-}
-
-try {
-  const remoto = await leerFirebase();
+async function refrescarVerbenas() {
+  const remoto = await leer('verbenas');
   if (!remoto || typeof remoto !== 'object') throw new Error('Firebase no devolvió un objeto /verbenas válido.');
   const entradas = Array.isArray(remoto)
     ? remoto.filter((v) => v && typeof v === 'object').map((v) => [v.clave || '', v])
@@ -68,7 +80,7 @@ try {
     }));
   if (!remotas.length) throw new Error('Firebase devolvió /verbenas vacío; no se sobrescribe data/verbenas.json.');
 
-  const locales = JSON.parse(await readFile(RUTA, 'utf8'));
+  const locales = JSON.parse(await readFile(RUTA_VERBENAS, 'utf8'));
   if (!Array.isArray(locales)) throw new Error('data/verbenas.json no es un array.');
 
   // Primero los cambios ya conocidos en el build; después los que se deduzcan
@@ -79,11 +91,11 @@ try {
   const textoNuevo = `${JSON.stringify(finales, null, 2)}\n`;
   const textoViejo = `${JSON.stringify(ordenar(locales.map(canonica)), null, 2)}\n`;
   if (textoNuevo === textoViejo) {
-    console.log(`Sin cambios: data/verbenas.json ya refleja las ${finales.length} verbenas de Firebase.`);
-    process.exit(0);
+    console.log(`Sin cambios en verbenas: data/verbenas.json ya refleja las ${finales.length} verbenas de Firebase.`);
+    return;
   }
 
-  await writeFile(RUTA, textoNuevo, 'utf8');
+  await writeFile(RUTA_VERBENAS, textoNuevo, 'utf8');
   const antes = new Set(locales.map(claveDe));
   const ahora = new Set(finales.map(claveDe));
   const altas = [...ahora].filter((c) => !antes.has(c)).length;
@@ -92,7 +104,63 @@ try {
     console.warn(`Aviso: bajó mucho el número de verbenas (${locales.length} → ${finales.length}). Revisa el commit antes de publicar.`);
   }
   console.log(`Actualizado data/verbenas.json desde Firebase: ${finales.length} verbenas (${altas} altas, ${bajas} bajas).`);
+}
+
+async function refrescarFormaciones() {
+  let remoto;
+  try { remoto = await leer('formaciones'); } catch (e) {
+    console.warn(`No se pudo leer /formaciones (${e.message || e}); se mantiene data/formaciones.json.`);
+    return;
+  }
+  const locales = JSON.parse(await readFile(RUTA_FORMACIONES, 'utf8'));
+  if (!Array.isArray(locales)) throw new Error('data/formaciones.json no es un array.');
+  if (!remoto || (Array.isArray(remoto) && !remoto.length) || (!Array.isArray(remoto) && !Object.keys(remoto).length)) {
+    console.log('Sin cambios en formaciones: /formaciones está todavía vacío en Firebase.');
+    return;
+  }
+  const entradas = Array.isArray(remoto) ? remoto : Object.values(remoto);
+  // Fusiona posibles duplicados por nombre canónico (misma formación bajo dos claves).
+  const porNombre = new Map();
+  for (const v of entradas) {
+    if (!v || typeof v !== 'object') continue;
+    const f = canonicaFormacion(v);
+    if (!f.nombre) continue;
+    const clave = slug(f.nombre);
+    const previo = porNombre.get(clave);
+    if (!previo) { porNombre.set(clave, f); continue; }
+    previo.cuentas = [...new Set([...previo.cuentas, ...f.cuentas])];
+    previo.c2024 = Math.max(previo.c2024, f.c2024);
+    previo.c2025 = Math.max(previo.c2025, f.c2025);
+    previo.tipo = previo.tipo || f.tipo;
+  }
+  const remotas = [...porNombre.values()];
+  // Conserva el orden existente para las formaciones ya conocidas y añade las
+  // nuevas al final ordenadas por recuento, evitando reordenar todo el archivo.
+  const posiciones = new Map(locales.map((f, i) => [slug(f.nombre), i]));
+  const finales = remotas.sort((a, b) => {
+    const ia = posiciones.get(slug(a.nombre)), ib = posiciones.get(slug(b.nombre));
+    if (ia !== undefined && ib !== undefined) return ia - ib;
+    if (ia !== undefined) return -1;
+    if (ib !== undefined) return 1;
+    return b.c2025 - a.c2025 || b.c2024 - a.c2024 || cmp(a.nombre, b.nombre);
+  }).map((f) => Object.fromEntries(CAMPOS_FORMACION.map((c) => [c, f[c]])));
+
+  const textoNuevo = `${JSON.stringify(finales, null, 2)}\n`;
+  const textoViejo = `${JSON.stringify(locales.map((f) => Object.fromEntries(CAMPOS_FORMACION.map((c) => [c, canonicaFormacion(f)[c]]))), null, 2)}\n`;
+  if (textoNuevo === textoViejo) {
+    console.log(`Sin cambios en formaciones: data/formaciones.json ya refleja las ${finales.length} formaciones de Firebase.`);
+    return;
+  }
+  await writeFile(RUTA_FORMACIONES, textoNuevo, 'utf8');
+  const antes = new Set(locales.map((f) => slug(f.nombre)));
+  const ahora = new Set(finales.map((f) => slug(f.nombre)));
+  console.log(`Actualizado data/formaciones.json desde Firebase: ${finales.length} formaciones (${[...ahora].filter((c) => !antes.has(c)).length} nuevas, ${[...antes].filter((c) => !ahora.has(c)).length} bajas).`);
+}
+
+try {
+  await refrescarVerbenas();
+  await refrescarFormaciones();
 } catch (error) {
-  console.error(`No se pudo refrescar data/verbenas.json: ${error.message || error}`);
+  console.error(`No se pudo refrescar desde Firebase: ${error.message || error}`);
   process.exit(1);
 }

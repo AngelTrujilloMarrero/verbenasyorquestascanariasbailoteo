@@ -5,9 +5,9 @@ import formacionesData from '../../data/formaciones.json';
 import redes from '../../data/formaciones-redes.json';
 import { identificadas } from '../../public/admin/formaciones.js';
 
-// Solo la URL pública de Firebase, igual que en la portada: los nombres
-// canónicos, alias y recuentos de 2024-2025 siguen viniendo del build, pero
-// las actuaciones de este año y la última fecha se refrescan en vivo.
+// Solo la URL pública de Firebase, igual que en la portada: la base de
+// formaciones (/formaciones) y las verbenas (/verbenas) se leen en vivo al
+// cargar y el JSON del build queda como respaldo.
 const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 
 // Nombres canónicos como en la base de datos antigua (historicalStats.json
@@ -105,11 +105,11 @@ function fechaBonita(iso: string) {
     <p class="note" id="sin-resultados" style="display:none;text-align:center;padding:3rem 0">No se encontraron formaciones con ese nombre.</p>
     <p class="note" style="text-align:center;margin-top:2rem">Recuentos de 2024 y 2025 sacados del histórico de la base de datos antigua. Las fotos de las formaciones tampoco están: el antiguo las sacaba de sus redes sociales y aquí no hay imágenes guardadas.</p>
   </div>
-  <script define:vars={{ BASE_FORMACIONES: baseFormaciones, DB_URL, BASE: import.meta.env.BASE_URL }}>
+  <script define:vars={{ FORMACIONES_BUILD: baseFormaciones, CONTACTOS: contactos, GRADIENTES: gradientes, DB_URL, BASE: import.meta.env.BASE_URL }}>
     const input = document.getElementById('f-busca');
     const grid = document.getElementById('grid');
     const sin = document.getElementById('sin-resultados');
-    input.addEventListener('input', () => {
+    function aplicarFiltro() {
       const q = input.value.trim().toLowerCase();
       let visibles = 0;
       grid.querySelectorAll('.formacion').forEach((el) => {
@@ -118,26 +118,74 @@ function fechaBonita(iso: string) {
         if (ok) visibles++;
       });
       sin.style.display = visibles ? 'none' : '';
-    });
+    }
+    input.addEventListener('input', aplicarFiltro);
 
     // Refresco en vivo desde Firebase, igual que la portada y Estadísticas:
-    // solo cambian los recuentos de este año y la última verbena; los nombres
-    // canónicos, alias, 2024-2025 y contactos siguen viniendo del build.
+    // la base de formaciones (/formaciones) y las verbenas (/verbenas) se
+    // leen al cargar; si alguna falla, se conserva la copia del build.
     function fechaBonita(iso) {
       if (!iso) return '';
       return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     }
+    function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function iniciales(n) { return String(n).split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+    function tarjetaNueva(f, i) {
+      const c = CONTACTOS[f.nombre];
+      const enlaces = [];
+      if (c) {
+        if (c.facebook) enlaces.push(`<a href="${esc(c.facebook)}" target="_blank" rel="noopener" aria-label="Facebook de ${esc(f.nombre)}">📘</a>`);
+        if (c.instagram) enlaces.push(`<a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="Instagram de ${esc(f.nombre)}">📸</a>`);
+        if (c.website) enlaces.push(`<a href="${esc(c.website)}" target="_blank" rel="noopener" aria-label="Web de ${esc(f.nombre)}">🌐</a>`);
+        if (c.youtube) enlaces.push(`<a href="${esc(c.youtube)}" target="_blank" rel="noopener" aria-label="YouTube de ${esc(f.nombre)}">▶️</a>`);
+        if (c.tiktok) enlaces.push(`<a href="${esc(c.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok de ${esc(f.nombre)}">🎵</a>`);
+        if (c.email) enlaces.push(`<a href="mailto:${esc(c.email)}" aria-label="Email de ${esc(f.nombre)}">✉️</a>`);
+      }
+      const html = `
+        <div class="formacion-cab" style="background:${GRADIENTES[i % GRADIENTES.length]}">
+          <div class="iniciales">${esc(iniciales(f.nombre))}</div>
+        </div>
+        <div class="formacion-cuerpo">
+          <h3>${esc(f.nombre)}</h3>
+          <div>
+            <span class="pildora pildora-azul">🎵 2026: <strong>${f.actual}</strong></span>
+            <span class="pildora pildora-morado">🎵 2025: <strong>${f.c2025}</strong></span>
+            <span class="pildora">🎵 2024: <strong>${f.c2024}</strong></span>
+          </div>
+          <p class="note" data-ultima>${esc(f.tipo)}${f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}</p>
+          ${c ? `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding-top:.5rem">${enlaces.join('')}</div>` : '<p class="note" style="font-style:italic">Sin contacto disponible</p>'}
+        </div>`;
+      const art = document.createElement('article');
+      art.className = 'formacion';
+      art.dataset.canonico = f.nombre;
+      art.dataset.nombre = `${f.nombre} ${f.alias.join(' ')}`.toLowerCase();
+      art.innerHTML = html;
+      return art;
+    }
+    function normalizarFormaciones(datos) {
+      const entradas = Array.isArray(datos) ? datos : Object.values(datos || {});
+      return entradas.filter((v) => v && typeof v === 'object' && String(v.nombre || '').trim()).map((v) => ({
+        nombre: String(v.nombre).trim(),
+        tipo: String(v.tipo || ''),
+        c2024: Number(v.c2024) || 0,
+        c2025: Number(v.c2025) || 0,
+        alias: Array.isArray(v.cuentas) ? v.cuentas.map(String) : [],
+      })).filter((f, i, lista) => lista.findIndex((o) => o.nombre.toLowerCase() === f.nombre.toLowerCase()) === i);
+    }
     Promise.all([
       fetch(`${DB_URL}/verbenas.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${DB_URL}/formaciones.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       import(`${BASE.replace(/\/$/, '')}/admin/formaciones.js`),
     ])
-      .then(([datos, { identificadas }]) => {
-        const entradas = Array.isArray(datos) ? datos : Object.entries(datos || {}).map(([, v]) => v);
+      .then(([datos, datosFormaciones, { identificadas }]) => {
+        const remotas = normalizarFormaciones(datosFormaciones);
+        const base = remotas.length ? remotas : FORMACIONES_BUILD;
+        const entradas = Array.isArray(datos) ? datos : Object.values(datos || {});
         const registros = entradas.filter((v) => v && typeof v === 'object' && v.fecha);
         if (!registros.length) return;
         const conteos = new Map();
         for (const v of registros) {
-          for (const s of identificadas(String(v.artista || ''), BASE_FORMACIONES)) {
+          for (const s of identificadas(String(v.artista || ''), base)) {
             const acc = conteos.get(s.nombre) || { actual: 0, ultima: '' };
             acc.actual += 1;
             if (v.fecha > acc.ultima) acc.ultima = v.fecha;
@@ -146,19 +194,21 @@ function fechaBonita(iso: string) {
         }
         const tarjetas = new Map();
         grid.querySelectorAll('.formacion').forEach((el) => tarjetas.set(el.dataset.canonico, el));
-        const orden = BASE_FORMACIONES
+        const orden = base
           .map((f) => ({ ...f, ...(conteos.get(f.nombre) || { actual: 0, ultima: '' }) }))
           .sort((a, b) => b.actual - a.actual || b.c2025 - a.c2025 || a.nombre.localeCompare(b.nombre, 'es'));
-        for (const f of orden) {
-          const el = tarjetas.get(f.nombre);
-          if (!el) continue;
+        orden.forEach((f, i) => {
+          let el = tarjetas.get(f.nombre);
+          if (!el) { el = tarjetaNueva(f, i); tarjetas.set(f.nombre, el); }
           el.querySelector('.pildora-azul strong').textContent = String(f.actual);
-          el.querySelector('[data-ultima]').textContent = `${f.tipo}${f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}`;
+          const nota = el.querySelector('[data-ultima]');
+          if (nota) nota.textContent = `${f.tipo}${f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}`;
           grid.appendChild(el);
-        }
+        });
+        aplicarFiltro();
       })
       .catch(() => {
-        // Sin conexión a Firebase: se mantienen los recuentos del build.
+        // Sin conexión a Firebase: se mantienen los datos del build.
       });
   </script>
 </Layout>
