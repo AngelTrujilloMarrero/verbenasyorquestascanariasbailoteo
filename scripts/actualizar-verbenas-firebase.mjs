@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+// Refresca data/verbenas.json desde la lectura pública de Firebase (/verbenas).
+// Pensado para el workflow diario de GitHub Actions: no escribe en Firebase,
+// no usa credenciales y solo modifica el JSON si hay diferencias reales.
+// Si Firebase no responde o devuelve una lista vacía, aborta sin tocar el repo.
+import { readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { claveDe, limpiarVerbena } from '../public/admin/activity.js';
+import { completarCambios, edicionSinDetalle } from './lib/cambios-git.mjs';
+import { CAMPOS_ACTIVIDAD, CAMPOS_DATOS } from './lib/verbenas-sync.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const RUTA = join(ROOT, 'data', 'verbenas.json');
+const DB_URL = (process.env.FIREBASE_DATABASE_URL
+  || 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/$/, '');
+const ORDEN = [...CAMPOS_DATOS, ...CAMPOS_ACTIVIDAD];
+
+// Orden estable de registros y de claves para comparar sin commits espurios
+// por el orden en que Firebase devuelva cada registro o cada campo.
+const cmp = (a, b) => (String(a ?? '') < String(b ?? '') ? -1 : String(a ?? '') > String(b ?? '') ? 1 : 0);
+function ordenar(lista) {
+  return [...lista].sort((x, y) => cmp(x.fecha, y.fecha) || cmp(x.hora, y.hora)
+    || cmp(x.lugar, y.lugar) || cmp(x.artista, y.artista) || cmp(x.fuente_url, y.fuente_url));
+}
+function canonica(v) {
+  const limpia = limpiarVerbena(v);
+  const salida = {};
+  for (const campo of ORDEN) if (campo in limpia) salida[campo] = limpia[campo];
+  for (const campo of Object.keys(limpia).sort()) if (!(campo in salida)) salida[campo] = limpia[campo];
+  return salida;
+}
+
+// Misma regla que completarDetalle() en la portada: una edición escrita por
+// REST sin `cambios` puede completarse con los `cambios` ya deducidos en el
+// JSON del build si es la misma edición (misma clave y mismo FechaEditado).
+const claveEdicion = (v) => [v.fecha, v.lugar, v.artista, v.FechaEditado].join('|');
+function completarConLocal(remotas, locales) {
+  const delBuild = new Map(locales
+    .filter((v) => Array.isArray(v.cambios) && v.cambios.length)
+    .map((v) => [claveEdicion(v), v.cambios]));
+  return remotas.map((v) => (
+    edicionSinDetalle(v) && delBuild.has(claveEdicion(v))
+      ? { ...v, cambios: delBuild.get(claveEdicion(v)) }
+      : v
+  ));
+}
+
+async function leerFirebase() {
+  const r = await fetch(`${DB_URL}/verbenas.json`, { signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`Firebase devolvió ${r.status} al leer /verbenas`);
+  return r.json();
+}
+
+try {
+  const remoto = await leerFirebase();
+  if (!remoto || typeof remoto !== 'object') throw new Error('Firebase no devolvió un objeto /verbenas válido.');
+  const entradas = Array.isArray(remoto)
+    ? remoto.filter((v) => v && typeof v === 'object').map((v) => [v.clave || '', v])
+    : Object.entries(remoto);
+  const remotas = entradas
+    .filter(([, v]) => v && typeof v === 'object')
+    .map(([, v]) => canonica({
+      ...v,
+      isla: v.isla || 'Tenerife',
+      estado: v.estado || 'activa',
+      ...(Array.isArray(v.cambios) ? { cambios: v.cambios.filter((c) => typeof c === 'string') } : {}),
+    }));
+  if (!remotas.length) throw new Error('Firebase devolvió /verbenas vacío; no se sobrescribe data/verbenas.json.');
+
+  const locales = JSON.parse(await readFile(RUTA, 'utf8'));
+  if (!Array.isArray(locales)) throw new Error('data/verbenas.json no es un array.');
+
+  // Primero los cambios ya conocidos en el build; después los que se deduzcan
+  // del historial de git, igual que hace el propio build (comprobar-actividad).
+  const conCambios = completarConLocal(remotas, locales);
+  const finales = ordenar((conCambios.some(edicionSinDetalle) ? completarCambios(conCambios) : conCambios).map(canonica));
+
+  const textoNuevo = `${JSON.stringify(finales, null, 2)}\n`;
+  const textoViejo = `${JSON.stringify(ordenar(locales.map(canonica)), null, 2)}\n`;
+  if (textoNuevo === textoViejo) {
+    console.log(`Sin cambios: data/verbenas.json ya refleja las ${finales.length} verbenas de Firebase.`);
+    process.exit(0);
+  }
+
+  await writeFile(RUTA, textoNuevo, 'utf8');
+  const antes = new Set(locales.map(claveDe));
+  const ahora = new Set(finales.map(claveDe));
+  const altas = [...ahora].filter((c) => !antes.has(c)).length;
+  const bajas = [...antes].filter((c) => !ahora.has(c)).length;
+  if (locales.length && finales.length < locales.length * 0.7) {
+    console.warn(`Aviso: bajó mucho el número de verbenas (${locales.length} → ${finales.length}). Revisa el commit antes de publicar.`);
+  }
+  console.log(`Actualizado data/verbenas.json desde Firebase: ${finales.length} verbenas (${altas} altas, ${bajas} bajas).`);
+} catch (error) {
+  console.error(`No se pudo refrescar data/verbenas.json: ${error.message || error}`);
+  process.exit(1);
+}

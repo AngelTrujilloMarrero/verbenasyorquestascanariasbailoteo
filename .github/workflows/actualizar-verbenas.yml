@@ -1,0 +1,45 @@
+name: Actualizar verbenas.json desde Firebase
+
+on:
+  schedule:
+    # Una vez al día, 07:00 UTC (07:00 en Canarias en invierno, 08:00 en verano).
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "sync-firebase"
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # El script completa los `cambios` de ediciones directas consultando
+          # el historial de data/verbenas.json (scripts/lib/cambios-git.mjs).
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Refrescar data/verbenas.json desde Firebase
+        run: node scripts/actualizar-verbenas-firebase.mjs
+
+      - name: Subir solo si hay cambios
+        run: |
+          if git diff --quiet -- data/verbenas.json; then
+            echo "Sin cambios en data/verbenas.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/verbenas.json
+          git commit -m "Actualizar verbenas.json desde Firebase"
+          git push
