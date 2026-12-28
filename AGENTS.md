@@ -8,7 +8,7 @@ Web estática en **Astro 7.4.14** que publica la lista semanal de verbenas de Te
 
 - El proyecto usa **Node >= 26.0.0** (la versión de `.nvmrc`; Astro 7 exige al menos la 22.23.4). No bajarlo de 22.23.4. Dependabot actualiza dependencias y las GitHub Actions, y el workflow diario sube la LTS de Node si el build pasa.
 - Los archivos de workflow **no se pueden editar por la API de GitHub** (devuelve 403). Se editan por la web o por el navegador.
-- `npm run build` debe pasar antes de subir. La lista de la portada se pinta con JavaScript desde `data/verbenas.json` y luego desde Firebase: un rastreador sin JS ve el estado vacío, eso es normal.
+- `npm run build` debe pasar antes de subir. La lista de la portada se pinta con JavaScript: espera primero a Firebase (máximo 4 s) y usa `data/verbenas.json` solo como respaldo si la base falla, tarda o viene vacía; un rastreador sin JS ve el estado vacío, eso es normal.
 
 ## Reglas generales
 

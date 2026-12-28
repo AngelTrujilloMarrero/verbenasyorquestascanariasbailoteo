@@ -577,11 +577,16 @@ function textoInicialActualizacion() {
       return `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`;
     }
 
-    let verbenas = normalizar(local);
+    // La portada espera primero a Firebase; data/verbenas.json (local) es solo
+    // el respaldo si la base no responde, tarda o viene vacía.
+    let verbenas = [];
+    let datosListos = false;
     let eliminaciones = [];
     let actividad = [];
     let visibleMovimientos = 5;
     const abierto = new Set();
+    vacioEl.innerHTML = '<h2>Cargando verbenas…</h2>';
+    vacioEl.style.display = '';
 
     // Isla seleccionada ('': todas). Por defecto Tenerife.
     let islaSel = 'Tenerife';
@@ -693,6 +698,7 @@ function textoInicialActualizacion() {
     }
 
     function render() {
+      if (!datosListos) return;
       const texto = textoPlano(fTexto.value);
       const desde = fechaEnCanarias(-1);
       const filtradas = verbenas
@@ -929,10 +935,6 @@ function textoInicialActualizacion() {
         render();
       });
     });
-    render();
-    actividad = construirActividad(verbenas, eliminaciones);
-    renderMovimientos();
-
     // Spotlight del footer: se calcula sobre el propio bloque, como en la
     // antigua web, y sobrevive a los repintados de la línea de tiempo.
     const footerMovimientos = document.getElementById('movimientos-footer');
@@ -942,23 +944,36 @@ function textoInicialActualizacion() {
       footerMovimientos.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     });
 
-    const leerPublico = (ruta) => fetch(`${DB_URL}/${ruta}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
+    // Se pide primero a Firebase, con un tiempo máximo para no dejar la lista
+    // en blanco si la red o la base van lentas. Hasta que termina esta espera
+    // no se pinta la lista (render() no hace nada sin datosListos).
+    const ESPERA_MAXIMA_MS = 4000;
+    const leerPublico = (ruta) => {
+      const control = new AbortController();
+      const corte = setTimeout(() => control.abort(), ESPERA_MAXIMA_MS);
+      return fetch(`${DB_URL}/${ruta}.json`, { signal: control.signal })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .finally(() => clearTimeout(corte));
+    };
     Promise.allSettled([leerPublico('verbenas'), leerPublico('eventDeletions')])
       .then(async ([rv, re]) => {
         const remoto = rv.status === 'fulfilled' && rv.value ? await completarDetalle(normalizar(rv.value)) : [];
-        if (remoto.length) {
-          verbenas = remoto;
-          render();
-        }
+        // Si Firebase no responde, agota el tiempo o viene vacío, respaldo local.
+        verbenas = remoto.length ? remoto : normalizar(local);
         eliminaciones = re.status === 'fulfilled' && re.value ? normalizarEliminaciones(re.value) : [];
+        datosListos = true;
+        render();
         actividad = construirActividad(verbenas, eliminaciones);
         renderMovimientos();
       })
       .catch(() => {
         // Sin conexión a la base de datos: se muestran la copia local y las
         // altas derivadas de fecha_detectada.
+        verbenas = normalizar(local);
+        eliminaciones = [];
+        datosListos = true;
+        render();
         actividad = construirActividad(verbenas, []);
         renderMovimientos();
       });

@@ -499,7 +499,7 @@ La web es estática (Astro 7.4.14, sin SSR) y lee las verbenas en vivo desde Fir
 - URL: `https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app`
 - Ruta: `/verbenas.json`
 
-Si la base de datos no responde o está vacía, la web muestra la copia local de `data/verbenas.json`.
+La portada espera primero la respuesta de la base de datos (con un tiempo máximo de 4 s) antes de pintar la lista; mientras tanto muestra «Cargando verbenas…». Si la base de datos no responde, agota el tiempo o devuelve la ruta vacía, la web muestra la copia local de `data/verbenas.json` como respaldo.
 
 Cada barrido actualiza **los tres sitios a la vez, en este orden**: primero Firebase (`/verbenas`), después la base local (`verbenas.db`) y `data/verbenas.json`, y por último se sube el JSON a GitHub, que es el único paso que puede pedir permiso a Ángel. Si uno se queda atrás, la web muestra datos viejos.
 
@@ -615,7 +615,7 @@ npm run dev
 npm run build
 ```
 
-`npm run build` debe pasar antes de subir. La lista de la portada se pinta con JavaScript desde `data/verbenas.json` y luego desde Firebase: un rastreador sin JS ve el estado vacío, eso es normal.
+`npm run build` debe pasar antes de subir. La lista de la portada se pinta con JavaScript: primero espera a Firebase (hasta 4 s) y, solo si falla, tarda o viene vacía, usa la copia local de `data/verbenas.json`; un rastreador sin JS ve el estado vacío, eso es normal.
 
 ### Admin local de verbenas (`admin/`)
 
