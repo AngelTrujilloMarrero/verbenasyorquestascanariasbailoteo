@@ -561,12 +561,41 @@ function textoInicialActualizacion() {
         }
       }
       // En el orden en que aparecen en el cartel, como se leen en la fuente.
+      const vistos = new Set();
       const lista = [...hits.values()]
         .filter((h) => ![...hits.values()].some((o) => o !== h && o.frase.length > h.frase.length && o.frase.includes(h.frase)))
         .sort((a, b) => a.posicion - b.posicion || b.c2025 - a.c2025 || a.nombre.localeCompare(b.nombre, 'es'))
-        .map(({ frase, posicion, ...f }) => f);
+        .map(({ frase, posicion, ...f }) => f)
+        // Formaciones con el mismo nombre normalizado («Qué Chimba» y «Que Chimba»).
+        .filter((f) => {
+          const k = textoPlano(f.nombre);
+          if (!k || vistos.has(k)) return false;
+          vistos.add(k);
+          return true;
+        });
       cacheFormaciones.set(clave, lista);
       return lista;
+    }
+    // Nombre visible del cartel: los artistas identificados salen con su nombre
+    // canónico y los que no están en la base, tal cual vienen en el cartel.
+    // Así la tarjeta anuncia siempre a todos los artistas, no solo a los que
+    // coinciden con la base de formaciones.
+    function nombresCartel(cartel) {
+      const texto = String(cartel ?? '').trim();
+      if (!texto) return '';
+      const nombres = [];
+      for (const parte of texto.split(/,\s*/).map((p) => p.trim()).filter(Boolean)) {
+        const ids = identificarFormaciones(parte);
+        if (ids.length) ids.forEach((f) => nombres.push(f.nombre));
+        else nombres.push(parte);
+      }
+      const vistos = new Set();
+      return nombres.filter((n) => {
+        const k = textoPlano(n);
+        if (!k || vistos.has(k)) return false;
+        vistos.add(k);
+        return true;
+      }).join(' · ');
     }
     function mapsLink(v) {
       const q = encodeURIComponent([v.lugar, v.municipio, v.isla || 'Tenerife'].filter(Boolean).join(', '));
@@ -725,7 +754,7 @@ function textoInicialActualizacion() {
               const cls = tipo === 'FIN DE AÑO' ? 'tipo-fin-ano' : 'tipo-baile';
               const open = abierto.has(id);
               const ids = identificarFormaciones(v.artista);
-              const nombresBD = ids.map((f) => f.nombre).join(' · ');
+              const nombresBD = nombresCartel(v.artista);
               // En la vista «Todas las islas» cada tarjeta muestra su isla
               // (icono + nombre); con una isla elegida es redundante.
               const islaInfo = ISLAS.find((x) => x.slug === (v.isla || 'Tenerife')) || ISLAS[0];
