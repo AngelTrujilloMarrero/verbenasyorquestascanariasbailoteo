@@ -1398,16 +1398,16 @@
   {
     "nombre": "Concejales",
     "tipo": "Orquesta",
+    "cuentas": [],
     "c2024": 1,
-    "c2025": 14,
-    "cuentas": []
+    "c2025": 14
   },
   {
     "nombre": "DJ Chris G",
     "tipo": "DJ",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "Nueva Stella",
@@ -3432,57 +3432,66 @@
   },
   {
     "nombre": "Insomnia",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "Christmas Rock",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "DJ Danny Méndez",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "DJ Budi 76",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "Fabrizio Delgado",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "Pablo Barrios",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "DJ Kike Álvarez",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "DJ Christian",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "DJ Marcel González",
+    "tipo": "",
+    "cuentas": [],
     "c2024": 0,
-    "c2025": 0,
-    "cuentas": []
+    "c2025": 0
   },
   {
     "nombre": "Son Aldea",
@@ -3560,6 +3569,27 @@
     "cuentas": [
       "@dj_chk"
     ],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Valdi",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Zapata",
+    "tipo": "DJ",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Ángel López",
+    "tipo": "Cantante",
+    "cuentas": [],
     "c2024": 0,
     "c2025": 0
   }

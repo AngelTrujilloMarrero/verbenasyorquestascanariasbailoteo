@@ -2250,6 +2250,23 @@
   },
   {
     "fecha": "2026-12-31",
+    "hora": "00:30",
+    "lugar": "Recinto Ferial, Cruce de Arinaga",
+    "municipio": "Agüimes",
+    "artista": "Nichel B DJ, La Década Prodigiosa, Óscar Martínez DJ, Armonía Show, Airam Vega DJ, DJ Alejo Sánchez",
+    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
+    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-28T09:47:28Z",
+    "cambios": [
+      "hora"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
     "hora": "01:00",
     "lugar": "Centro Cultural de El Escobonal, Güímar",
     "municipio": "Güímar",
@@ -2275,6 +2292,19 @@
     "estado": "activa",
     "isla": "Gran Canaria",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "03:00",
+    "lugar": "Club Náutico Puertito de Güímar",
+    "municipio": "Güímar",
+    "artista": "Calle",
+    "fuente": "Grupo La Calle (Instagram)",
+    "fuente_url": "https://www.instagram.com/stories/grupo_la_calle/4062143312111459729",
+    "formato": "Actuaciones Fin de Año",
+    "fecha_detectada": "2026-12-28T15:31:04Z",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -2466,14 +2496,20 @@
     "hora": "14:00",
     "lugar": "Plaza Francisca de Gazmira",
     "municipio": "El Paso",
-    "artista": "Edwin Rivera, Grupo Bomba, Kilian Viera, Calle 3, Los Tres de Caña, DJ Grajasound, Elvira, DJ Jarez, DJ X",
-    "fuente": "Ayuntamiento de El Paso (programa Navidad)",
-    "fuente_url": "https://www.mundolapalma.es/2026/12/el-paso-organiza-amplia-programacion-musical-celebrar-navidad-2026.html",
-    "formato": "programa Navidad",
+    "artista": "Edwin Rivera, Grupo Bomba, Kilian Viera, Calle 3, Los Tres de Caña, DJ Grajasound, Elvira, DJ Zapata, DJ X",
+    "fuente": "Ayuntamiento de El Paso (Facebook, cartel Fiesta de Fin de Año)",
+    "fuente_url": "https://www.facebook.com/AyuntamientodeElPaso/posts/pfbid034fsTW73J8njWHRUJHdV26EXPJWx6EFRpJvvNMwRVvxvV39JceF9eKQeshsDoX34bl",
+    "formato": "Fiesta de Fin de Año",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "FechaEditado": "2026-12-28T15:17:15Z",
+    "cambios": [
+      "orquestas",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -2515,6 +2551,19 @@
     "estado": "activa",
     "isla": "La Palma",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "14:00",
+    "lugar": "Puerto de la Cruz",
+    "municipio": "Puerto de la Cruz",
+    "artista": "Calle",
+    "fuente": "Grupo La Calle (Instagram)",
+    "fuente_url": "https://www.instagram.com/stories/grupo_la_calle/4062143312111459729",
+    "formato": "Actuaciones Fin de Año",
+    "fecha_detectada": "2026-12-28T15:31:04Z",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -2761,14 +2810,20 @@
     "hora": "22:00",
     "lugar": "Plaza de Canarias",
     "municipio": "Las Palmas de Gran Canaria",
-    "artista": "Manny Manuel, Yet Garbey",
-    "fuente": "Qué hacer en Las Palmas — Nochevieja 2026 en Gran Canaria",
-    "fuente_url": "https://quehacerenlaspalmas.com/fiestas/nochevieja-gran-canaria",
-    "formato": "programa Navidad",
+    "artista": "Yet Garbey, Ángel López, Mekánica, DJ Valdi, Combo Dominicano",
+    "fuente": "Mi Playa de Las Canteras — programa municipal Santa Catalina (Manny Manuel fuera; Ángel López 00:10)",
+    "fuente_url": "https://miplayadelascanteras.com/2026/12/26/lo-que-debes-saber-para-celebrar-el-fin-de-ano-en-las-canteras/",
+    "formato": "Fiesta de Fin de Año",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
+    "FechaEditado": "2026-12-27T15:33:30Z",
+    "cambios": [
+      "orquestas",
+      "tipo",
+      "fuente",
+      "fuente_url"
+    ]
   },
   {
     "fecha": "2026-12-31",
@@ -3004,6 +3059,23 @@
   {
     "fecha": "2026-12-31",
     "hora": "23:00",
+    "lugar": "Plaza del Rosario",
+    "municipio": "Agüimes",
+    "artista": "Aseres, DJ Antonio Boada",
+    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
+    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria",
+    "FechaEditado": "2026-12-28T09:47:28Z",
+    "cambios": [
+      "hora"
+    ]
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00",
     "lugar": "Plaza del Tranvía, La Cuesta",
     "municipio": "La Laguna",
     "artista": "Relieve, Tejina, David Pérez",
@@ -3074,34 +3146,6 @@
     "estado": "activa",
     "isla": "Tenerife",
     "FechaEditado": "2026-12-08T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00 (probable)",
-    "lugar": "Plaza del Rosario",
-    "municipio": "Agüimes",
-    "artista": "Aseres, DJ Antonio Boada",
-    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
-    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "23:00 (probable)",
-    "lugar": "Recinto Ferial, Cruce de Arinaga",
-    "municipio": "Agüimes",
-    "artista": "Nichel B DJ, La Década Prodigiosa, Óscar Martínez DJ, Armonía Show, Airam Vega DJ, DJ Alejo Sánchez",
-    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
-    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria",
-    "FechaEditado": "2026-12-10T00:00:00Z"
   },
   {
     "fecha": "2026-12-31",
@@ -3329,6 +3373,19 @@
     "estado": "activa",
     "isla": "La Palma",
     "FechaEditado": "2026-12-10T00:00:00Z"
+  },
+  {
+    "fecha": "2027-01-05",
+    "hora": "22:30",
+    "lugar": "Plaza de La Alameda",
+    "municipio": "La Aldea de San Nicolás",
+    "artista": "Son Aldea, Swing del Mambo",
+    "fuente": "Programa Navidad La Aldea de San Nicolás 2026 (Radio Maspalomas)",
+    "fuente_url": "https://www.radiomaspalomas.es/eventos/programa-navidad-la-aldea-de-san-nicolas-2026/3949.html",
+    "formato": "Gran verbena",
+    "fecha_detectada": "2026-12-28T13:00:15Z",
+    "estado": "activa",
+    "isla": "Gran Canaria"
   },
   {
     "fecha": "2027-01-06",
