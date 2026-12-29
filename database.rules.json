@@ -16,6 +16,11 @@
       ".read": true,
       ".write": "auth != null && (auth.token.email === 'atrujimar@gmail.com' || auth.token.email === 'atrujimar@yahoo.com')"
     },
+    "mensajes-recibidos": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.email === 'atrujimar@gmail.com' || auth.token.email === 'atrujimar@yahoo.com')",
+      ".indexOn": ["fecha"]
+    },
     "visitas": {
       "total": {
         ".read": true,

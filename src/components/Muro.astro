@@ -1,0 +1,70 @@
+---
+// Muro cerrado: solo lectura de los últimos mensajes recibidos en Firebase.
+const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
+---
+<section class="muro" id="muro" aria-labelledby="muro-titulo">
+  <div class="muro-banner">
+    <h3 id="muro-titulo">💬 Muro Cerrado</h3>
+    <div><span class="muro-estado"><span class="muro-punto" aria-hidden="true"></span>Cerrado · Solo lectura</span></div>
+  </div>
+  <div class="muro-cuerpo">
+    <div class="muro-lista" id="muro-lista" aria-live="polite">
+      <p class="note muro-vacio">Cargando mensajes…</p>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ DB_URL }}>
+  (function () {
+    const listaEl = document.getElementById('muro-lista');
+    if (!listaEl) return;
+    const MAX_MENSAJES = 40;
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fechaLegible(valor) {
+      const m = String(valor || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return valor ? String(valor) : 'Sin fecha';
+      const d = new Date(`${m[1]}-${m[2]}-${m[3]}T12:00:00`);
+      if (isNaN(d)) return String(valor);
+      return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function pintar(mensajes) {
+      if (!mensajes.length) {
+        listaEl.innerHTML = '<p class="note muro-vacio">Todavía no hay mensajes.</p>';
+        return;
+      }
+      listaEl.innerHTML = mensajes.map((m) => `
+        <article class="muro-mensaje">
+          <p class="muro-mensaje-texto">${esc(m.mensaje)}</p>
+          <p class="muro-mensaje-fecha">${esc(fechaLegible(m.fecha))}</p>
+        </article>`).join('');
+    }
+
+    const control = new AbortController();
+    const corte = setTimeout(() => control.abort(), 4000);
+    fetch(`${DB_URL}/mensajes-recibidos.json`, { signal: control.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((datos) => {
+        const entradas = datos && typeof datos === 'object'
+          ? Object.entries(datos).map(([id, valor]) => ({ id, ...(valor && typeof valor === 'object' ? valor : {}) }))
+          : [];
+        const mensajes = entradas
+          .filter((m) => typeof m.mensaje === 'string' && m.mensaje.trim())
+          .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')) || String(b.id).localeCompare(String(a.id)))
+          .slice(0, MAX_MENSAJES);
+        pintar(mensajes);
+      })
+      .catch(() => {
+        listaEl.innerHTML = '<p class="note muro-vacio">No se pudieron cargar los mensajes.</p>';
+      })
+      .finally(() => clearTimeout(corte));
+  })();
+</script>

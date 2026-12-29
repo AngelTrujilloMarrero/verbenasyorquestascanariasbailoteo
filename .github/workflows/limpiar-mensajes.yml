@@ -1,0 +1,35 @@
+name: Limpiar mensajes antiguos del muro
+
+on:
+  schedule:
+    # Una vez al día, 05:00 UTC (05:00 en Canarias en invierno, 06:00 en verano).
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: limpieza-mensajes
+  cancel-in-progress: false
+
+jobs:
+  limpiar:
+    name: Borrar mensajes con más de 40 días
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Limpiar /mensajes-recibidos
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_AUTH_EMAIL: ${{ secrets.FIREBASE_AUTH_EMAIL }}
+          FIREBASE_AUTH_PASSWORD: ${{ secrets.FIREBASE_AUTH_PASSWORD }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/limpiar-mensajes.mjs ejecutar

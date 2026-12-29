@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Muro from '../components/Muro.astro';
 import verbenasLocal from '../../data/verbenas.json';
 import formacionesData from '../../data/formaciones.json';
 import aemetAvisosData from '../../data/aemet-avisos.json';
@@ -117,6 +118,8 @@ function textoInicialActualizacion() {
 
   <!-- Footer / Últimos movimientos, copiado de EventsList.tsx de la antigua web. -->
   <div class="movimientos-footer" id="movimientos-footer"></div>
+
+  <Muro />
 
   <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos }}>
     const listaEl = document.getElementById('lista');
