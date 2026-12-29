@@ -36,6 +36,24 @@ const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.fireb
       return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
+    const CAMPOS_EXTRA = [
+      ['publicacion', 'Publicación'],
+      ['baile', 'Baile'],
+      ['red', 'Red'],
+      ['donde', 'Dónde'],
+      ['formacion', 'Formación'],
+      ['perfil', 'Perfil'],
+    ];
+
+    function metaHtml(m) {
+      const filas = CAMPOS_EXTRA
+        .map(([campo, etiqueta]) => [etiqueta, String(m[campo] ?? '').trim()])
+        .filter(([, valor]) => valor);
+      if (!filas.length) return '';
+      return `<dl class="muro-mensaje-meta">${filas.map(([etiqueta, valor]) =>
+        `<div><dt>${esc(etiqueta)}</dt><dd>${esc(valor)}</dd></div>`).join('')}</dl>`;
+    }
+
     function pintar(mensajes) {
       if (!mensajes.length) {
         listaEl.innerHTML = '<p class="note muro-vacio">Todavía no hay mensajes.</p>';
@@ -48,6 +66,7 @@ const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.fireb
             <span class="muro-mensaje-fecha">${esc(fechaLegible(m.fecha))}</span>
           </div>
           <p class="muro-mensaje-texto">${esc(m.mensaje)}</p>
+          ${metaHtml(m)}
         </article>`).join('');
     }
 
