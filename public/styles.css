@@ -898,13 +898,17 @@ html[data-theme="light"] .visitas strong { color: #0f172a; }
 .muro-lista { display: grid; gap: .75rem; }
 .muro-mensaje { background: rgba(31,41,55,.75); border: 1px solid rgba(255,255,255,.08);
   border-radius: .9rem; padding: .85rem 1rem; }
+.muro-mensaje-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .25rem .75rem; margin-bottom: .45rem; }
+.muro-mensaje-autor { font-weight: 700; font-size: .9rem; color: #93c5fd; overflow-wrap: anywhere; }
 .muro-mensaje-texto { margin: 0; color: var(--gray-200, #e5e7eb); white-space: pre-wrap;
   overflow-wrap: anywhere; line-height: 1.5; }
-.muro-mensaje-fecha { margin: .45rem 0 0; font-size: .75rem; color: var(--gray-400);
+.muro-mensaje-fecha { font-size: .75rem; color: var(--gray-400);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .muro-vacio { margin: 0; text-align: center; padding: .75rem 0; }
 html[data-theme="light"] .muro { background: linear-gradient(to bottom right, #f8fafc, #e2e8f0, #f8fafc); }
 html[data-theme="light"] .muro-banner { background: linear-gradient(to right, #475569, #334155); }
 html[data-theme="light"] .muro-mensaje { background: #fff; border-color: #e2e8f0; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
+html[data-theme="light"] .muro-mensaje-autor { color: #1d4ed8; }
 html[data-theme="light"] .muro-mensaje-texto { color: #1e293b; }
 html[data-theme="light"] .muro-mensaje-fecha { color: #64748b; }

@@ -43,8 +43,11 @@ const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.fireb
       }
       listaEl.innerHTML = mensajes.map((m) => `
         <article class="muro-mensaje">
+          <div class="muro-mensaje-cab">
+            <span class="muro-mensaje-autor">${esc(m.usuario || m.autor || 'Anónimo')}</span>
+            <span class="muro-mensaje-fecha">${esc(fechaLegible(m.fecha))}</span>
+          </div>
           <p class="muro-mensaje-texto">${esc(m.mensaje)}</p>
-          <p class="muro-mensaje-fecha">${esc(fechaLegible(m.fecha))}</p>
         </article>`).join('');
     }
 
