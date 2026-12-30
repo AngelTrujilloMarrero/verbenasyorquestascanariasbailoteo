@@ -10,6 +10,7 @@
 //      (las mismas credenciales del panel admin).
 //   2. FIREBASE_SERVICE_ACCOUNT (JSON de cuenta de servicio).
 // La fecha de cada mensaje es el campo `fecha` (YYYY-MM-DD).
+import { appendFileSync } from 'node:fs';
 import { createSign } from 'node:crypto';
 
 const DIAS_RETENCION = 40;
@@ -17,6 +18,9 @@ const RUTA = 'mensajes-recibidos';
 const DB_POR_DEFECTO = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 const modo = process.argv[2] ?? 'plan';
 const ejecutar = modo === 'ejecutar';
+// En GitHub Actions el cron pasa PERMITIR_SIN_CREDENCIALES=1: si faltan los
+// secretos se avisa en el resumen y el workflow termina en verde sin tocar la base.
+const permitirSinCredenciales = process.env.PERMITIR_SIN_CREDENCIALES === '1';
 if (modo !== 'plan' && modo !== 'ejecutar') {
   console.error('Uso: node scripts/limpiar-mensajes.mjs [plan|ejecutar]');
   process.exit(1);
@@ -64,6 +68,13 @@ async function tokenServicio(cuenta) {
   return j.access_token;
 }
 
+function hayCredenciales() {
+  const apiKey = process.env.FIREBASE_API_KEY || '';
+  const email = process.env.FIREBASE_AUTH_EMAIL || '';
+  const password = process.env.FIREBASE_AUTH_PASSWORD || '';
+  return Boolean((apiKey && email && password) || process.env.FIREBASE_SERVICE_ACCOUNT);
+}
+
 async function autenticar() {
   const apiKey = process.env.FIREBASE_API_KEY || '';
   const email = process.env.FIREBASE_AUTH_EMAIL || '';
@@ -99,6 +110,24 @@ async function autenticar() {
 }
 
 async function main() {
+  if (!hayCredenciales()) {
+    const motivos = 'Faltan credenciales: define FIREBASE_API_KEY, FIREBASE_AUTH_EMAIL y FIREBASE_AUTH_PASSWORD, o FIREBASE_SERVICE_ACCOUNT.';
+    if (!permitirSinCredenciales) throw new Error(motivos);
+    const aviso = `Limpieza de mensajes omitida: ${motivos} No se ha tocado la base.`;
+    console.warn(aviso);
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      console.log(`::warning title=Limpieza de mensajes omitida::${aviso}`);
+    }
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      try {
+        appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Limpieza de mensajes omitida\n\n${aviso}\n`);
+      } catch {
+        // Si no se puede escribir el resumen, el aviso ya está en el log.
+      }
+    }
+    return;
+  }
+
   const databaseURL = (process.env.FIREBASE_DATABASE_URL || DB_POR_DEFECTO).replace(/\/$/, '');
   const { parametro, token } = await autenticar();
   const url = (ruta) => `${databaseURL}/${ruta}.json?${parametro}=${encodeURIComponent(token)}`;
