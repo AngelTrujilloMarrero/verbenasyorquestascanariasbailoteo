@@ -17,6 +17,7 @@ jobs:
   limpiar:
     name: Borrar mensajes con más de 40 días
     runs-on: ubuntu-latest
+    environment: FIREBASE
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v7
@@ -28,9 +29,12 @@ jobs:
 
       - name: Limpiar /mensajes-recibidos
         env:
-          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
-          FIREBASE_AUTH_EMAIL: ${{ secrets.FIREBASE_AUTH_EMAIL }}
-          FIREBASE_AUTH_PASSWORD: ${{ secrets.FIREBASE_AUTH_PASSWORD }}
+          # El entorno FIREBASE guarda USUARIO (email admin), CONTRASENIA y la
+          # FIREBASE_API_KEY (la clave web pública del panel). Se admiten también
+          # como secretos con los nombres FIREBASE_* por compatibilidad.
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY || secrets.FIREBASE_API_KEY }}
+          FIREBASE_AUTH_EMAIL: ${{ vars.USUARIO || secrets.FIREBASE_AUTH_EMAIL }}
+          FIREBASE_AUTH_PASSWORD: ${{ secrets.CONTRASENIA || vars.CONTRASENIA || secrets.FIREBASE_AUTH_PASSWORD }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           PERMITIR_SIN_CREDENCIALES: '1'
         run: node scripts/limpiar-mensajes.mjs ejecutar
