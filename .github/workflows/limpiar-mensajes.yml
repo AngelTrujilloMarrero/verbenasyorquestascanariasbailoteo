@@ -29,11 +29,11 @@ jobs:
 
       - name: Limpiar /mensajes-recibidos
         env:
-          # El entorno FIREBASE guarda USUARIO (email admin), CONTRASENIA y la
-          # FIREBASE_API_KEY (la clave web pública del panel). Se admiten también
-          # como secretos con los nombres FIREBASE_* por compatibilidad.
+          # El entorno FIREBASE guarda los secretos USUARIO (email admin) y
+          # CONTRASENIA, y la variable FIREBASE_API_KEY (clave web pública del
+          # panel). Se admiten también los antiguos secretos FIREBASE_*.
           FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY || secrets.FIREBASE_API_KEY }}
-          FIREBASE_AUTH_EMAIL: ${{ vars.USUARIO || secrets.FIREBASE_AUTH_EMAIL }}
+          FIREBASE_AUTH_EMAIL: ${{ secrets.USUARIO || vars.USUARIO || secrets.FIREBASE_AUTH_EMAIL }}
           FIREBASE_AUTH_PASSWORD: ${{ secrets.CONTRASENIA || vars.CONTRASENIA || secrets.FIREBASE_AUTH_PASSWORD }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           PERMITIR_SIN_CREDENCIALES: '1'
