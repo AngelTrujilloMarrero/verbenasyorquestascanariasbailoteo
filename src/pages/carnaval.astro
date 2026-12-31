@@ -385,11 +385,13 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
     }
     function leerPublico(ruta) {
       return fetch(`${DB_URL}/${ruta}.json`, { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null);
+        .then((r) => (r.ok ? r.json() : undefined))
+        .catch(() => undefined);
     }
     Promise.allSettled([leerPublico('noticias-carnaval'), leerPublico('verbenas')]).then(([rn, rv]) => {
-      if (rn.status === 'fulfilled' && rn.value !== null && typeof rn.value === 'object') {
+      // undefined = fallo de red: se conserva la copia del build. null = nodo
+      // vacío tras la limpieza: se oculta la sección de noticias.
+      if (rn.status === 'fulfilled' && rn.value !== undefined) {
         pintarNoticias(ordenarNoticias(normalizarNoticias(rn.value)));
       }
       if (rv.status === 'fulfilled' && rv.value !== null && typeof rv.value === 'object') {

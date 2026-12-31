@@ -1,0 +1,53 @@
+name: Limpiar noticias de Carnaval al cerrar la temporada
+
+on:
+  schedule:
+    # 15 de marzo a las 23:30 UTC (23:30 en Canarias): al terminar el último
+    # día activo de la sección de Carnaval (1 de enero - 15 de marzo).
+    - cron: '30 23 15 3 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: limpieza-noticias-carnaval
+  cancel-in-progress: false
+
+jobs:
+  limpiar:
+    name: Borrar noticias de Carnaval y vaciar el respaldo
+    runs-on: ubuntu-latest
+    environment: FIREBASE
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Limpiar /noticias-carnaval
+        env:
+          # El entorno FIREBASE guarda los secretos USUARIO (email admin) y
+          # CONTRASENIA, y la variable FIREBASE_API_KEY (clave web pública del
+          # panel). Se admiten también los antiguos secretos FIREBASE_*.
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY || secrets.FIREBASE_API_KEY }}
+          FIREBASE_AUTH_EMAIL: ${{ secrets.USUARIO || vars.USUARIO || secrets.FIREBASE_AUTH_EMAIL }}
+          FIREBASE_AUTH_PASSWORD: ${{ secrets.CONTRASENIA || vars.CONTRASENIA || secrets.FIREBASE_AUTH_PASSWORD }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PERMITIR_SIN_CREDENCIALES: '1'
+        run: node scripts/limpiar-noticias-carnaval.mjs ejecutar
+
+      - name: Subir el respaldo vacío si hay cambios
+        run: |
+          if git diff --quiet -- data/noticias-carnaval.json; then
+            echo "Sin cambios en data/noticias-carnaval.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/noticias-carnaval.json
+          git commit -m "Limpiar noticias de Carnaval al cerrar la temporada"
+          git push
