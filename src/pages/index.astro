@@ -6,6 +6,7 @@ import formacionesData from '../../data/formaciones.json';
 import aemetAvisosData from '../../data/aemet-avisos.json';
 import { completarCambios } from '../../scripts/lib/cambios-git.mjs';
 import { ISLAS, BUSES_POR_ISLA, COORDS } from '../data/islas-constantes.mjs';
+import { TAXIS_POR_MUNICIPIO, DIRECTORIOS_TAXI, FUENTES_TAXI, TAXIS_POR_ISLA } from '../data/taxis-canarias.mjs';
 
 // Base de datos del año pasado (estadísticas 2024-2025), la misma que usa
 // Formaciones: nombre canónico, cuentas/alias y recuentos por año. En la
@@ -109,7 +110,7 @@ function textoInicialActualizacion() {
 
   <Muro />
 
-  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos, BUSES_POR_ISLA, COORDS }}>
+  <script define:vars={{ local, DB_URL, formacionesDB, base, ISLAS, aemetAvisos, BUSES_POR_ISLA, COORDS, TAXIS_POR_MUNICIPIO, DIRECTORIOS_TAXI, FUENTES_TAXI, TAXIS_POR_ISLA }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
     const contadorEl = document.getElementById('contador');
@@ -594,6 +595,21 @@ function textoInicialActualizacion() {
       const info = BUSES_POR_ISLA[v.isla || 'Tenerife'] || BUSES_POR_ISLA['Tenerife'];
       return (info.porMunicipio && info.porMunicipio[textoPlano(v.municipio)]) || info;
     }
+    // Taxi del municipio de la verbena: teléfono de la centralita local (o de
+    // la isla como respaldo), directorio de taxis y búsqueda de paradas en el
+    // mapa. Los tres puntos se muestran al desplegar la tarjeta.
+    function taxiDe(v) {
+      const isla = v.isla || 'Tenerife';
+      const municipio = v.municipio || '';
+      const clave = `${isla}|${textoPlano(municipio)}`;
+      const telLocal = TAXIS_POR_MUNICIPIO[clave] || '';
+      const tel = telLocal || TAXIS_POR_ISLA[isla] || '';
+      const slug = textoPlano(municipio).replace(/ /g, '-');
+      const web = FUENTES_TAXI[clave] || DIRECTORIOS_TAXI[slug]
+        || `https://www.google.com/search?q=${encodeURIComponent(`radiotaxi ${municipio} ${isla} teléfono`)}`;
+      const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`taxi ${municipio} ${isla}`)}`;
+      return { tel, web, maps, esLocal: Boolean(telLocal) };
+    }
     function mapsLink(v) {
       const q = encodeURIComponent([v.lugar, v.municipio, v.isla || 'Tenerife'].filter(Boolean).join(', '));
       return `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=transit`;
@@ -709,6 +725,7 @@ function textoInicialActualizacion() {
               // (icono + nombre); con una isla elegida es redundante.
               const islaInfo = ISLAS.find((x) => x.slug === (v.isla || 'Tenerife')) || ISLAS[0];
               const bus = busDe(v);
+              const taxi = taxiDe(v);
               const islaHtml = !islaSel ? `<span class="pildora pildora-azul card-isla"><img src="${base}islas/${islaInfo.icono}" alt="" width="16" height="16" loading="lazy" />${esc(islaInfo.nombre)}</span>` : '';
               return `
             <li class="card ${cls}" data-id="${id}">
@@ -732,11 +749,13 @@ function textoInicialActualizacion() {
                 ${v.fuente ? `<p>Fuente: ${esc(v.fuente)}${v.formato ? ` (${esc(v.formato)})` : ''}</p>` : ''}
                 <div class="botones">
                   <a class="boton boton-bus" href="${esc(bus.url)}" target="_blank" rel="noopener" title="Líneas y horarios de ${esc(bus.nombre)} en ${esc(islaInfo.nombre)}">🚌 ${esc(bus.nombre)}</a>
+                  ${taxi.tel ? `<a class="boton boton-taxi" href="tel:+34${esc(taxi.tel)}" title="${taxi.esLocal ? `Pedir un taxi en ${esc(v.municipio)}` : `Taxi de ${esc(islaInfo.nombre)}: llama a la centralita de ${esc(v.municipio || islaInfo.nombre)}`}">🚕 Taxi ${esc(taxi.tel.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3'))}</a>` : ''}
                   <a class="boton boton-maps" href="${mapsLink(v)}" target="_blank" rel="noopener">🚏 Ruta en guagua</a>
                   <a class="boton boton-maps" href="${driveLink(v)}" target="_blank" rel="noopener">🧭 Cómo llegar</a>
                   ${v.fuente_url ? `<a class="boton boton-fuente" href="${esc(v.fuente_url)}" target="_blank" rel="noopener">Fuente original ↗</a>` : ''}
                 </div>
-                <p class="note" style="margin-top:.75rem">Recomendamos visitar las redes sociales oficiales de las orquestas para confirmar horarios y posibles cambios de última hora.</p>
+                <p class="note" style="margin-top:.75rem">Recomendamos visitar las redes sociales oficiales de las orquestas para confirmar horarios y posibles cambios de última hora.<br />
+                  🚕 <a href="${esc(taxi.web)}" target="_blank" rel="noopener">Directorio de taxis de ${esc(v.municipio || islaInfo.nombre)} ↗</a> · <a href="${esc(taxi.maps)}" target="_blank" rel="noopener">Paradas de taxi en el mapa ↗</a></p>
               </div>` : ''}
               <button type="button" class="card-mas" aria-expanded="${open}" aria-label="${open ? 'Ocultar' : 'Más'} información: ${esc(nombresBD || v.artista || 'Verbena')}, ${esc(v.municipio)}">${open ? 'Ocultar' : 'Más información'} ${icono('chevron')}</button>
             </li>`;

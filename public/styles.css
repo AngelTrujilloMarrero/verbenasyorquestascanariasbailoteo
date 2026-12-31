@@ -140,6 +140,7 @@ h1, h2, h3 { color: #fff; }
 .boton { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem;
   font-size: .875rem; font-weight: 500; text-decoration: none; border: 1px solid; }
 .boton-bus { background: rgba(20,83,45,.5); color: #86efac; border-color: rgba(34,197,94,.3); }
+.boton-taxi { background: rgba(120,53,15,.5); color: #fcd34d; border-color: rgba(245,158,11,.35); }
 .boton-maps { background: rgba(6,95,70,.5); color: #6ee7b7; border-color: rgba(16,185,129,.3); }
 .boton-fuente { background: rgba(30,58,138,.5); color: #93c5fd; border-color: rgba(59,130,246,.3); }
 .empty { background: rgba(31,41,55,.5); border: 1px solid var(--gray-700); border-radius: .75rem;
@@ -697,6 +698,7 @@ html[data-theme="light"] .card-detalle h4 { color: #1d4ed8; }
 html[data-theme="light"] .card-detalle p { color: #334155; }
 html[data-theme="light"] .botones { border-top-color: #e2e8f0; }
 html[data-theme="light"] .boton-bus { background: #dcfce7; color: #166534; border-color: rgba(22,163,74,.3); }
+html[data-theme="light"] .boton-taxi { background: #fef3c7; color: #92400e; border-color: rgba(217,119,6,.3); }
 html[data-theme="light"] .boton-maps { background: #d1fae5; color: #047857; border-color: rgba(5,150,105,.3); }
 html[data-theme="light"] .boton-fuente { background: #dbeafe; color: #1d4ed8; border-color: rgba(37,99,235,.3); }
 html[data-theme="light"] .empty { background: #fff; border-color: #cbd5e1; }
