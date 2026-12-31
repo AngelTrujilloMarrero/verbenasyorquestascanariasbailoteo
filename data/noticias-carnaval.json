@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "fecha_detectada": "2026-12-31T13:49:48Z",
+    "titulo": "Carnaval de Puntallana 2027: 5 y 6 de marzo, votación de temática",
+    "resumen": "El Ayuntamiento de Puntallana anuncia el Carnaval 2027 para el 5 y 6 de marzo de 2027 y abre votación de temática (Antiguo Egipto, África, Juegos Olímpicos, Bajo el mar, El Lejano Oeste, Piratas) hasta el 7 de enero; sin hora ni artistas de baile anunciados.",
+    "municipio": "Puntallana",
+    "isla": "La Palma",
+    "fuente": "Ayuntamiento de Puntallana (Facebook)",
+    "fuente_url": "https://puntallana.es/2026/12/carnaval-2027/"
+  },
+  {
+    "fecha_detectada": "2026-12-31T13:49:48Z",
+    "titulo": "Los Llanos de Aridane presenta el cartel de los Carnavales 2027",
+    "resumen": "Presentado el cartel de los Carnavales 2027 de Los Llanos de Aridane, «Bajo la Carpa del Carnaval», obra de Andrea Saray Coello; sin fechas ni actos de baile anunciados todavía.",
+    "municipio": "Los Llanos de Aridane",
+    "isla": "La Palma",
+    "fuente": "Ayuntamiento de Los Llanos de Aridane (Facebook)",
+    "fuente_url": "https://www.facebook.com/AyuntamientoLlanosAridane/posts/pfbid02fxguoS6pb32LtA2CKDJ8HQFF6ixK9EnABXTi3CHZKNan9GxPSUo4YziHL9g7WkaBl"
+  }
+]
