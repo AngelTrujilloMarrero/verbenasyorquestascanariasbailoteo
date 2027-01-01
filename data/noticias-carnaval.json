@@ -1,5 +1,41 @@
 [
   {
+    "fecha_detectada": "2027-01-01T12:17:21Z",
+    "titulo": "Carnaval de Arrecife 2027: orden de murgas y comparsas sorteado",
+    "resumen": "El Ayuntamiento de Arrecife publica el orden de actuación sorteado: murgas infantiles el 30 de enero (Los Noveleros, Los Chau Chau, Los Titiñecos), murgas adultas el 1 y 2 de febrero con final el 5, y comparsas el 4 de febrero (Los Yaiseros, Sur Caliente, Los Timanfeños, Los Cumbacheros); aún sin bailes ni artistas anunciados.",
+    "municipio": "Arrecife",
+    "isla": "Lanzarote",
+    "fuente": "Ayuntamiento de Arrecife (Facebook)",
+    "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0NbmoFHz2HtsZUYJnX4zEyzR9MvX8eWJYmBipPQAGp6fw3TcDwpWwDdePr86D89tgl&id=100069268327330"
+  },
+  {
+    "fecha_detectada": "2027-01-01T12:01:21Z",
+    "titulo": "Carnaval de Puerto del Carmen 2027: del 12 al 14 de febrero, tema «La magia del circo»",
+    "resumen": "El Ayuntamiento de Tías anuncia el Carnaval de Puerto del Carmen 2027, del 12 al 14 de febrero, con la temática «La magia del circo» y cartel presentado en la Avenida de las Playas; aún sin programa de bailes ni artistas anunciados.",
+    "municipio": "Tías",
+    "isla": "Lanzarote",
+    "fuente": "Ayuntamiento de Tías (Instagram @ayuntamientodetias)",
+    "fuente_url": "https://www.instagram.com/p/DhnPesljfpV/"
+  },
+  {
+    "fecha_detectada": "2027-01-01T10:08:26Z",
+    "titulo": "Carnaval Internacional de Puerto de la Cruz 2027: tema «Bajo el mar»",
+    "resumen": "La cuenta del Carnaval de Puerto de la Cruz anuncia el tema de 2027, «Bajo el mar», y que ya hay fechas clave y dossier de la Concejalía de Turismo con la programación (cabalgatas, galas, Gran Coso, Mascarita Ponte Tacón); el texto de la publicación no detalla las fechas concretas ni bailes con artistas.",
+    "municipio": "Puerto de la Cruz",
+    "isla": "Tenerife",
+    "fuente": "Carnaval Puerto de la Cruz (Instagram @carnavalpuertodelacruz, vía @ayuntamientopuerto)",
+    "fuente_url": "https://www.instagram.com/p/DhX3urIDMtk/"
+  },
+  {
+    "fecha_detectada": "2027-01-01T10:05:21Z",
+    "titulo": "Carnaval de Icod de los Vinos 2027: tema «El gran musical» y fechas principales",
+    "resumen": "El Ayuntamiento de Icod de los Vinos anuncia el tema del Carnaval 2027, «El gran musical», aprobado por la Comisión Mixta, con fechas: 23 de febrero Pregón, 26 de febrero Gran Gala, 28 de febrero Coso Apoteosis, 4 de marzo Gala Drag Queen y Transformismo, 5 de marzo Certamen de Murgas icodenses y 6 de marzo Entierro de la Sardina; el resto de fechas se conocerán próximamente, sin baile ni artistas anunciados.",
+    "municipio": "Icod de los Vinos",
+    "isla": "Tenerife",
+    "fuente": "Ayuntamiento de Icod de los Vinos (Instagram @icod_vinos)",
+    "fuente_url": "https://www.instagram.com/p/DhfE7X3F8AG/"
+  },
+  {
     "fecha_detectada": "2026-12-31T13:49:48Z",
     "titulo": "Carnaval de Puntallana 2027: 5 y 6 de marzo, votación de temática",
     "resumen": "El Ayuntamiento de Puntallana anuncia el Carnaval 2027 para el 5 y 6 de marzo de 2027 y abre votación de temática (Antiguo Egipto, África, Juegos Olímpicos, Bajo el mar, El Lejano Oeste, Piratas) hasta el 7 de enero; sin hora ni artistas de baile anunciados.",

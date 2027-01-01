@@ -3529,6 +3529,19 @@
     "FechaEditado": "2026-12-16T00:00:00Z"
   },
   {
+    "fecha": "2027-01-02",
+    "hora": "22:00",
+    "lugar": "Plaza del pueblo, Tindaya",
+    "municipio": "La Oliva",
+    "artista": "Armonía Show, Chicas del Klan, Kandela",
+    "fuente": "Ayuntamiento de La Oliva — Fiestas de Reyes de Tindaya (vía Macaronesia Fuerteventura)",
+    "fuente_url": "https://macaronesiafuerteventura.com/fiestas-reyes-tindaya-2027/",
+    "formato": "Verbena",
+    "fecha_detectada": "2026-12-31T16:06:54Z",
+    "estado": "activa",
+    "isla": "Fuerteventura"
+  },
+  {
     "fecha": "2027-01-03",
     "hora": "18:00",
     "lugar": "Plaza de la Constitución",
@@ -3586,6 +3599,19 @@
   },
   {
     "fecha": "2027-01-05",
+    "hora": "22:00",
+    "lugar": "Plaza del pueblo, Tindaya",
+    "municipio": "La Oliva",
+    "artista": "Grupo Bomba, Nuevo Klan, Klibre",
+    "fuente": "Ayuntamiento de La Oliva — Fiestas de Reyes de Tindaya (vía Macaronesia Fuerteventura)",
+    "fuente_url": "https://macaronesiafuerteventura.com/fiestas-reyes-tindaya-2027/",
+    "formato": "Verbena",
+    "fecha_detectada": "2026-12-31T16:06:54Z",
+    "estado": "activa",
+    "isla": "Fuerteventura"
+  },
+  {
+    "fecha": "2027-01-05",
     "hora": "22:30",
     "lugar": "Plaza Baltasar Martín, Santo Domingo",
     "municipio": "Garafía",
@@ -3631,6 +3657,48 @@
       "fuente",
       "fuente_url"
     ]
+  },
+  {
+    "fecha": "2027-02-12",
+    "hora": "22:00",
+    "lugar": "Plaza Varadero, Puerto del Carmen",
+    "municipio": "Tías",
+    "artista": "Edwin Rivera, Maquinaria Band, DJ Ángel Pérez",
+    "fuente": "Ayuntamiento de Tías (web oficial) — Programa Carnaval Puerto del Carmen 2027",
+    "fuente_url": "https://www.ayuntamientodetias.es/tias-presenta-el-cartel-del-carnaval-de-puerto-del-carmen-2027-dedicado-a-la-magia-del-circo/",
+    "formato": "Baile de Carnaval",
+    "fecha_detectada": "2027-01-01T12:17:05Z",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2027-01-01T12:52:49Z"
+  },
+  {
+    "fecha": "2027-02-13",
+    "hora": "20:00",
+    "lugar": "Plaza Varadero, Puerto del Carmen",
+    "municipio": "Tías",
+    "artista": "Maquinaria Band, Combo Dominicano, Dani Valiente, Puro Relajo",
+    "fuente": "Ayuntamiento de Tías (web oficial) — Programa Carnaval Puerto del Carmen 2027",
+    "fuente_url": "https://www.ayuntamientodetias.es/tias-presenta-el-cartel-del-carnaval-de-puerto-del-carmen-2027-dedicado-a-la-magia-del-circo/",
+    "formato": "Baile de Carnaval",
+    "fecha_detectada": "2027-01-01T12:17:05Z",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2027-01-01T12:52:49Z"
+  },
+  {
+    "fecha": "2027-02-14",
+    "hora": "11:30",
+    "lugar": "Plaza Varadero, Puerto del Carmen",
+    "municipio": "Tías",
+    "artista": "Puro Relajo, Combo Dominicano, L4S Ku4tro",
+    "fuente": "Ayuntamiento de Tías (web oficial) — Programa Carnaval Puerto del Carmen 2027",
+    "fuente_url": "https://www.ayuntamientodetias.es/tias-presenta-el-cartel-del-carnaval-de-puerto-del-carmen-2027-dedicado-a-la-magia-del-circo/",
+    "formato": "Carnaval",
+    "fecha_detectada": "2027-01-01T12:17:05Z",
+    "estado": "activa",
+    "isla": "Lanzarote",
+    "FechaEditado": "2027-01-01T12:52:49Z"
   },
   {
     "fecha": "2027-02-22",
