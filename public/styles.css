@@ -420,7 +420,12 @@ th { color: #fff; background: rgba(255,255,255,.03); }
 .claro { background: #f9fafb; color: #111827; }
 .claro h1, .claro h2, .claro h3 { color: #111827; }
 .claro .lead { color: #6b7280; }
-.carnaval-cab { background: var(--navy); color: #fff; padding: 3rem 1rem; text-align: center;
+/* El wrap solapa 2rem con la cabecera azul: fondo claro para que los títulos
+   negros de las secciones se lean bien en vez de quedar sobre el azul oscuro. */
+.claro > .wrap { background: #f9fafb; border-radius: 2rem 2rem 0 0; padding: 1.5rem 1rem 0; }
+.carnaval-cab { background: var(--navy); color: #fff; min-height: 14rem;
+  padding: 2.5rem 1rem 4.5rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   border-radius: 0 0 2rem 2rem; box-shadow: 0 10px 15px rgba(0,0,0,.2); position: relative; overflow: hidden; }
 .carnaval-cab h1 { font-family: Orbitron, sans-serif; color: #fff; font-size: 1.9rem; margin: 0 0 .5rem; }
 @media (min-width: 768px) { .carnaval-cab h1 { font-size: 3rem; } }
@@ -444,7 +449,6 @@ th { color: #fff; background: rgba(255,255,255,.03); }
   margin: 0 0 .25rem; display: flex; align-items: center; gap: .5rem; color: #111827; }
 .carnaval-seccion-sub { color: #6b7280; font-size: .9rem; margin: 0 0 1rem; }
 .lista-noticias, .lista-eventos-carnaval { display: grid; gap: .75rem; }
-@media (min-width: 768px) { .lista-eventos-carnaval { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .noticia-carnaval, .carnaval-evento { margin-bottom: 0; }
 .noticia-cab, .carnaval-evento-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .35rem; }
 .noticia-lugar { display: inline-flex; align-items: center; gap: .3rem; color: #4b5563; font-size: .8rem; font-weight: 600; }
@@ -454,6 +458,14 @@ th { color: #fff; background: rgba(255,255,255,.03); }
 .noticia-fuente a:hover, .carnaval-evento-fuente:hover { text-decoration: underline; }
 .carnaval-evento-formato { font-size: .78rem; color: #6b7280 !important; font-weight: 700;
   text-transform: uppercase; letter-spacing: .04em; }
+.carnaval-subtitulo { font-size: .95rem; font-weight: 700; color: #4b5563; margin: 1rem 0 .6rem; }
+.horarios-dia { margin: 0 0 1.5rem; }
+.horarios-dia-titulo { font-family: Orbitron, sans-serif; font-size: 1.05rem; margin: 0 0 .75rem; color: #1e3a8a; }
+.horarios-escenarios { display: grid; gap: .75rem; }
+@media (min-width: 768px) { .horarios-escenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.horario-escenario { margin-bottom: 0; }
+.horario-escenario-nombre { font-weight: 700; color: #1f2937 !important; margin: 0 0 .5rem !important; }
+.horario-horas { display: flex; flex-wrap: wrap; gap: .4rem; }
 
 /* Footer (App.tsx) */
 .site-footer { background: var(--gray-900); color: #fff; padding: 1.25rem 1rem 2.5rem; text-align: center; position: relative; }

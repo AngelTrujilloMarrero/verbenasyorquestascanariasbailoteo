@@ -4,23 +4,67 @@ import programa from '../../data/carnaval-2026.json';
 import noticiasRepo from '../../data/noticias-carnaval.json';
 import verbenasRepo from '../../data/verbenas.json';
 
-// Programación tal cual estaba en CarnavalPage.tsx del antiguo:
-// Carnaval de Santa Cruz de Tenerife 2026, del viernes 13 al domingo 22 de febrero.
-const dias = [...new Set((programa as any[]).map((e) => e.day))];
+// El cartel de 2027 aún no está publicado. Del programa de 2026 solo se
+// conservan días, escenarios y horarios como referencia, sin artistas;
+// cada día se ubica en su fecha real del Carnaval de Santa Cruz 2027
+// (calle: 19–28 de febrero, Coso el martes 23). Cuando salga la programación
+// oficial de 2027 habrá que ajustar días, escenarios y horarios.
+const DIAS_2027: Record<string, string> = {
+  'Viernes 13': '2027-02-19',
+  'Sábado 14': '2027-02-20',
+  'Domingo 15': '2027-02-21',
+  'Lunes 16': '2027-02-22',
+  'Martes 17': '2027-02-23',
+  'Miércoles 18': '2027-02-24',
+  'Viernes 20': '2027-02-26',
+  'Sábado 21': '2027-02-27',
+  'Domingo 22': '2027-02-28',
+};
+function etiquetaDia2027(fecha: string): string {
+  const d = new Date(`${fecha}T12:00:00Z`);
+  const semana = d.toLocaleDateString('es-ES', { timeZone: 'Atlantic/Canary', weekday: 'long' });
+  return `${semana.charAt(0).toUpperCase()}${semana.slice(1)} ${Number(fecha.slice(8))} de febrero`;
+}
+function normalizarEscenario(stage: unknown): string {
+  const s = String(stage || '').trim();
+  if (/plaza de la candelaria/i.test(s)) return 'Plaza de La Candelaria';
+  if (/calle (de la )?noria/i.test(s)) return 'Calle de la Noria';
+  return s || 'Escenario por confirmar';
+}
+function ordenHora(time: string): number {
+  const m = String(time || '').match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return 9999;
+  const h = Number(m[1]);
+  // Las horas de la madrugada van después de la noche anterior.
+  return (h < 6 ? h + 24 : h) * 60 + Number(m[2]);
+}
+const dias = Object.values(DIAS_2027).sort();
+const horariosPorDia = dias.map((fecha) => {
+  const dia2026 = Object.keys(DIAS_2027).find((k) => DIAS_2027[k] === fecha)!;
+  const porEscenario = new Map<string, Set<string>>();
+  (programa as any[]).filter((e) => e.day === dia2026).forEach((e) => {
+    const escenario = normalizarEscenario(e.stage);
+    if (!porEscenario.has(escenario)) porEscenario.set(escenario, new Set());
+    const hora = String(e.time || '').trim();
+    if (hora) porEscenario.get(escenario)!.add(hora);
+  });
+  return {
+    fecha,
+    dia: etiquetaDia2027(fecha),
+    escenarios: [...porEscenario.entries()].map(([escenario, horas]) => ({
+      escenario,
+      horas: [...horas].sort((a, b) => ordenHora(a) - ordenHora(b) || a.localeCompare(b)),
+    })),
+  };
+});
 
-const base = import.meta.env.BASE_URL;
 const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
 
-// Fechas del Carnaval del programa cargado (13–22 de febrero de 2026). Si en
-// el futuro los actos del programa traen `fecha`, se usan esas fechas.
-// Además de los eventos con formato «Carnaval», se muestran en esta sección
-// los que caigan dentro de este intervalo.
-const fechasPrograma = (programa as any[])
-  .map((e) => String(e?.fecha || e?.date || ''))
-  .filter((f) => /^\d{4}-\d{2}-\d{2}$/.test(f))
-  .sort();
-const CARNAVAL_DESDE = fechasPrograma[0] || '2026-02-13';
-const CARNAVAL_HASTA = fechasPrograma[fechasPrograma.length - 1] || '2026-02-22';
+// Tramo de calle del Carnaval de Santa Cruz 2027 (19–28 de febrero). Además
+// de los eventos con formato «Carnaval», se muestran en esta sección los que
+// caigan dentro de este intervalo; el Jueves 25 no tiene referencia de 2026.
+const CARNAVAL_DESDE = dias[0] || '2027-02-19';
+const CARNAVAL_HASTA = dias[dias.length - 1] || '2027-02-28';
 
 function urlSegura(valor: unknown): string {
   const url = String(valor || '').trim();
@@ -94,8 +138,8 @@ function esEventoCarnaval(v: any): boolean {
   if (/carnaval/i.test(String(v.formato || ''))) return true;
   const fecha = String(v.fecha || '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return false;
-  // Mismo tramo de fechas del programa (13–22 de febrero), sin atarlo al año
-  // del programa para que sirva también en la temporada siguiente.
+  // Mismo tramo de fechas del Carnaval de Santa Cruz 2027 (19–28 de febrero),
+  // sin atarlo al año para que sirva también en temporadas siguientes.
   const diaMes = fecha.slice(5);
   return diaMes >= CARNAVAL_DESDE.slice(5) && diaMes <= CARNAVAL_HASTA.slice(5);
 }
@@ -125,93 +169,126 @@ function formatearDiaEvento(fecha: unknown): string {
     timeZone: 'Atlantic/Canary', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 }
+// Separa el Carnaval de Santa Cruz de Tenerife del resto de carnavales.
+// «Santa Cruz de La Palma» también existe, así que la isla manda.
+function esDeSantaCruz(item: any): boolean {
+  const isla = String(item.isla || '').trim();
+  if (isla && !/^tenerife$/i.test(isla)) return false;
+  const municipio = String(item.municipio || '').trim();
+  if (municipio) return /santa\s+cruz/i.test(municipio) && !/santa\s+cruz\s+de\s+la\s+palma/i.test(municipio);
+  if (isla) return false;
+  const titulo = String(item.titulo || '');
+  if (/santa\s+cruz\s+de\s+la\s+palma/i.test(titulo)) return false;
+  return /\bsanta\s+cruz\b/i.test(titulo);
+}
+function tarjetaNoticia(n: any): string {
+  const lugar = [n.municipio, n.isla].filter(Boolean).join(' · ');
+  const fuente = urlSegura(n.fuente_url)
+    ? `<p class="noticia-fuente"><a href="${urlSegura(n.fuente_url)}" target="_blank" rel="noopener noreferrer">${n.fuente || 'Ver noticia'} ↗</a></p>`
+    : (n.fuente ? `<p class="noticia-fuente">${n.fuente}</p>` : '');
+  return `<article class="tarjeta-clara noticia-carnaval">
+    <div class="noticia-cab">
+      <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${formatearFechaHoraCanaria(n.fecha_detectada)}</span>
+      ${lugar ? `<span class="noticia-lugar">📍 ${lugar}</span>` : ''}
+    </div>
+    <h3>${n.titulo || 'Noticia de Carnaval'}</h3>
+    ${n.resumen ? `<p>${n.resumen}</p>` : ''}
+    ${fuente}
+  </article>`;
+}
+function tarjetaEvento(e: any): string {
+  return `<article class="tarjeta-clara carnaval-evento">
+    <div class="carnaval-evento-cab">
+      <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${formatearDiaEvento(e.fecha)}</span>
+      ${e.hora ? `<span class="etiqueta-hora">🕘 ${e.hora} H</span>` : ''}
+    </div>
+    <h3>${e.artista || 'Baile de Carnaval'}</h3>
+    <p>📍 ${[e.lugar, e.municipio].filter(Boolean).join(', ')}${e.isla ? ` · ${e.isla}` : ''}</p>
+    ${e.formato ? `<p class="carnaval-evento-formato">🎭 ${e.formato}</p>` : ''}
+    ${urlSegura(e.fuente_url) ? `<p><a class="carnaval-evento-fuente" href="${urlSegura(e.fuente_url)}" target="_blank" rel="noopener noreferrer">${e.fuente || 'Ver fuente'} ↗</a></p>` : ''}
+  </article>`;
+}
 
 const noticiasIniciales = ordenarNoticias(normalizarNoticias(noticiasRepo));
 const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
+const grupos = [
+  { id: 'sc', noticias: noticiasIniciales.filter(esDeSantaCruz), eventos: eventosCarnavalIniciales.filter(esDeSantaCruz) },
+  { id: 'otros', noticias: noticiasIniciales.filter((n) => !esDeSantaCruz(n)), eventos: eventosCarnavalIniciales.filter((e) => !esDeSantaCruz(e)) },
+];
 ---
-<Layout title="Carnaval Santa Cruz · Verbenas y Orquestas Canarias Bailoteo" description="Noticias y programación oficial de bailes y actuaciones en la calle del Carnaval de Santa Cruz de Tenerife.">
+<Layout title="Carnavales de Canarias · Verbenas y Orquestas Canarias Bailoteo" description="Noticias y bailes del Carnaval de Santa Cruz de Tenerife y del resto de Canarias.">
   <div class="claro">
     <div class="carnaval-cab">
-      <p><a href={`${base}`} style="color:#93c5fd">← Volver a la lista</a></p>
-      <h1>Carnaval Santa Cruz</h1>
-      <p>Noticias y programación oficial de bailes y actuaciones en la calle</p>
+      <h1>Carnavales de Canarias</h1>
+      <p>Noticias y bailes del Carnaval de Santa Cruz de Tenerife y del resto de islas</p>
       <p id="fuera-temporada" style="display:none;margin-top:1rem;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:.5rem;padding:.75rem 1rem">El Carnaval vuelve en enero: esta sección solo está activa entre enero y mitad de marzo.</p>
     </div>
 
     <div class="wrap" style="margin-top:-2rem;position:relative;z-index:2">
-      <section id="seccion-noticias" class="carnaval-seccion" style={noticiasIniciales.length ? '' : 'display:none'}>
-        <h2 class="carnaval-seccion-titulo">📰 Noticias de Carnaval</h2>
-        <p class="carnaval-seccion-sub">Novedades guardadas en los barridos, de la más reciente a la más antigua.</p>
-        <div id="lista-noticias" class="lista-noticias">
-          {noticiasIniciales.map((n) => (
-            <article class="tarjeta-clara noticia-carnaval">
-              <div class="noticia-cab">
-                <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> {formatearFechaHoraCanaria(n.fecha_detectada)}</span>
-                {(n.municipio || n.isla) && (
-                  <span class="noticia-lugar">📍 {[n.municipio, n.isla].filter(Boolean).join(' · ')}</span>
-                )}
-              </div>
-              <h3>{n.titulo || 'Noticia de Carnaval'}</h3>
-              {n.resumen && <p>{n.resumen}</p>}
-              {urlSegura(n.fuente_url) ? (
-                <p class="noticia-fuente"><a href={urlSegura(n.fuente_url)} target="_blank" rel="noopener noreferrer">{n.fuente || 'Ver noticia'} ↗</a></p>
-              ) : n.fuente ? (
-                <p class="noticia-fuente">{n.fuente}</p>
-              ) : null}
-            </article>
-          ))}
+      <section id="seccion-sc" class="carnaval-seccion" style={grupos[0].noticias.length || grupos[0].eventos.length ? '' : 'display:none'}>
+        <h2 class="carnaval-seccion-titulo">🎭 Carnaval de Santa Cruz de Tenerife</h2>
+        <p class="carnaval-seccion-sub">Noticias y bailes de la capital tinerfeña.</p>
+        <div id="bloque-noticias-sc" style={grupos[0].noticias.length ? '' : 'display:none'}>
+          <h3 class="carnaval-subtitulo">📰 Noticias</h3>
+          <div id="lista-noticias-sc" class="lista-noticias" set:html={grupos[0].noticias.map(tarjetaNoticia).join('')} />
+        </div>
+        <div id="bloque-eventos-sc" style={grupos[0].eventos.length ? '' : 'display:none'}>
+          <h3 class="carnaval-subtitulo">🕺 Bailes en la agenda</h3>
+          <div id="lista-eventos-sc" class="lista-eventos-carnaval" set:html={grupos[0].eventos.map(tarjetaEvento).join('')} />
         </div>
       </section>
 
-      <section id="seccion-eventos-carnaval" class="carnaval-seccion" style={eventosCarnavalIniciales.length ? '' : 'display:none'}>
-        <h2 class="carnaval-seccion-titulo">🎭 Bailes de Carnaval en la agenda</h2>
-        <p class="carnaval-seccion-sub">Actos con fecha y hora que ya están en la lista principal de verbenas.</p>
-        <div id="lista-eventos-carnaval" class="lista-eventos-carnaval">
-          {eventosCarnavalIniciales.map((e) => (
-            <article class="tarjeta-clara carnaval-evento">
-              <div class="carnaval-evento-cab">
-                <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> {formatearDiaEvento(e.fecha)}</span>
-                {e.hora && <span class="etiqueta-hora">🕘 {e.hora} H</span>}
-              </div>
-              <h3>{e.artista || 'Baile de Carnaval'}</h3>
-              <p>📍 {[e.lugar, e.municipio].filter(Boolean).join(', ')}{e.isla ? ` · ${e.isla}` : ''}</p>
-              {e.formato && <p class="carnaval-evento-formato">🎭 {e.formato}</p>}
-              {urlSegura(e.fuente_url) && (
-                <p><a class="carnaval-evento-fuente" href={urlSegura(e.fuente_url)} target="_blank" rel="noopener noreferrer">{e.fuente || 'Ver fuente'} ↗</a></p>
-              )}
-            </article>
-          ))}
+      <section id="seccion-otros" class="carnaval-seccion" style={grupos[1].noticias.length || grupos[1].eventos.length ? '' : 'display:none'}>
+        <h2 class="carnaval-seccion-titulo">📰 Carnavales del resto de Canarias</h2>
+        <p class="carnaval-seccion-sub">Noticias y bailes de los demás municipios e islas.</p>
+        <div id="bloque-noticias-otros" style={grupos[1].noticias.length ? '' : 'display:none'}>
+          <h3 class="carnaval-subtitulo">📰 Noticias</h3>
+          <div id="lista-noticias-otros" class="lista-noticias" set:html={grupos[1].noticias.map(tarjetaNoticia).join('')} />
+        </div>
+        <div id="bloque-eventos-otros" style={grupos[1].eventos.length ? '' : 'display:none'}>
+          <h3 class="carnaval-subtitulo">🕺 Bailes en la agenda</h3>
+          <div id="lista-eventos-otros" class="lista-eventos-carnaval" set:html={grupos[1].eventos.map(tarjetaEvento).join('')} />
         </div>
       </section>
 
-      <div class="tarjeta-clara">
-        <div class="aviso" style="color:#92400e;background:#fef3c7;border-color:#fcd34d"><strong>Programación ya celebrada:</strong> es la del Carnaval 2026 (13–22 de febrero), copiada tal cual del antiguo. La del Carnaval 2027 aún no está publicada.</div>
-        <div style="display:flex;flex-direction:column;gap:1rem">
-          <label style="position:relative;display:block">
-            <span style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%)">🔍</span>
-            <input type="search" id="f-busca" placeholder="Buscar artista, escenario…" style="width:100%;padding:.6rem 1rem .6rem 2.5rem;border:1px solid #e5e7eb;border-radius:.5rem;font:inherit" />
-          </label>
-          <div class="pildoras-dia" id="dias">
-            <button class="pildora-dia activa" data-dia="">Todos los días</button>
-            {dias.map((dia) => <button class="pildora-dia" data-dia={dia}>{dia}</button>)}
+      <section id="seccion-horarios" class="carnaval-seccion">
+        <h2 class="carnaval-seccion-titulo">🕘 Horarios y escenarios de referencia · Carnaval 2027</h2>
+        <p class="carnaval-seccion-sub">Carnaval de Santa Cruz de Tenerife: calle del 19 al 28 de febrero de 2027 (Coso, martes 23). Días ya ubicados en 2027; los horarios y escenarios son la referencia de 2026, sin artistas, y habrá que ajustarlos cuando salga la programación oficial.</p>
+
+        <div class="tarjeta-clara">
+          <div class="aviso" style="color:#92400e;background:#fef3c7;border-color:#fcd34d"><strong>Programación de 2027 pendiente:</strong> las fechas son las del Carnaval de Santa Cruz 2027 (19–28 de febrero); los horarios y escenarios de abajo vienen del esquema de 2026, sin el cartel de artistas, y se ajustarán cuando se publique el programa oficial. El jueves 25 no tiene actos de referencia.</div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <label style="position:relative;display:block">
+              <span style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%)">🔍</span>
+              <input type="search" id="f-busca" placeholder="Buscar escenario, día u hora…" style="width:100%;padding:.6rem 1rem .6rem 2.5rem;border:1px solid #e5e7eb;border-radius:.5rem;font:inherit" />
+            </label>
+            <div class="pildoras-dia" id="dias">
+              <button class="pildora-dia activa" data-dia="">Todos los días</button>
+              {horariosPorDia.map(({ fecha, dia }) => <button class="pildora-dia" data-dia={fecha}>{dia}</button>)}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="lista">
-        {(programa as any[]).map((e) => (
-          <article class="tarjeta-clara evento" data-dia={e.day} data-texto={`${e.artist} ${e.stage} ${e.day}`.toLowerCase()}>
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;flex-wrap:wrap">
-              <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> {e.day}</span>
-              <span class="etiqueta-hora">🕘 {e.time}</span>
+        <div id="lista-horarios">
+          {horariosPorDia.map(({ fecha, dia, escenarios }) => (
+            <div class="horarios-dia" data-dia={fecha}>
+              <h3 class="horarios-dia-titulo">{dia}</h3>
+              <div class="horarios-escenarios">
+                {escenarios.map(({ escenario, horas }) => (
+                  <div class="tarjeta-clara horario-escenario" data-texto={`${dia} ${escenario} ${horas.join(' ')}`.toLowerCase()}>
+                    <p class="horario-escenario-nombre">📍 {escenario}</p>
+                    <div class="horario-horas">
+                      {horas.map((hora) => <span class="etiqueta-hora">🕘 {hora}</span>)}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <h3>{e.artist}</h3>
-            <p>📍 {e.stage}</p>
-          </article>
-        ))}
-      </div>
-      <p id="vacio" style="display:none;text-align:center;color:#6b7280;padding:3rem 0">No se encontraron eventos.</p>
-      <p style="text-align:center;color:#9ca3af;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:2rem 0">Programación oficial · Carnaval de Santa Cruz de Tenerife</p>
+          ))}
+        </div>
+        <p id="vacio" style="display:none;text-align:center;color:#6b7280;padding:3rem 0">No se encontraron horarios.</p>
+        <p style="text-align:center;color:#9ca3af;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:2rem 0">Horarios de referencia · Carnaval de Santa Cruz de Tenerife</p>
+      </section>
     </div>
   </div>
   <script>
@@ -221,10 +298,16 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
     function filtrar() {
       const q = busca.value.trim().toLowerCase();
       let n = 0;
-      document.querySelectorAll('.evento').forEach((el) => {
-        const ok = (!diaSel || el.dataset.dia === diaSel) && (!q || el.dataset.texto.includes(q));
-        el.style.display = ok ? '' : 'none';
-        if (ok) n++;
+      document.querySelectorAll('.horarios-dia').forEach((grupo) => {
+        const diaOk = !diaSel || grupo.dataset.dia === diaSel;
+        let visibles = 0;
+        grupo.querySelectorAll('.horario-escenario').forEach((el) => {
+          const ok = diaOk && (!q || el.dataset.texto.includes(q));
+          el.style.display = ok ? '' : 'none';
+          if (ok) visibles++;
+        });
+        grupo.style.display = visibles ? '' : 'none';
+        n += visibles;
       });
       document.getElementById('vacio').style.display = n ? 'none' : '';
     }
@@ -236,10 +319,10 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
       filtrar();
     }));
   </script>
-  <script define:vars={{ DB_URL, CARNAVAL_DESDE, CARNAVAL_HASTA }}>
-    // Noticias de Carnaval y bailes de la agenda. Primero se pinta la copia
-    // del repo (ya renderizada en el HTML) y después se sustituye por lo que
-    // traiga Firebase Realtime Database cuando la lectura pública responde.
+  <script define:vars={{ DB_URL, CARNAVAL_DESDE, CARNAVAL_HASTA, NOTICIAS_INICIALES: noticiasIniciales, EVENTOS_INICIALES: eventosCarnavalIniciales }}>
+    // Noticias y bailes de los dos bloques (Santa Cruz / resto). Primero se
+    // pinta la copia del repo (ya renderizada en el HTML) y después se
+    // sustituye por lo que traiga Firebase Realtime Database si responde.
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -281,29 +364,6 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
         return Number.isFinite(t) ? t : 0;
       };
       return lista.slice().sort((a, b) => ts(b) - ts(a) || String(b.fecha_detectada).localeCompare(String(a.fecha_detectada)));
-    }
-    function pintarNoticias(lista) {
-      const seccion = document.getElementById('seccion-noticias');
-      const cont = document.getElementById('lista-noticias');
-      if (!seccion || !cont) return;
-      if (!lista.length) {
-        cont.innerHTML = '';
-        seccion.style.display = 'none';
-        return;
-      }
-      seccion.style.display = '';
-      cont.innerHTML = lista.map((n) => `
-        <article class="tarjeta-clara noticia-carnaval">
-          <div class="noticia-cab">
-            <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearFechaHoraCanaria(n.fecha_detectada))}</span>
-            ${(n.municipio || n.isla) ? `<span class="noticia-lugar">📍 ${esc([n.municipio, n.isla].filter(Boolean).join(' · '))}</span>` : ''}
-          </div>
-          <h3>${esc(n.titulo || 'Noticia de Carnaval')}</h3>
-          ${n.resumen ? `<p>${esc(n.resumen)}</p>` : ''}
-          ${urlSegura(n.fuente_url)
-            ? `<p class="noticia-fuente"><a href="${esc(urlSegura(n.fuente_url))}" target="_blank" rel="noopener noreferrer">${esc(n.fuente || 'Ver noticia')} ↗</a></p>`
-            : (n.fuente ? `<p class="noticia-fuente">${esc(n.fuente)}</p>` : '')}
-        </article>`).join('');
     }
     function normalizarVerbenas(datos) {
       if (!datos) return [];
@@ -361,27 +421,57 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
         timeZone: 'Atlantic/Canary', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
       });
     }
-    function pintarEventosCarnaval(lista) {
-      const seccion = document.getElementById('seccion-eventos-carnaval');
-      const cont = document.getElementById('lista-eventos-carnaval');
-      if (!seccion || !cont) return;
-      if (!lista.length) {
-        cont.innerHTML = '';
-        seccion.style.display = 'none';
-        return;
-      }
-      seccion.style.display = '';
-      cont.innerHTML = lista.map((e) => `
-        <article class="tarjeta-clara carnaval-evento">
-          <div class="carnaval-evento-cab">
-            <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearDiaEvento(e.fecha))}</span>
-            ${e.hora ? `<span class="etiqueta-hora">🕘 ${esc(e.hora)} H</span>` : ''}
-          </div>
-          <h3>${esc(e.artista || 'Baile de Carnaval')}</h3>
-          <p>📍 ${esc([e.lugar, e.municipio].filter(Boolean).join(', '))}${e.isla ? ` · ${esc(e.isla)}` : ''}</p>
-          ${e.formato ? `<p class="carnaval-evento-formato">🎭 ${esc(e.formato)}</p>` : ''}
-          ${urlSegura(e.fuente_url) ? `<p><a class="carnaval-evento-fuente" href="${esc(urlSegura(e.fuente_url))}" target="_blank" rel="noopener noreferrer">${esc(e.fuente || 'Ver fuente')} ↗</a></p>` : ''}
-        </article>`).join('');
+    // Misma regla que en el build: la isla manda para no confundir
+    // Santa Cruz de Tenerife con Santa Cruz de La Palma.
+    function esDeSantaCruz(item) {
+      const isla = String(item.isla || '').trim();
+      if (isla && !/^tenerife$/i.test(isla)) return false;
+      const municipio = String(item.municipio || '').trim();
+      if (municipio) return /santa\s+cruz/i.test(municipio) && !/santa\s+cruz\s+de\s+la\s+palma/i.test(municipio);
+      if (isla) return false;
+      const titulo = String(item.titulo || '');
+      if (/santa\s+cruz\s+de\s+la\s+palma/i.test(titulo)) return false;
+      return /\bsanta\s+cruz\b/i.test(titulo);
+    }
+    function tarjetaNoticia(n) {
+      const lugar = [n.municipio, n.isla].filter(Boolean).join(' · ');
+      const fuente = urlSegura(n.fuente_url)
+        ? `<p class="noticia-fuente"><a href="${esc(urlSegura(n.fuente_url))}" target="_blank" rel="noopener noreferrer">${esc(n.fuente || 'Ver noticia')} ↗</a></p>`
+        : (n.fuente ? `<p class="noticia-fuente">${esc(n.fuente)}</p>` : '');
+      return `<article class="tarjeta-clara noticia-carnaval">
+        <div class="noticia-cab">
+          <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearFechaHoraCanaria(n.fecha_detectada))}</span>
+          ${lugar ? `<span class="noticia-lugar">📍 ${esc(lugar)}</span>` : ''}
+        </div>
+        <h3>${esc(n.titulo || 'Noticia de Carnaval')}</h3>
+        ${n.resumen ? `<p>${esc(n.resumen)}</p>` : ''}
+        ${fuente}
+      </article>`;
+    }
+    function tarjetaEvento(e) {
+      return `<article class="tarjeta-clara carnaval-evento">
+        <div class="carnaval-evento-cab">
+          <span class="etiqueta-dia"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.1em"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${esc(formatearDiaEvento(e.fecha))}</span>
+          ${e.hora ? `<span class="etiqueta-hora">🕘 ${esc(e.hora)} H</span>` : ''}
+        </div>
+        <h3>${esc(e.artista || 'Baile de Carnaval')}</h3>
+        <p>📍 ${esc([e.lugar, e.municipio].filter(Boolean).join(', '))}${e.isla ? ` · ${esc(e.isla)}` : ''}</p>
+        ${e.formato ? `<p class="carnaval-evento-formato">🎭 ${esc(e.formato)}</p>` : ''}
+        ${urlSegura(e.fuente_url) ? `<p><a class="carnaval-evento-fuente" href="${esc(urlSegura(e.fuente_url))}" target="_blank" rel="noopener noreferrer">${esc(e.fuente || 'Ver fuente')} ↗</a></p>` : ''}
+      </article>`;
+    }
+    function pintarGrupo(id, noticias, eventos) {
+      const seccion = document.getElementById(`seccion-${id}`);
+      const bloqueNoticias = document.getElementById(`bloque-noticias-${id}`);
+      const bloqueEventos = document.getElementById(`bloque-eventos-${id}`);
+      const listaNoticias = document.getElementById(`lista-noticias-${id}`);
+      const listaEventos = document.getElementById(`lista-eventos-${id}`);
+      if (!seccion || !bloqueNoticias || !bloqueEventos || !listaNoticias || !listaEventos) return;
+      bloqueNoticias.style.display = noticias.length ? '' : 'none';
+      bloqueEventos.style.display = eventos.length ? '' : 'none';
+      seccion.style.display = (noticias.length || eventos.length) ? '' : 'none';
+      listaNoticias.innerHTML = noticias.map(tarjetaNoticia).join('');
+      listaEventos.innerHTML = eventos.map(tarjetaEvento).join('');
     }
     function leerPublico(ruta) {
       return fetch(`${DB_URL}/${ruta}.json`, { cache: 'no-store' })
@@ -391,12 +481,12 @@ const eventosCarnavalIniciales = eventosCarnavalDe(verbenasRepo);
     Promise.allSettled([leerPublico('noticias-carnaval'), leerPublico('verbenas')]).then(([rn, rv]) => {
       // undefined = fallo de red: se conserva la copia del build. null = nodo
       // vacío tras la limpieza: se oculta la sección de noticias.
-      if (rn.status === 'fulfilled' && rn.value !== undefined) {
-        pintarNoticias(ordenarNoticias(normalizarNoticias(rn.value)));
-      }
-      if (rv.status === 'fulfilled' && rv.value !== null && typeof rv.value === 'object') {
-        pintarEventosCarnaval(eventosCarnavalDe(rv.value));
-      }
+      const noticias = (rn.status === 'fulfilled' && rn.value !== undefined)
+        ? ordenarNoticias(normalizarNoticias(rn.value)) : NOTICIAS_INICIALES;
+      const eventos = (rv.status === 'fulfilled' && rv.value !== null && typeof rv.value === 'object')
+        ? eventosCarnavalDe(rv.value) : EVENTOS_INICIALES;
+      pintarGrupo('sc', noticias.filter(esDeSantaCruz), eventos.filter(esDeSantaCruz));
+      pintarGrupo('otros', noticias.filter((n) => !esDeSantaCruz(n)), eventos.filter((e) => !esDeSantaCruz(e)));
     });
   </script>
 </Layout>
